@@ -2539,7 +2539,7 @@ html[dir="rtl"] .footer-heading {
   position: absolute;
   inset: -14%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(31, 165, 117, 0.34) 0%, rgba(127, 179, 213, 0.14) 45%, transparent 72%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 72%);
   transform: translateZ(-26px);
   filter: blur(8px);
 }
@@ -2548,14 +2548,14 @@ html[dir="rtl"] .footer-heading {
   position: absolute;
   inset: -12%;
   border-radius: 50%;
-  border: 1.25px solid rgba(110, 231, 183, 0.36);
+  border: 1.25px solid rgba(255, 255, 255, 0.24);
   transform-style: preserve-3d;
   animation: neraLogoRingSpin 14s linear infinite;
 }
 
 .hero-3d-logo-ring--outer {
   inset: -24%;
-  border-color: rgba(155, 196, 226, 0.24);
+  border-color: rgba(255, 255, 255, 0.14);
   border-style: dashed;
   animation: neraLogoRingSpinRev 22s linear infinite;
 }
@@ -2571,19 +2571,20 @@ html[dir="rtl"] .footer-heading {
 
 .hero-3d-logo-layer--depth2 {
   transform: translateZ(-16px);
-  opacity: 0.22;
-  filter: brightness(1.4) blur(1.5px);
+  opacity: 0.12;
+  filter: brightness(0) invert(1) blur(1.5px);
 }
 
 .hero-3d-logo-layer--depth1 {
   transform: translateZ(-8px);
-  opacity: 0.42;
-  filter: brightness(1.2);
+  opacity: 0.24;
+  filter: brightness(0) invert(1);
 }
 
 .hero-3d-logo-layer--front {
   transform: translateZ(2px);
-  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.38)) drop-shadow(0 0 18px rgba(31, 165, 117, 0.28));
+  opacity: 0.82;
+  filter: brightness(0) invert(1) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.3));
 }
 
 @keyframes neraLogoFloat3D {
