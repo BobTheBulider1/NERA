@@ -1195,8 +1195,7 @@
   /* ========================================================================
      3D Visual Engine (Canvas Wireframe Geometry, 3D Card Tilt & Scroll Reveal)
      ======================================================================== */
-  var prefersReducedMotion =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var prefersReducedMotion = false;
   var active3DCleanup = null;
 
   function initHero3DCanvas() {

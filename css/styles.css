@@ -2575,21 +2575,4 @@ html[dir="rtl"] .footer-heading {
   transform: translateY(-2px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-  .reveal-3d {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .hero-3d-canvas {
-    display: none;
-  }
-}
+/* Animations stay enabled consistently across desktop setups */
