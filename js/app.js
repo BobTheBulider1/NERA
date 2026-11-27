@@ -1313,71 +1313,14 @@
   var active3DCleanup = null;
 
   function initHero3DCanvas() {
-    if (prefersReducedMotion) return;
-
-    // Clean up any previous view's canvas loop
+    // Transparent floating hero logo disabled per user request
     if (active3DCleanup) {
       active3DCleanup();
       active3DCleanup = null;
     }
-
-    var activeSection = document.querySelector('.page-view[data-view="' + activeView + '"]');
-    if (!activeSection) return;
-    var host = activeSection.querySelector(".hero-corporate, .page-banner");
-    if (!host) return;
-
-    var oldCanvas = host.querySelector(".hero-3d-canvas");
-    if (oldCanvas) oldCanvas.remove();
-    var oldStage = host.querySelector(".hero-3d-logo-stage");
-    if (oldStage) oldStage.remove();
-
-    // Mount standalone transparent 3D floating NERA emblem (no rings, glow, or particles)
-    var logoStage = document.createElement("div");
-    logoStage.className = "hero-3d-logo-stage";
-    logoStage.setAttribute("aria-hidden", "true");
-    var markSrc = base + "assets/nera-mark.svg";
-    logoStage.innerHTML =
-      '<div class="hero-3d-logo-rig">' +
-      '<img class="hero-3d-logo-layer hero-3d-logo-layer--front" src="' +
-      esc(markSrc) +
-      '" alt="">' +
-      "</div>";
-    host.insertBefore(logoStage, host.firstChild);
-
-    var mouseX = 0;
-    var mouseY = 0;
-    var smoothX = 0;
-    var smoothY = 0;
-    var rafId = null;
-
-    function drawFrame() {
-      if (!document.hidden) {
-        smoothX += (mouseX - smoothX) * 0.06;
-        smoothY += (mouseY - smoothY) * 0.06;
-        logoStage.style.transform =
-          "translateY(-50%) rotateX(" +
-          (-smoothY * 14).toFixed(2) +
-          "deg) rotateY(" +
-          (smoothX * 18).toFixed(2) +
-          "deg)";
-      }
-      rafId = window.requestAnimationFrame(drawFrame);
-    }
-
-    function onMouseMove(e) {
-      var rect = host.getBoundingClientRect();
-      mouseX = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
-      mouseY = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
-    }
-
-    host.addEventListener("mousemove", onMouseMove);
-    rafId = window.requestAnimationFrame(drawFrame);
-
-    active3DCleanup = function () {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      host.removeEventListener("mousemove", onMouseMove);
-      if (logoStage.parentNode) logoStage.parentNode.removeChild(logoStage);
-    };
+    document.querySelectorAll(".hero-3d-logo-stage, .hero-3d-canvas").forEach(function (el) {
+      el.remove();
+    });
   }
 
   function init3DTiltCards() {
