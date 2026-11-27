@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Exclude future draft or unpublished sections until approved
+Disallow: /drafts/
+Disallow: /admin/
+
+Sitemap: https://example.com/sitemap.xml
