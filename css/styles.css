@@ -1706,16 +1706,30 @@ html[dir="rtl"] .profile-label {
 
 /* Dedicated Individual Solution Page (#solutions/<id>) */
 .sol-detail-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: 2.5rem;
-  align-items: start;
+  display: block;
 }
 
 .sol-detail-main {
   display: flex;
   flex-direction: column;
   gap: 2.25rem;
+}
+
+.sol-detail-bottom-cta {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.sol-bottom-cta-copy {
+  max-width: 660px;
+}
+
+.sol-bottom-cta-action {
+  flex-shrink: 0;
 }
 
 .sol-detail-icon-row {
