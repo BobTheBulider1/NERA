@@ -1688,6 +1688,114 @@ html[dir="rtl"] .profile-label {
   display: none;
 }
 
+.solution-detail-card.is-clickable {
+  cursor: pointer;
+}
+
+.solution-detail-card.is-clickable:hover {
+  border-color: var(--nera-blue-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.solution-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Dedicated Individual Solution Page (#solutions/<id>) */
+.sol-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.sol-detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.sol-detail-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sol-detail-icon-row .icon-box {
+  margin-bottom: 0;
+}
+
+.sol-subhead {
+  margin: 0 0 1.1rem;
+  font-size: 1.2rem;
+  color: var(--text-heading);
+}
+
+.sol-scope-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.sol-scope-grid li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 1.05rem 1.15rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-heading);
+}
+
+.sol-scope-grid svg {
+  width: 18px;
+  height: 18px;
+  color: var(--nera-green);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.sol-sidebar-note {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+}
+
+.sol-sidebar-sectors {
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sol-sidebar-sectors .sector-tag {
+  background: rgba(22, 131, 92, 0.28);
+  color: #a7f3d0;
+  border: 1px solid rgba(110, 231, 183, 0.25);
+}
+
+.other-solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .sol-detail-layout,
+  .sol-scope-grid,
+  .other-solutions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .solution-detail-head {
   display: flex;
   align-items: center;

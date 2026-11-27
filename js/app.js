@@ -12,11 +12,12 @@
 
   var site = data.site;
   var enabledLocales = site.enabledLocales || ["en", "ar"];
-  var VALID_VIEWS = ["home", "about", "solutions", "industries", "contact"];
+  var VALID_VIEWS = ["home", "about", "solutions", "solution-detail", "industries", "contact"];
   var base = document.body.getAttribute("data-base") || "";
   var activeLocale = resolveInitialLocale();
   var activeView = "home";
   var activeAnchor = "";
+  var activeSolutionId = "";
   var activeRouteParams = {};
   var activeSolutionFilter = "all";
   var activeFormMode = "inquiry";
@@ -229,8 +230,11 @@
         '<nav class="main-nav" aria-label="Primary">' +
         navItems
           .map(function (item) {
-            var activeCls = item.id === activeView ? " is-active" : "";
-            var ariaCur = item.id === activeView ? ' aria-current="page"' : "";
+            var isCurrent =
+              item.id === activeView ||
+              (item.id === "solutions" && activeView === "solution-detail");
+            var activeCls = isCurrent ? " is-active" : "";
+            var ariaCur = isCurrent ? ' aria-current="page"' : "";
             return (
               '<a class="nav-link' +
               activeCls +
@@ -703,9 +707,12 @@
             })
             .join("");
 
+          var detailHref = routeHref("solutions", item.id);
           return (
-            '<article class="solution-detail-card" id="sol-' +
+            '<article class="solution-detail-card is-clickable" id="sol-' +
             esc(item.id) +
+            '" data-solution-href="' +
+            esc(detailHref) +
             '"' +
             (isHidden ? " hidden" : "") +
             ">" +
@@ -714,9 +721,11 @@
             '<div class="icon-box">' +
             (ICONS[item.icon] || ICONS["analytical-testing"]) +
             "</div>" +
-            "<h2>" +
+            '<h2><a href="' +
+            esc(detailHref) +
+            '" style="color:inherit">' +
             esc(item.title) +
-            "</h2>" +
+            "</a></h2>" +
             "</div>" +
             '<p class="solution-detail-desc">' +
             esc(item.description) +
@@ -724,6 +733,14 @@
             '<div class="tag-row">' +
             sectorTags +
             "</div>" +
+            '<div class="solution-card-actions">' +
+            '<a class="btn btn-blue btn-sm" href="' +
+            esc(detailHref) +
+            '"><span>' +
+            esc(s.viewDetails) +
+            "</span>" +
+            ICONS.arrow +
+            "</a>" +
             '<a class="btn btn-green btn-sm" href="' +
             esc(rfqHref) +
             '"><span>' +
@@ -731,6 +748,7 @@
             "</span>" +
             ICONS.arrow +
             "</a>" +
+            "</div>" +
             "</div>" +
             '<div class="scope-panel">' +
             "<h3>" +
@@ -740,6 +758,97 @@
             scopeItems +
             "</ul>" +
             "</div>" +
+            "</article>"
+          );
+        })
+        .join("");
+
+      list.querySelectorAll("[data-solution-href]").forEach(function (card) {
+        card.addEventListener("click", function (e) {
+          if (e.target.closest("a, button")) return;
+          window.location.hash = card.getAttribute("data-solution-href");
+        });
+      });
+    }
+  }
+
+  function renderSolutionDetail(loc) {
+    var s = loc.solutions;
+    var item =
+      s.items.find(function (x) {
+        return x.id === activeSolutionId;
+      }) || s.items[0];
+    if (!item) return;
+
+    var crumb = document.getElementById("sol-detail-crumb");
+    var titleEl = document.getElementById("sol-detail-title");
+    var summaryEl = document.getElementById("sol-detail-summary");
+    var descEl = document.getElementById("sol-detail-description");
+    var iconEl = document.getElementById("sol-detail-icon");
+    var scopeEl = document.getElementById("sol-detail-scope");
+    var supportEl = document.getElementById("sol-detail-support");
+    var sectorsEl = document.getElementById("sol-detail-sectors");
+    var heroRfq = document.getElementById("sol-detail-hero-rfq");
+    var sideRfq = document.getElementById("sol-detail-side-rfq");
+    var othersEl = document.getElementById("sol-detail-others");
+
+    var rfqHref = routeHref("contact", null, { mode: "rfq", solution: item.id });
+    if (crumb) crumb.textContent = item.shortTitle || item.title;
+    if (titleEl) titleEl.textContent = item.title;
+    if (summaryEl) summaryEl.textContent = item.summary;
+    if (descEl) descEl.textContent = item.description;
+    if (iconEl) iconEl.innerHTML = ICONS[item.icon] || ICONS["analytical-testing"];
+    if (heroRfq) heroRfq.setAttribute("href", rfqHref);
+    if (sideRfq) sideRfq.setAttribute("href", rfqHref);
+
+    if (scopeEl) {
+      scopeEl.innerHTML = item.scope
+        .map(function (line) {
+          return "<li>" + ICONS.check + "<span>" + esc(line) + "</span></li>";
+        })
+        .join("");
+    }
+
+    if (supportEl && s.supportPoints) {
+      supportEl.innerHTML = s.supportPoints
+        .map(function (pt) {
+          return "<li>" + ICONS.check + "<span>" + esc(pt) + "</span></li>";
+        })
+        .join("");
+    }
+
+    if (sectorsEl) {
+      sectorsEl.innerHTML = item.sectors
+        .map(function (sec) {
+          return '<span class="sector-tag">' + esc(sec) + "</span>";
+        })
+        .join("");
+    }
+
+    if (othersEl) {
+      othersEl.innerHTML = s.items
+        .filter(function (o) {
+          return o.id !== item.id;
+        })
+        .map(function (o) {
+          return (
+            '<article class="solution-card">' +
+            '<div class="icon-box">' +
+            (ICONS[o.icon] || ICONS["analytical-testing"]) +
+            "</div>" +
+            "<h3>" +
+            esc(o.title) +
+            "</h3>" +
+            "<p>" +
+            esc(o.summary) +
+            "</p>" +
+            '<a class="inline-link" href="' +
+            esc(routeHref("solutions", o.id)) +
+            '"><span>' +
+            esc(s.viewDetails) +
+            "</span>" +
+            ICONS.arrow +
+            "</a>" +
             "</article>"
           );
         })
@@ -1332,9 +1441,19 @@
     activeView = route.view;
     activeAnchor = route.anchor;
     activeRouteParams = route.params;
+    activeSolutionId = "";
 
+    // Open dedicated individual Solution Detail page on #solutions/<solution-id>
     if (activeView === "solutions" && activeAnchor) {
-      activeSolutionFilter = "all";
+      var locItems = (data.locales[activeLocale] && data.locales[activeLocale].solutions.items) || [];
+      var matchedSol = locItems.find(function (s) {
+        return s.id === activeAnchor;
+      });
+      if (matchedSol) {
+        activeView = "solution-detail";
+        activeSolutionId = matchedSol.id;
+        activeAnchor = "";
+      }
     }
 
     if (activeView === "contact") {
@@ -1357,7 +1476,7 @@
 
     if (shouldScroll) {
       if (activeAnchor) {
-        var prefix = activeView === "solutions" ? "sol-" : activeView === "industries" ? "ind-" : "";
+        var prefix = activeView === "industries" ? "ind-" : "";
         var targetEl =
           document.getElementById(prefix + activeAnchor) || document.getElementById(activeAnchor);
         if (targetEl) {
@@ -1378,8 +1497,17 @@
     document.documentElement.lang = loc.code;
     document.documentElement.dir = loc.dir;
 
-    var seoPage = (loc.seo.pages && loc.seo.pages[activeView]) || loc.seo.pages.home;
-    if (seoPage) {
+    var seoPage = (loc.seo.pages && loc.seo.pages[activeView]) || loc.seo.pages.solutions || loc.seo.pages.home;
+    if (activeView === "solution-detail" && activeSolutionId) {
+      var activeSol = loc.solutions.items.find(function (x) {
+        return x.id === activeSolutionId;
+      });
+      if (activeSol) {
+        document.title = activeSol.title + " | " + site.brandName;
+        var md = document.querySelector('meta[name="description"]');
+        if (md) md.setAttribute("content", activeSol.summary);
+      }
+    } else if (seoPage) {
       document.title = seoPage.title;
       var metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) metaDesc.setAttribute("content", seoPage.description);
@@ -1400,12 +1528,12 @@
     renderHome(loc);
     renderAbout(loc);
     renderSolutions(loc);
+    if (activeView === "solution-detail") renderSolutionDetail(loc);
     renderIndustries(loc);
     renderContact(loc);
     setupContactInteractions();
 
     initHero3DCanvas();
-    init3DTiltCards();
     init3DScrollReveal();
   }
 

@@ -296,6 +296,81 @@
     </div>
 
     <!-- ===================================================================
+         VIEW 3B: INDIVIDUAL SOLUTION DETAIL PAGE (#solutions/<id>)
+         =================================================================== -->
+    <div class="page-view" data-view="solution-detail" hidden>
+      <section class="page-banner" aria-labelledby="sol-detail-title">
+        <div class="container">
+          <div class="page-banner-inner">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="#home" data-i18n="common.breadcrumbHome">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="#solutions" data-i18n="common.nav.solutions">Solutions</a>
+              <span aria-hidden="true">/</span>
+              <span id="sol-detail-crumb">Solution</span>
+            </nav>
+            <p class="page-banner-eyebrow" data-i18n="solutions.detailEyebrow">Solution Details</p>
+            <h1 class="page-banner-title" id="sol-detail-title">Solution</h1>
+            <p class="page-banner-subtitle" id="sol-detail-summary"></p>
+            <div class="hero-actions" style="margin-top:1.75rem">
+              <a class="btn btn-green" id="sol-detail-hero-rfq" href="#contact?mode=rfq" data-i18n="common.requestQuote">Request a Quote</a>
+              <a class="btn btn-outline-light" href="#solutions" data-i18n="solutions.backToSolutions">Back to All Solutions</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container sol-detail-layout">
+          <div class="sol-detail-main">
+            <div class="sol-detail-block">
+              <div class="sol-detail-icon-row">
+                <div class="icon-box" id="sol-detail-icon"></div>
+                <h2 class="section-title" style="margin:0;font-size:1.5rem" data-i18n="solutions.overviewHeading">Technical Overview</h2>
+              </div>
+              <p class="lead-quote" id="sol-detail-description" style="margin-top:1.25rem"></p>
+            </div>
+
+            <div class="sol-detail-block">
+              <h2 class="sol-subhead" data-i18n="solutions.scopeHeading">Key Focus Areas</h2>
+              <ul class="sol-scope-grid" id="sol-detail-scope"></ul>
+            </div>
+
+            <div class="sol-detail-block">
+              <h2 class="sol-subhead" data-i18n="solutions.supportHeading">Procurement &amp; Technical Alignment</h2>
+              <ul class="check-list" id="sol-detail-support"></ul>
+            </div>
+          </div>
+
+          <aside class="sol-detail-sidebar">
+            <div class="profile-card">
+              <h3 data-i18n="solutions.sidebarTitle">Request a Quotation</h3>
+              <p class="sol-sidebar-note" data-i18n="solutions.sidebarNote"></p>
+              <a class="btn btn-green" id="sol-detail-side-rfq" href="#contact?mode=rfq" style="width:100%;margin-bottom:1.25rem" data-i18n="common.inquireNow">Inquire About This Solution</a>
+              <div class="sol-sidebar-sectors">
+                <span class="profile-label" data-i18n="solutions.sectorsHeading">Typical Applications</span>
+                <div class="tag-row" id="sol-detail-sectors" style="margin-top:0.55rem;margin-bottom:0"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <p class="eyebrow" data-i18n="solutions.eyebrow">Solution Portfolio</p>
+              <h2 class="section-title" data-i18n="solutions.otherSolutionsTitle">Explore Other Solutions</h2>
+            </div>
+            <a class="btn btn-outline-blue" href="#solutions" data-i18n="common.viewAllSolutions">View All Solutions</a>
+          </div>
+          <div class="other-solutions-grid" id="sol-detail-others"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
          VIEW 4: INDUSTRIES
          =================================================================== -->
     <div class="page-view" data-view="industries" hidden>

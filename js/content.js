@@ -230,6 +230,19 @@ window.NERA_CONTENT = {
         filterAll: "All Solutions (4)",
         scopeHeading: "Key Focus Areas",
         sectorsHeading: "Typical Applications",
+        detailEyebrow: "Solution Details",
+        backToSolutions: "Back to All Solutions",
+        viewDetails: "View Solution Details",
+        overviewHeading: "Technical Overview",
+        supportHeading: "Procurement & Technical Alignment",
+        supportPoints: [
+          "Specification review matched to your operational and site requirements",
+          "Structured B2B commercial quotation with clear technical documentation",
+          "Direct coordination from inquiry through fulfillment and ongoing supply"
+        ],
+        sidebarTitle: "Request a Quotation",
+        sidebarNote: "Share your technical parameters, application, and delivery location to receive a tailored response.",
+        otherSolutionsTitle: "Explore Other Solutions",
         items: [
           {
             id: "medical-equipment",
@@ -662,6 +675,19 @@ window.NERA_CONTENT = {
         filterAll: "جميع الحلول (4)",
         scopeHeading: "نطاق التركيز الرئيسي",
         sectorsHeading: "القطاعات المرتبطة",
+        detailEyebrow: "تفاصيل الحل التقني",
+        backToSolutions: "العودة إلى جميع الحلول",
+        viewDetails: "عرض تفاصيل الحل",
+        overviewHeading: "نظرة فنية شاملة",
+        supportHeading: "المواءمة الفنية وإجراءات التوريد",
+        supportPoints: [
+          "مراجعة المواصفات الفنية بما يتوافق مع متطلبات التشغيل والموقع",
+          "عرض تجاري منظم للأعمال مع توثيق فني واضح ومرتب",
+          "تنسيق مباشر منذ الاستفسار الأول وحتى التسليم والمتابعة المستمرة"
+        ],
+        sidebarTitle: "اطلب عرض سعر لهذا الحل",
+        sidebarNote: "شاركنا المعايير الفنية والتطبيق وموقع التسليم للحصول على رد مخصص وسريع.",
+        otherSolutionsTitle: "استكشف حلولاً أخرى",
         items: [
           {
             id: "medical-equipment",
