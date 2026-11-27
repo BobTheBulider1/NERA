@@ -431,13 +431,18 @@
     var pillars = document.getElementById("home-about-pillars");
     if (pillars) {
       pillars.innerHTML = h.aboutPillars
-        .map(function (p) {
+        .map(function (p, idx) {
           return (
-            '<div class="pillar-card"><h3>' +
+            '<div class="pillar-card">' +
+            '<span class="pillar-num">' +
+            String(idx + 1).padStart(2, "0") +
+            "</span>" +
+            "<div><h3>" +
             esc(p.title) +
             "</h3><p>" +
             esc(p.text) +
-            "</p></div>"
+            "</p></div>" +
+            "</div>"
           );
         })
         .join("");
@@ -581,7 +586,7 @@
         if (grid._hoverTimer) window.clearTimeout(grid._hoverTimer);
         grid._hoverTimer = window.setTimeout(function () {
           activate(card);
-        }, 90);
+        }, 25);
       });
       card.addEventListener("focus", function () {
         activate(card);
@@ -1214,56 +1219,46 @@
 
     var oldCanvas = host.querySelector(".hero-3d-canvas");
     if (oldCanvas) oldCanvas.remove();
+    var oldStage = host.querySelector(".hero-3d-logo-stage");
+    if (oldStage) oldStage.remove();
 
     var canvas = document.createElement("canvas");
     canvas.className = "hero-3d-canvas";
     canvas.setAttribute("aria-hidden", "true");
     host.insertBefore(canvas, host.firstChild);
 
+    // Mount floating 3D NERA emblem right on the far side of Hero/Banner
+    var logoStage = document.createElement("div");
+    logoStage.className = "hero-3d-logo-stage";
+    logoStage.setAttribute("aria-hidden", "true");
+    var markSrc = base + "assets/nera-mark.svg";
+    logoStage.innerHTML =
+      '<div class="hero-3d-logo-rig">' +
+      '<div class="hero-3d-logo-glow"></div>' +
+      '<div class="hero-3d-logo-ring"></div>' +
+      '<div class="hero-3d-logo-ring hero-3d-logo-ring--outer"></div>' +
+      '<img class="hero-3d-logo-layer hero-3d-logo-layer--depth2" src="' +
+      esc(markSrc) +
+      '" alt="">' +
+      '<img class="hero-3d-logo-layer hero-3d-logo-layer--depth1" src="' +
+      esc(markSrc) +
+      '" alt="">' +
+      '<img class="hero-3d-logo-layer hero-3d-logo-layer--front" src="' +
+      esc(markSrc) +
+      '" alt="">' +
+      "</div>";
+    host.insertBefore(logoStage, canvas.nextSibling);
+
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    var phi = (1 + Math.sqrt(5)) / 2;
-    var rawVerts = [
-      [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
-      [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
-      [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
-    ];
-    var verts = rawVerts.map(function (v) {
-      var len = Math.hypot(v[0], v[1], v[2]);
-      return { x: v[0] / len, y: v[1] / len, z: v[2] / len };
-    });
-
-    var edges = [];
-    for (var i = 0; i < verts.length; i++) {
-      for (var j = i + 1; j < verts.length; j++) {
-        var dist = Math.hypot(
-          verts[i].x - verts[j].x,
-          verts[i].y - verts[j].y,
-          verts[i].z - verts[j].z
-        );
-        if (dist < 1.15) edges.push([i, j]);
-      }
-    }
-
-    var coreVerts = [
-      { x: 0.55, y: 0, z: 0 }, { x: -0.55, y: 0, z: 0 },
-      { x: 0, y: 0.55, z: 0 }, { x: 0, y: -0.55, z: 0 },
-      { x: 0, y: 0, z: 0.55 }, { x: 0, y: 0, z: -0.55 }
-    ];
-    var coreEdges = [
-      [0, 2], [0, 3], [0, 4], [0, 5],
-      [1, 2], [1, 3], [1, 4], [1, 5],
-      [2, 4], [4, 3], [3, 5], [5, 2]
-    ];
-
     var particles = [];
-    for (var p = 0; p < 28; p++) {
+    for (var p = 0; p < 34; p++) {
       particles.push({
-        theta: (p / 28) * Math.PI * 2,
-        elev: ((p % 7) - 3) * 0.28,
-        rad: 1.25 + (p % 4) * 0.24,
-        speed: 0.002 + (p % 5) * 0.00055,
+        theta: (p / 34) * Math.PI * 2,
+        elev: ((p % 7) - 3) * 0.3,
+        rad: 1.15 + (p % 4) * 0.28,
+        speed: 0.0024 + (p % 5) * 0.0006,
         green: p % 2 === 0
       });
     }
@@ -1275,7 +1270,7 @@
     var smoothX = 0;
     var smoothY = 0;
     var rotY = 0;
-    var rotX = 0.28;
+    var rotX = 0.25;
     var rafId = null;
 
     function resize() {
@@ -1319,80 +1314,38 @@
 
       ctx.clearRect(0, 0, width, height);
 
-      smoothX += (mouseX - smoothX) * 0.05;
-      smoothY += (mouseY - smoothY) * 0.05;
-      rotY += 0.0038;
+      smoothX += (mouseX - smoothX) * 0.06;
+      smoothY += (mouseY - smoothY) * 0.06;
+      rotY += 0.004;
 
       var isRtl = document.documentElement.dir === "rtl";
       var isHome = host.classList.contains("hero-corporate");
       var cx = isRtl ? width * 0.16 : width * 0.84;
-      var cy = isHome ? height * 0.34 : height * 0.52;
-      var scale = Math.min(width * 0.17, isHome ? 155 : 108);
-      if (width < 760) {
-        cx = isRtl ? width * 0.18 : width * 0.82;
-        scale = Math.min(width * 0.24, 92);
-      }
+      var cy = isHome ? height * 0.33 : height * 0.5;
+      var scale = Math.min(width * 0.16, isHome ? 150 : 104);
 
-      var ax = rotX + smoothY * 0.38;
-      var ay = rotY + smoothX * 0.45;
+      // Gentle mouse-driven 3D parallax on the floating NERA logo stage
+      logoStage.style.transform =
+        "translateY(-50%) rotateX(" +
+        (-smoothY * 14).toFixed(2) +
+        "deg) rotateY(" +
+        (smoothX * 18).toFixed(2) +
+        "deg)";
 
-      var projOuter = verts.map(function (v) {
-        return project(rotatePoint(v, ax, ay), cx, cy, scale);
-      });
-
-      for (var e = 0; e < edges.length; e++) {
-        var a = projOuter[edges[e][0]];
-        var b = projOuter[edges[e][1]];
-        var depth = Math.max(0, Math.min(1, (1.4 - (a.z + b.z) * 0.5) / 2.4));
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle =
-          e % 3 === 0
-            ? "rgba(94, 234, 212," + (0.09 + depth * 0.28).toFixed(3) + ")"
-            : "rgba(155, 196, 226," + (0.07 + depth * 0.22).toFixed(3) + ")";
-        ctx.lineWidth = 0.7 + depth * 0.9;
-        ctx.stroke();
-      }
-
-      var projCore = coreVerts.map(function (v) {
-        return project(rotatePoint(v, -ax * 1.15, -ay * 1.45), cx, cy, scale);
-      });
-
-      for (var ce = 0; ce < coreEdges.length; ce++) {
-        var ca = projCore[coreEdges[ce][0]];
-        var cb = projCore[coreEdges[ce][1]];
-        ctx.beginPath();
-        ctx.moveTo(ca.x, ca.y);
-        ctx.lineTo(cb.x, cb.y);
-        ctx.strokeStyle = "rgba(31, 165, 117, 0.42)";
-        ctx.lineWidth = 1.1;
-        ctx.stroke();
-      }
-
-      for (var k = 0; k < projOuter.length; k++) {
-        var pt = projOuter[k];
-        var dAlpha = Math.max(0.18, Math.min(0.88, (1.3 - pt.z) * 0.42));
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 1.8 * pt.s + 0.8, 0, Math.PI * 2);
-        ctx.fillStyle =
-          k % 2 === 0
-            ? "rgba(110, 231, 183," + dAlpha.toFixed(3) + ")"
-            : "rgba(219, 236, 248," + dAlpha.toFixed(3) + ")";
-        ctx.fill();
-      }
+      var ax = rotX + smoothY * 0.35;
+      var ay = rotY + smoothX * 0.4;
 
       for (var n = 0; n < particles.length; n++) {
         var par = particles[n];
         par.theta += par.speed;
         var px = Math.cos(par.theta) * par.rad;
         var pz = Math.sin(par.theta) * par.rad;
-        var py = Math.sin(par.theta * 1.4 + par.elev) * 0.55;
-        var rp = rotatePoint({ x: px, y: py, z: pz }, ax * 0.65, ay * 0.35);
+        var py = Math.sin(par.theta * 1.4 + par.elev) * 0.6;
+        var rp = rotatePoint({ x: px, y: py, z: pz }, ax * 0.7, ay * 0.4);
         var pp = project(rp, cx, cy, scale);
-        var alpha = Math.max(0.08, Math.min(0.65, (1.5 - rp.z) * 0.25));
+        var alpha = Math.max(0.1, Math.min(0.75, (1.6 - rp.z) * 0.28));
         ctx.beginPath();
-        ctx.arc(pp.x, pp.y, 1.3 * pp.s + 0.5, 0, Math.PI * 2);
+        ctx.arc(pp.x, pp.y, 1.45 * pp.s + 0.6, 0, Math.PI * 2);
         ctx.fillStyle = par.green
           ? "rgba(94, 234, 212," + alpha.toFixed(3) + ")"
           : "rgba(180, 214, 238," + alpha.toFixed(3) + ")";
@@ -1418,6 +1371,7 @@
       window.removeEventListener("resize", resize);
       host.removeEventListener("mousemove", onMouseMove);
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      if (logoStage.parentNode) logoStage.parentNode.removeChild(logoStage);
     };
   }
 
