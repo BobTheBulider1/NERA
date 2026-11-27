@@ -1272,64 +1272,7 @@
   }
 
   function init3DTiltCards() {
-    if (prefersReducedMotion) return;
-    if (window.matchMedia && !window.matchMedia("(hover: hover)").matches) return;
-
-    var activeSection = document.querySelector('.page-view[data-view="' + activeView + '"]');
-    if (!activeSection) return;
-
-    var selector = [
-      ".hero-domain-link",
-      ".solution-card",
-      ".why-card",
-      ".mv-card",
-      ".process-step",
-      ".pillar-card",
-      ".solution-detail-card",
-      ".industry-full-card",
-      ".profile-card"
-    ].join(",");
-
-    activeSection.querySelectorAll(selector).forEach(function (card) {
-      if (card.dataset.tiltBound) return;
-      card.dataset.tiltBound = "1";
-      card.classList.add("tilt-3d");
-
-      var isLarge =
-        card.classList.contains("solution-detail-card") ||
-        card.classList.contains("industry-full-card");
-      var maxTilt = isLarge ? 3.5 : 7.5;
-
-      card.addEventListener("mouseenter", function () {
-        card.classList.add("is-tilting");
-        card.style.setProperty("--glare-o", "1");
-      });
-
-      card.addEventListener("mousemove", function (e) {
-        var rect = card.getBoundingClientRect();
-        var x = e.clientX - rect.left;
-        var y = e.clientY - rect.top;
-        var px = x / Math.max(1, rect.width) - 0.5;
-        var py = y / Math.max(1, rect.height) - 0.5;
-        var rotY = px * maxTilt * 2;
-        var rotX = -py * maxTilt * 2;
-
-        card.style.setProperty("--glare-x", x.toFixed(1) + "px");
-        card.style.setProperty("--glare-y", y.toFixed(1) + "px");
-        card.style.transform =
-          "perspective(950px) rotateX(" +
-          rotX.toFixed(2) +
-          "deg) rotateY(" +
-          rotY.toFixed(2) +
-          "deg) translate3d(0, -4px, 0)";
-      });
-
-      card.addEventListener("mouseleave", function () {
-        card.classList.remove("is-tilting");
-        card.style.setProperty("--glare-o", "0");
-        card.style.transform = "";
-      });
-    });
+    // Card hover tilt movement disabled per user request
   }
 
   function init3DScrollReveal() {

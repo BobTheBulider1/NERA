@@ -615,7 +615,6 @@ html[dir="rtl"] .hero-panel-eyebrow {
   background: rgba(22, 131, 92, 0.34);
   border-color: rgba(110, 231, 183, 0.45);
   color: #fff;
-  transform: translateY(-2px);
 }
 
 .hero-domain-top {
@@ -1010,7 +1009,6 @@ html[dir="rtl"] .eyebrow {
 }
 
 .solution-card:hover {
-  transform: translateY(-4px);
   box-shadow: var(--shadow-sm);
   border-color: var(--nera-blue-border);
 }
@@ -2690,74 +2688,6 @@ html[dir="rtl"] .footer-heading {
   100% {
     transform: perspective(700px) rotateX(55deg) rotateY(-24deg) rotateZ(0deg);
   }
-}
-
-/* 3D Interactive Tilt Cards */
-.tilt-3d {
-  position: relative;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition:
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 260ms ease,
-    border-color 220ms ease,
-    background-color 220ms ease;
-}
-
-.tilt-3d.is-tilting {
-  transition:
-    transform 70ms linear,
-    box-shadow 200ms ease,
-    border-color 200ms ease,
-    background-color 200ms ease;
-}
-
-.tilt-3d::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 3;
-  opacity: var(--glare-o, 0);
-  transition: opacity 260ms ease;
-  background: radial-gradient(
-    320px circle at var(--glare-x, 50%) var(--glare-y, 50%),
-    rgba(31, 165, 117, 0.14),
-    rgba(255, 255, 255, 0.08) 42%,
-    transparent 70%
-  );
-}
-
-.hero-domain-link.tilt-3d::before {
-  background: radial-gradient(
-    240px circle at var(--glare-x, 50%) var(--glare-y, 50%),
-    rgba(110, 231, 183, 0.28),
-    rgba(255, 255, 255, 0.1) 45%,
-    transparent 72%
-  );
-}
-
-/* Preserve-3d Z-depth pop for inner icon badges */
-.tilt-3d .icon-box,
-.tilt-3d .hero-domain-icon,
-.tilt-3d .why-num,
-.tilt-3d .process-num {
-  transform: translateZ(24px);
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.tilt-3d:hover .icon-box,
-.tilt-3d:hover .hero-domain-icon,
-.tilt-3d:hover .why-num {
-  transform: translateZ(34px) scale(1.05);
-}
-
-.tilt-3d h2,
-.tilt-3d h3,
-.tilt-3d .inline-link,
-.tilt-3d .btn {
-  transform: translateZ(14px);
 }
 
 /* 3D Perspective Scroll Reveal */
