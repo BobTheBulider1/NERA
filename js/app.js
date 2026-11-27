@@ -12,7 +12,7 @@
 
   var site = data.site;
   var enabledLocales = site.enabledLocales || ["en", "ar"];
-  var VALID_VIEWS = ["home", "about", "solutions", "solution-detail", "industries", "contact"];
+  var VALID_VIEWS = ["home", "about", "solutions", "solution-detail", "contact"];
   var base = document.body.getAttribute("data-base") || "";
   var activeLocale = resolveInitialLocale();
   var activeView = "home";
@@ -182,7 +182,6 @@
         { id: "home", label: nav.home, href: routeHref("home") },
         { id: "about", label: nav.about, href: routeHref("about") },
         { id: "solutions", label: nav.solutions, href: routeHref("solutions") },
-        { id: "industries", label: nav.industries, href: routeHref("industries") },
         { id: "contact", label: nav.contact, href: routeHref("contact") }
       ];
 
@@ -308,11 +307,6 @@
         esc(routeHref("solutions")) +
         '">' +
         esc(nav.solutions) +
-        "</a></li>" +
-        '<li><a href="' +
-        esc(routeHref("industries")) +
-        '">' +
-        esc(nav.industries) +
         "</a></li>" +
         '<li><a href="' +
         esc(routeHref("contact")) +
@@ -1472,7 +1466,6 @@
     renderAbout(loc);
     renderSolutions(loc);
     if (activeView === "solution-detail") renderSolutionDetail(loc);
-    renderIndustries(loc);
     renderContact(loc);
     setupContactInteractions();
 
