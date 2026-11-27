@@ -1222,136 +1222,36 @@
     var oldStage = host.querySelector(".hero-3d-logo-stage");
     if (oldStage) oldStage.remove();
 
-    var canvas = document.createElement("canvas");
-    canvas.className = "hero-3d-canvas";
-    canvas.setAttribute("aria-hidden", "true");
-    host.insertBefore(canvas, host.firstChild);
-
-    // Mount floating 3D NERA emblem right on the far side of Hero/Banner
+    // Mount standalone transparent 3D floating NERA emblem (no rings, glow, or particles)
     var logoStage = document.createElement("div");
     logoStage.className = "hero-3d-logo-stage";
     logoStage.setAttribute("aria-hidden", "true");
     var markSrc = base + "assets/nera-mark.svg";
     logoStage.innerHTML =
       '<div class="hero-3d-logo-rig">' +
-      '<div class="hero-3d-logo-glow"></div>' +
-      '<div class="hero-3d-logo-ring"></div>' +
-      '<div class="hero-3d-logo-ring hero-3d-logo-ring--outer"></div>' +
-      '<img class="hero-3d-logo-layer hero-3d-logo-layer--depth2" src="' +
-      esc(markSrc) +
-      '" alt="">' +
-      '<img class="hero-3d-logo-layer hero-3d-logo-layer--depth1" src="' +
-      esc(markSrc) +
-      '" alt="">' +
       '<img class="hero-3d-logo-layer hero-3d-logo-layer--front" src="' +
       esc(markSrc) +
       '" alt="">' +
       "</div>";
-    host.insertBefore(logoStage, canvas.nextSibling);
+    host.insertBefore(logoStage, host.firstChild);
 
-    var ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    var particles = [];
-    for (var p = 0; p < 34; p++) {
-      particles.push({
-        theta: (p / 34) * Math.PI * 2,
-        elev: ((p % 7) - 3) * 0.3,
-        rad: 1.15 + (p % 4) * 0.28,
-        speed: 0.0024 + (p % 5) * 0.0006,
-        green: p % 2 === 0
-      });
-    }
-
-    var width = 0;
-    var height = 0;
     var mouseX = 0;
     var mouseY = 0;
     var smoothX = 0;
     var smoothY = 0;
-    var rotY = 0;
-    var rotX = 0.25;
     var rafId = null;
 
-    function resize() {
-      var rect = host.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function rotatePoint(pt, ax, ay) {
-      var cosY = Math.cos(ay);
-      var sinY = Math.sin(ay);
-      var x1 = pt.x * cosY - pt.z * sinY;
-      var z1 = pt.x * sinY + pt.z * cosY;
-      var cosX = Math.cos(ax);
-      var sinX = Math.sin(ax);
-      var y2 = pt.y * cosX - z1 * sinX;
-      var z2 = pt.y * sinX + z1 * cosX;
-      return { x: x1, y: y2, z: z2 };
-    }
-
-    function project(pt, cx, cy, scale) {
-      var fov = 3.4;
-      var perspective = fov / (fov + pt.z);
-      return {
-        x: cx + pt.x * scale * perspective,
-        y: cy + pt.y * scale * perspective,
-        z: pt.z,
-        s: perspective
-      };
-    }
-
     function drawFrame() {
-      if (document.hidden || !width || !height) {
-        rafId = window.requestAnimationFrame(drawFrame);
-        return;
+      if (!document.hidden) {
+        smoothX += (mouseX - smoothX) * 0.06;
+        smoothY += (mouseY - smoothY) * 0.06;
+        logoStage.style.transform =
+          "translateY(-50%) rotateX(" +
+          (-smoothY * 14).toFixed(2) +
+          "deg) rotateY(" +
+          (smoothX * 18).toFixed(2) +
+          "deg)";
       }
-
-      ctx.clearRect(0, 0, width, height);
-
-      smoothX += (mouseX - smoothX) * 0.06;
-      smoothY += (mouseY - smoothY) * 0.06;
-      rotY += 0.004;
-
-      var isRtl = document.documentElement.dir === "rtl";
-      var isHome = host.classList.contains("hero-corporate");
-      var cx = isRtl ? width * 0.16 : width * 0.84;
-      var cy = isHome ? height * 0.33 : height * 0.5;
-      var scale = Math.min(width * 0.16, isHome ? 150 : 104);
-
-      // Gentle mouse-driven 3D parallax on the floating NERA logo stage
-      logoStage.style.transform =
-        "translateY(-50%) rotateX(" +
-        (-smoothY * 14).toFixed(2) +
-        "deg) rotateY(" +
-        (smoothX * 18).toFixed(2) +
-        "deg)";
-
-      var ax = rotX + smoothY * 0.35;
-      var ay = rotY + smoothX * 0.4;
-
-      for (var n = 0; n < particles.length; n++) {
-        var par = particles[n];
-        par.theta += par.speed;
-        var px = Math.cos(par.theta) * par.rad;
-        var pz = Math.sin(par.theta) * par.rad;
-        var py = Math.sin(par.theta * 1.4 + par.elev) * 0.6;
-        var rp = rotatePoint({ x: px, y: py, z: pz }, ax * 0.7, ay * 0.4);
-        var pp = project(rp, cx, cy, scale);
-        var alpha = Math.max(0.1, Math.min(0.75, (1.6 - rp.z) * 0.28));
-        ctx.beginPath();
-        ctx.arc(pp.x, pp.y, 1.45 * pp.s + 0.6, 0, Math.PI * 2);
-        ctx.fillStyle = par.green
-          ? "rgba(94, 234, 212," + alpha.toFixed(3) + ")"
-          : "rgba(180, 214, 238," + alpha.toFixed(3) + ")";
-        ctx.fill();
-      }
-
       rafId = window.requestAnimationFrame(drawFrame);
     }
 
@@ -1361,16 +1261,12 @@
       mouseY = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
     }
 
-    resize();
-    window.addEventListener("resize", resize);
     host.addEventListener("mousemove", onMouseMove);
     rafId = window.requestAnimationFrame(drawFrame);
 
     active3DCleanup = function () {
       if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
       host.removeEventListener("mousemove", onMouseMove);
-      if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
       if (logoStage.parentNode) logoStage.parentNode.removeChild(logoStage);
     };
   }

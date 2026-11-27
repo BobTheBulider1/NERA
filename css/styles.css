@@ -2582,9 +2582,9 @@ html[dir="rtl"] .footer-heading {
 }
 
 .hero-3d-logo-layer--front {
-  transform: translateZ(2px);
-  opacity: 0.82;
-  filter: brightness(0) invert(1) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.3));
+  transform: translateZ(0);
+  opacity: 0.22;
+  filter: brightness(0) invert(1);
 }
 
 @keyframes neraLogoFloat3D {
