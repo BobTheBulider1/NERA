@@ -1,8 +1,8 @@
 /**
- * NERA Technical Solutions — Single-File Corporate Multi-View Application
- * All 5 corporate views (Home, About, Solutions, Industries, Contact/RFQ)
- * live cleanly inside index.html with hash routing, EN/AR RTL localization,
- * and interactive 3D animations.
+ * NERA Technical Solutions — Editorial Corporate Multi-View Application
+ * Single-file SPA inside index.html with hash routing (#home, #about,
+ * #solutions, #solutions/<id>, #contact), EN/AR RTL localization,
+ * and photo-led Swiss corporate rendering.
  */
 (function () {
   "use strict";
@@ -24,32 +24,8 @@
   var formLoadedAt = Date.now();
   var contactFormBound = false;
 
-  var ICONS = {
-    "medical-equipment":
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 10h2.5l1.5-3 2 6 1.5-3H17"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>',
-    "medical-instruments":
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/><path d="M4 3h4"/><path d="M12 3h4"/></svg>',
-    "water-treatment":
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2C12 3.2 6.5 9.6 6.5 14a5.5 5.5 0 0 0 11 0C17.5 9.6 12 3.2 12 3.2Z"/><path d="M9.5 15.2a2.8 2.8 0 0 0 3.2 1.8"/><path d="M3 21h18"/></svg>',
-    "alternative-power":
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg>',
-    "analytical-testing":
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v5.2L5.3 17a2.5 2.5 0 0 0 2.2 3.7h9a2.5 2.5 0 0 0 2.2-3.7L14 8.2V3"/><path d="M7.5 14.5h9"/></svg>',
-    healthcare:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M9.5 11h5"/><path d="M12 8.5v5"/></svg>',
-    manufacturing:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 20V9l6 4V9l6 4V5h4v15"/><path d="M9 17h1"/><path d="M14 17h1"/></svg>',
-    "water-utilities":
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M12 3s3.5 3.8 3.5 6a3.5 3.5 0 0 1-7 0C8.5 6.8 12 3 12 3Z"/></svg>',
-    "energy-petroleum":
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m4.9 4.9 2.8 2.8"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m16.3 7.7 2.8-2.8"/><circle cx="12" cy="12" r="4"/><path d="M8 21h8"/><path d="M12 16v5"/></svg>',
-    "development-infrastructure":
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01"/><path d="M15 10h.01"/></svg>',
-    arrow:
-      '<svg class="icon-arrow" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11 5.5 4.5 4.5L11 14.5"/></svg>',
-    check:
-      '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>'
-  };
+  var ARROW_ICON =
+    '<svg class="icon-arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11 5.5 4.5 4.5L11 14.5"/></svg>';
 
   function isEnabledLocale(code) {
     return enabledLocales.indexOf(code) !== -1 && Boolean(data.locales[code]);
@@ -59,25 +35,19 @@
     var params = new URLSearchParams(window.location.search);
     var q = params.get("lang");
     if (q && isEnabledLocale(q)) {
-      try {
-        window.localStorage.setItem("nera_locale", q);
-      } catch (_) {}
+      try { window.localStorage.setItem("nera_locale", q); } catch (_) {}
       return q;
     }
-
     try {
       var stored = window.localStorage.getItem("nera_locale");
       if (stored && isEnabledLocale(stored)) return stored;
     } catch (_) {}
-
     return site.defaultLocale || "en";
   }
 
   function parseRouteFromHash() {
     var raw = (window.location.hash || "").replace(/^#/, "");
-    if (!raw) {
-      return { view: "home", anchor: "", params: {} };
-    }
+    if (!raw) return { view: "home", anchor: "", params: {} };
 
     var parts = raw.split("?");
     var pathPart = parts[0] || "home";
@@ -94,8 +64,7 @@
 
     var params = {};
     if (queryPart) {
-      var usp = new URLSearchParams(queryPart);
-      usp.forEach(function (v, k) {
+      new URLSearchParams(queryPart).forEach(function (v, k) {
         params[k] = v;
       });
     }
@@ -133,9 +102,7 @@
 
   function switchLocale(code) {
     if (!isEnabledLocale(code) || code === activeLocale) return;
-    try {
-      window.localStorage.setItem("nera_locale", code);
-    } catch (_) {}
+    try { window.localStorage.setItem("nera_locale", code); } catch (_) {}
     activeLocale = code;
     renderAll();
   }
@@ -215,7 +182,7 @@
         esc(base + "assets/nera-logo-horizontal.svg") +
         '" alt="' +
         esc(loc.seo.logoAlt) +
-        '" width="184" height="40">' +
+        '" width="175" height="38">' +
         "</a>" +
         '<div class="mobile-controls">' +
         buildLangSwitcherHtml(true) +
@@ -283,7 +250,7 @@
         esc(base + "assets/nera-logo-light.svg") +
         '" alt="' +
         esc(loc.seo.logoAlt) +
-        '" width="166" height="36">' +
+        '" width="156" height="34">' +
         '<p class="footer-about">' +
         esc(loc.footer.tagline) +
         "</p>" +
@@ -375,7 +342,7 @@
   }
 
   /* ========================================================================
-     View Renderers (all 5 views inside index.html)
+     View Renderers
      ======================================================================== */
   function renderHome(loc) {
     var h = loc.home;
@@ -383,7 +350,8 @@
     var heroList = document.getElementById("hero-domain-list");
     if (heroList) {
       heroList.innerHTML = loc.solutions.items
-        .map(function (s) {
+        .map(function (s, idx) {
+          var num = String(idx + 1).padStart(2, "0");
           return (
             '<li><a class="hero-domain-link" href="' +
             esc(routeHref("solutions", s.id)) +
@@ -391,36 +359,15 @@
             esc(s.title) +
             '">' +
             '<span class="hero-domain-top">' +
-            '<span class="hero-domain-icon">' +
-            (ICONS[s.icon] || ICONS["analytical-testing"]) +
+            '<span class="hero-domain-num">' +
+            num +
             "</span>" +
-            ICONS.arrow +
+            ARROW_ICON +
             "</span>" +
-            "<span>" +
+            '<span class="hero-domain-title">' +
             esc(s.shortTitle || s.title) +
             "</span>" +
             "</a></li>"
-          );
-        })
-        .join("");
-    }
-
-    var strip = document.getElementById("capability-strip");
-    if (strip) {
-      strip.innerHTML = h.stripItems
-        .map(function (item) {
-          return (
-            '<div class="capability-cell">' +
-            '<span class="capability-tag">' +
-            esc(item.tag) +
-            "</span>" +
-            '<h2 class="capability-title">' +
-            esc(item.title) +
-            "</h2>" +
-            '<p class="capability-text">' +
-            esc(item.text) +
-            "</p>" +
-            "</div>"
           );
         })
         .join("");
@@ -449,12 +396,24 @@
     var solGrid = document.getElementById("home-solutions-grid");
     if (solGrid) {
       solGrid.innerHTML = loc.solutions.items
-        .map(function (s) {
+        .map(function (s, idx) {
+          var num = String(idx + 1).padStart(2, "0");
+          var detailHref = routeHref("solutions", s.id);
           return (
-            '<article class="solution-card">' +
-            '<div class="icon-box">' +
-            (ICONS[s.icon] || ICONS["analytical-testing"]) +
+            '<article class="solution-card" data-card-href="' +
+            esc(detailHref) +
+            '">' +
+            '<div class="solution-media">' +
+            '<img src="' +
+            esc(base + s.image) +
+            '" alt="' +
+            esc(s.title) +
+            '" loading="lazy">' +
+            '<span class="solution-index">' +
+            num +
+            "</span>" +
             "</div>" +
+            '<div class="solution-body">' +
             "<h3>" +
             esc(s.title) +
             "</h3>" +
@@ -462,77 +421,19 @@
             esc(s.summary) +
             "</p>" +
             '<a class="inline-link" href="' +
-            esc(routeHref("solutions", s.id)) +
+            esc(detailHref) +
             '"><span>' +
-            esc(loc.common.learnMore) +
+            esc(loc.solutions.viewDetails) +
             "</span>" +
-            ICONS.arrow +
+            ARROW_ICON +
             "</a>" +
-            "</article>"
-          );
-        })
-        .join("");
-    }
-
-    var indGrid = document.getElementById("home-industries-grid");
-    if (indGrid) {
-      indGrid.classList.remove("has-active");
-      indGrid.innerHTML = loc.industries.items
-        .map(function (ind, idx) {
-          var num = String(idx + 1).padStart(2, "0");
-          var iconSvg = ICONS[ind.icon] || ICONS.manufacturing;
-          var extras = (ind.challenges || [])
-            .map(function (c) {
-              return "<li>" + ICONS.check + "<span>" + esc(c) + "</span></li>";
-            })
-            .join("");
-
-          return (
-            '<article class="industry-mini-card" tabindex="0">' +
-            '<div class="industry-card-content">' +
-            '<div class="industry-card-top">' +
-            '<div class="icon-box">' +
-            iconSvg +
-            "</div>" +
-            '<span class="industry-card-num">' +
-            num +
-            "</span>" +
-            "</div>" +
-            "<h3>" +
-            esc(ind.title) +
-            "</h3>" +
-            "<p>" +
-            esc(ind.summary) +
-            "</p>" +
-            '<ul class="industry-card-extras">' +
-            extras +
-            "</ul>" +
-            '<div class="industry-card-actions">' +
-            '<a class="inline-link" href="' +
-            esc(routeHref("industries", ind.id)) +
-            '"><span>' +
-            esc(loc.common.learnMore) +
-            "</span>" +
-            ICONS.arrow +
-            "</a>" +
-            '<a class="btn btn-green btn-sm industry-card-rfq" href="' +
-            esc(routeHref("contact", null, { mode: "rfq", industry: ind.id })) +
-            '"><span>' +
-            esc(loc.common.requestQuote) +
-            "</span>" +
-            ICONS.arrow +
-            "</a>" +
-            "</div>" +
-            "</div>" +
-            '<div class="industry-card-visual" aria-hidden="true">' +
-            iconSvg +
             "</div>" +
             "</article>"
           );
         })
         .join("");
 
-      setupIndustriesHoverShowcase(indGrid);
+      bindClickableCards(solGrid);
     }
 
     var whyGrid = document.getElementById("home-why-grid");
@@ -554,51 +455,6 @@
           );
         })
         .join("");
-    }
-  }
-
-  function setupIndustriesHoverShowcase(grid) {
-    if (!grid) return;
-    var cards = Array.prototype.slice.call(grid.querySelectorAll(".industry-mini-card"));
-
-    function activate(card) {
-      grid.classList.add("has-active");
-      cards.forEach(function (c) {
-        c.classList.toggle("is-expanded", c === card);
-      });
-    }
-
-    function resetAll() {
-      if (grid._hoverTimer) {
-        window.clearTimeout(grid._hoverTimer);
-        grid._hoverTimer = null;
-      }
-      grid.classList.remove("has-active");
-      grid.querySelectorAll(".industry-mini-card").forEach(function (c) {
-        c.classList.remove("is-expanded");
-      });
-    }
-
-    cards.forEach(function (card) {
-      card.addEventListener("mouseenter", function () {
-        if (grid._hoverTimer) window.clearTimeout(grid._hoverTimer);
-        grid._hoverTimer = window.setTimeout(function () {
-          activate(card);
-        }, 25);
-      });
-      card.addEventListener("focus", function () {
-        activate(card);
-      });
-    });
-
-    if (!grid.dataset.showcaseBound) {
-      grid.dataset.showcaseBound = "1";
-      grid.addEventListener("mouseleave", resetAll);
-      grid.addEventListener("focusout", function (e) {
-        if (!grid.contains(e.relatedTarget)) {
-          resetAll();
-        }
-      });
     }
   }
 
@@ -679,7 +535,6 @@
         btn.addEventListener("click", function () {
           activeSolutionFilter = btn.getAttribute("data-filter-id");
           renderSolutions(data.locales[activeLocale]);
-          init3DTiltCards();
         });
       });
     }
@@ -687,45 +542,53 @@
     var list = document.getElementById("solutions-detail-list");
     if (list) {
       list.innerHTML = s.items
-        .map(function (item) {
+        .map(function (item, idx) {
+          var num = String(idx + 1).padStart(2, "0");
           var isHidden = activeSolutionFilter !== "all" && activeSolutionFilter !== item.id;
+          var detailHref = routeHref("solutions", item.id);
           var rfqHref = routeHref("contact", null, { mode: "rfq", solution: item.id });
           var scopeItems = item.scope
             .map(function (line) {
-              return "<li>" + ICONS.check + "<span>" + esc(line) + "</span></li>";
-            })
-            .join("");
-          var sectorTags = item.sectors
-            .map(function (sec) {
-              return '<span class="sector-tag">' + esc(sec) + "</span>";
+              return "<li>" + esc(line) + "</li>";
             })
             .join("");
 
-          var detailHref = routeHref("solutions", item.id);
           return (
-            '<article class="solution-detail-card is-clickable" id="sol-' +
+            '<article class="solution-detail-card" id="sol-' +
             esc(item.id) +
-            '" data-solution-href="' +
+            '" data-card-href="' +
             esc(detailHref) +
             '"' +
             (isHidden ? " hidden" : "") +
             ">" +
-            "<div>" +
-            '<div class="solution-detail-head">' +
-            '<div class="icon-box">' +
-            (ICONS[item.icon] || ICONS["analytical-testing"]) +
+            '<div class="solution-row-media">' +
+            '<img src="' +
+            esc(base + item.image) +
+            '" alt="' +
+            esc(item.title) +
+            '" loading="lazy">' +
+            '<span class="solution-index">' +
+            num +
+            "</span>" +
             "</div>" +
+            '<div class="solution-row-body">' +
+            "<div>" +
+            '<p class="solution-row-kicker">' +
+            esc(s.eyebrow) +
+            " / " +
+            num +
+            "</p>" +
             '<h2><a href="' +
             esc(detailHref) +
             '" style="color:inherit">' +
             esc(item.title) +
             "</a></h2>" +
-            "</div>" +
             '<p class="solution-detail-desc">' +
             esc(item.description) +
             "</p>" +
-            '<div class="tag-row">' +
-            sectorTags +
+            '<ul class="editorial-list">' +
+            scopeItems +
+            "</ul>" +
             "</div>" +
             '<div class="solution-card-actions">' +
             '<a class="btn btn-blue btn-sm" href="' +
@@ -733,36 +596,23 @@
             '"><span>' +
             esc(s.viewDetails) +
             "</span>" +
-            ICONS.arrow +
+            ARROW_ICON +
             "</a>" +
             '<a class="btn btn-green btn-sm" href="' +
             esc(rfqHref) +
             '"><span>' +
             esc(loc.common.inquireNow) +
             "</span>" +
-            ICONS.arrow +
+            ARROW_ICON +
             "</a>" +
             "</div>" +
-            "</div>" +
-            '<div class="scope-panel">' +
-            "<h3>" +
-            esc(s.scopeHeading) +
-            "</h3>" +
-            '<ul class="check-list">' +
-            scopeItems +
-            "</ul>" +
             "</div>" +
             "</article>"
           );
         })
         .join("");
 
-      list.querySelectorAll("[data-solution-href]").forEach(function (card) {
-        card.addEventListener("click", function (e) {
-          if (e.target.closest("a, button")) return;
-          window.location.hash = card.getAttribute("data-solution-href");
-        });
-      });
+      bindClickableCards(list);
     }
   }
 
@@ -774,11 +624,12 @@
       }) || s.items[0];
     if (!item) return;
 
+    var banner = document.getElementById("sol-detail-banner");
     var crumb = document.getElementById("sol-detail-crumb");
     var titleEl = document.getElementById("sol-detail-title");
     var summaryEl = document.getElementById("sol-detail-summary");
     var descEl = document.getElementById("sol-detail-description");
-    var iconEl = document.getElementById("sol-detail-icon");
+    var imgEl = document.getElementById("sol-detail-image");
     var scopeEl = document.getElementById("sol-detail-scope");
     var supportEl = document.getElementById("sol-detail-support");
     var sectorsEl = document.getElementById("sol-detail-sectors");
@@ -791,14 +642,17 @@
     if (titleEl) titleEl.textContent = item.title;
     if (summaryEl) summaryEl.textContent = item.summary;
     if (descEl) descEl.textContent = item.description;
-    if (iconEl) iconEl.innerHTML = ICONS[item.icon] || ICONS["analytical-testing"];
+    if (imgEl && item.image) {
+      imgEl.src = base + item.image;
+      imgEl.alt = item.title;
+    }
     if (heroRfq) heroRfq.setAttribute("href", rfqHref);
     if (sideRfq) sideRfq.setAttribute("href", rfqHref);
 
     if (scopeEl) {
       scopeEl.innerHTML = item.scope
         .map(function (line) {
-          return "<li>" + ICONS.check + "<span>" + esc(line) + "</span></li>";
+          return "<li>" + esc(line) + "</li>";
         })
         .join("");
     }
@@ -806,7 +660,7 @@
     if (supportEl && s.supportPoints) {
       supportEl.innerHTML = s.supportPoints
         .map(function (pt) {
-          return "<li>" + ICONS.check + "<span>" + esc(pt) + "</span></li>";
+          return "<li>" + esc(pt) + "</li>";
         })
         .join("");
     }
@@ -825,11 +679,19 @@
           return o.id !== item.id;
         })
         .map(function (o) {
+          var oHref = routeHref("solutions", o.id);
           return (
-            '<article class="solution-card">' +
-            '<div class="icon-box">' +
-            (ICONS[o.icon] || ICONS["analytical-testing"]) +
+            '<article class="solution-card" data-card-href="' +
+            esc(oHref) +
+            '">' +
+            '<div class="solution-media">' +
+            '<img src="' +
+            esc(base + o.image) +
+            '" alt="' +
+            esc(o.title) +
+            '" loading="lazy">' +
             "</div>" +
+            '<div class="solution-body">' +
             "<h3>" +
             esc(o.title) +
             "</h3>" +
@@ -837,89 +699,35 @@
             esc(o.summary) +
             "</p>" +
             '<a class="inline-link" href="' +
-            esc(routeHref("solutions", o.id)) +
+            esc(oHref) +
             '"><span>' +
             esc(s.viewDetails) +
             "</span>" +
-            ICONS.arrow +
+            ARROW_ICON +
             "</a>" +
+            "</div>" +
             "</article>"
           );
         })
         .join("");
+
+      bindClickableCards(othersEl);
     }
   }
 
-  function renderIndustries(loc) {
-    var ind = loc.industries;
-    var solutionMap = {};
-    loc.solutions.items.forEach(function (s) {
-      solutionMap[s.id] = s.shortTitle || s.title;
+  function bindClickableCards(container) {
+    if (!container) return;
+    container.querySelectorAll("[data-card-href]").forEach(function (card) {
+      card.addEventListener("click", function (e) {
+        if (e.target.closest("a, button")) return;
+        window.location.hash = card.getAttribute("data-card-href");
+      });
     });
-
-    var grid = document.getElementById("industries-full-grid");
-    if (grid) {
-      grid.innerHTML = ind.items
-        .map(function (item) {
-          var challenges = item.challenges
-            .map(function (c) {
-              return "<li>" + ICONS.check + "<span>" + esc(c) + "</span></li>";
-            })
-            .join("");
-
-          var related = item.solutions
-            .map(function (sid) {
-              return (
-                '<a class="related-pill" href="' +
-                esc(routeHref("solutions", sid)) +
-                '">' +
-                esc(solutionMap[sid] || sid) +
-                "</a>"
-              );
-            })
-            .join("");
-
-          var rfqHref = routeHref("contact", null, { mode: "rfq", industry: item.id });
-
-          return (
-            '<article class="industry-full-card" id="ind-' +
-            esc(item.id) +
-            '">' +
-            '<div class="industry-full-head">' +
-            '<div class="icon-box icon-box--green">' +
-            (ICONS[item.icon] || ICONS.manufacturing) +
-            "</div>" +
-            "<h2>" +
-            esc(item.title) +
-            "</h2>" +
-            "</div>" +
-            '<p class="industry-full-summary">' +
-            esc(item.summary) +
-            "</p>" +
-            '<ul class="check-list" style="margin-bottom:1.35rem">' +
-            challenges +
-            "</ul>" +
-            '<div class="industry-related">' +
-            '<div><span class="channel-label" style="margin-bottom:0.4rem">' +
-            esc(ind.relatedLabel) +
-            '</span><div class="related-pills">' +
-            related +
-            "</div></div>" +
-            '<a class="btn btn-outline-blue btn-sm" href="' +
-            esc(rfqHref) +
-            '"><span>' +
-            esc(ind.ctaLabel) +
-            "</span>" +
-            ICONS.arrow +
-            "</a>" +
-            "</div>" +
-            "</article>"
-          );
-        })
-        .join("");
-    }
   }
 
+  /* ========================================================================
+     Contact & RFQ
+     ======================================================================== */
   function renderContact(loc) {
     var c = loc.contact;
 
@@ -959,7 +767,7 @@
         .map(function (txt, idx) {
           return (
             '<li><span class="step-dot">' +
-            String(idx + 1) +
+            String(idx + 1).padStart(2, "0") +
             "</span><span>" +
             esc(txt) +
             "</span></li>"
@@ -967,27 +775,6 @@
         })
         .join("");
     }
-
-    populateSelect(
-      "field-inquiry-type",
-      c.form.inquiryTypeDefault,
-      loc.solutions.items
-        .map(function (s) {
-          return { value: s.id, label: s.title };
-        })
-        .concat([
-          { value: "partnership", label: c.form.inquiryPartnership },
-          { value: "general", label: c.form.inquiryGeneral }
-        ])
-    );
-
-    populateSelect(
-      "field-industry",
-      c.form.industryDefault,
-      loc.industries.items.map(function (ind) {
-        return { value: ind.id, label: ind.title };
-      })
-    );
 
     populateSelect(
       "field-solution",
@@ -1000,10 +787,6 @@
     if (activeRouteParams.solution) {
       var solEl = document.getElementById("field-solution");
       if (solEl) solEl.value = activeRouteParams.solution;
-    }
-    if (activeRouteParams.industry) {
-      var indEl = document.getElementById("field-industry");
-      if (indEl) indEl.value = activeRouteParams.industry;
     }
 
     applyFormModeUI(loc);
@@ -1054,12 +837,7 @@
       "field-name",
       "field-org",
       "field-email",
-      "field-inquiry-type",
-      "field-industry",
       "field-solution",
-      "field-application",
-      "field-location",
-      "field-attachment",
       "field-message",
       "field-consent"
     ];
@@ -1130,7 +908,6 @@
       var nameVal = val("field-name");
       var orgVal = val("field-org");
       var emailVal = val("field-email");
-      var phoneVal = val("field-phone");
       var msgVal = val("field-message");
       var consentEl = document.getElementById("field-consent");
 
@@ -1141,54 +918,17 @@
         hasErr = true;
       }
 
-      var topicSummary = "";
+      var topicSummary = loc.contact.tabs.inquiry;
       var extraBody = "";
 
-      if (activeFormMode === "inquiry") {
-        var typeEl = document.getElementById("field-inquiry-type");
-        if (!typeEl || !typeEl.value) {
-          setFieldError("field-inquiry-type", v.inquiryTypeRequired);
+      if (activeFormMode === "rfq") {
+        var solEl = document.getElementById("field-solution");
+        if (!solEl || !solEl.value) {
+          setFieldError("field-solution", v.solutionRequired);
           hasErr = true;
         } else {
-          topicSummary = typeEl.options[typeEl.selectedIndex].text;
-        }
-      } else {
-        var indEl = document.getElementById("field-industry");
-        var solEl = document.getElementById("field-solution");
-        var appVal = val("field-application");
-        var locVal = val("field-location");
-        var fileEl = document.getElementById("field-attachment");
-
-        if (!indEl || !indEl.value) { setFieldError("field-industry", v.industryRequired); hasErr = true; }
-        if (!solEl || !solEl.value) { setFieldError("field-solution", v.solutionRequired); hasErr = true; }
-        if (!appVal) { setFieldError("field-application", v.applicationRequired); hasErr = true; }
-        if (!locVal) { setFieldError("field-location", v.locationRequired); hasErr = true; }
-
-        if (fileEl && fileEl.files && fileEl.files.length > 0) {
-          var file = fileEl.files[0];
-          var ext = "." + (file.name.split(".").pop() || "").toLowerCase();
-          var allowed = site.form.allowedExtensions || [".pdf"];
-          var maxBytes = (site.form.maxFileSizeMb || 10) * 1024 * 1024;
-          if (allowed.indexOf(ext) === -1) {
-            setFieldError("field-attachment", v.fileInvalidType);
-            hasErr = true;
-          } else if (file.size > maxBytes) {
-            setFieldError("field-attachment", v.fileTooLarge);
-            hasErr = true;
-          }
-        }
-
-        if (solEl && solEl.value) {
           topicSummary = "RFQ: " + solEl.options[solEl.selectedIndex].text;
-          extraBody =
-            "\nIndustry: " +
-            (indEl && indEl.value ? indEl.options[indEl.selectedIndex].text : "") +
-            "\nSolution: " +
-            solEl.options[solEl.selectedIndex].text +
-            "\nApplication: " +
-            appVal +
-            "\nLocation: " +
-            locVal;
+          extraBody = "\nSolution Area: " + solEl.options[solEl.selectedIndex].text;
         }
       }
 
@@ -1219,9 +959,8 @@
             orgVal +
             "\nEmail: " +
             emailVal +
-            (phoneVal ? "\nPhone: " + phoneVal : "") +
             extraBody +
-            "\n\nDetails:\n" +
+            "\n\nMessage:\n" +
             msgVal
         );
         mailtoEl.href = "mailto:" + site.contact.email + "?subject=" + subj + "&body=" + body;
@@ -1251,7 +990,7 @@
   }
 
   /* ========================================================================
-     Shared UI Utilities (Mobile Nav, Privacy Modal)
+     Mobile Nav, Privacy Modal & Subtle Scroll Reveal
      ======================================================================== */
   function setupMobileNav() {
     var toggle = document.getElementById("menu-toggle");
@@ -1300,51 +1039,22 @@
     }
   });
 
-  /* ========================================================================
-     3D Visual Engine (Canvas Wireframe Geometry, 3D Card Tilt & Scroll Reveal)
-     ======================================================================== */
-  var prefersReducedMotion = false;
-  var active3DCleanup = null;
-
-  function initHero3DCanvas() {
-    // Transparent floating hero logo disabled per user request
-    if (active3DCleanup) {
-      active3DCleanup();
-      active3DCleanup = null;
-    }
-    document.querySelectorAll(".hero-3d-logo-stage, .hero-3d-canvas").forEach(function (el) {
-      el.remove();
-    });
-  }
-
-  function init3DTiltCards() {
-    // Card hover tilt movement disabled per user request
-  }
-
-  function init3DScrollReveal() {
-    if (prefersReducedMotion) return;
-
+  function initScrollReveal() {
     var activeSection = document.querySelector('.page-view[data-view="' + activeView + '"]');
-    if (!activeSection) return;
+    if (!activeSection || !("IntersectionObserver" in window)) return;
 
-    var revealSelector = [
-      ".capability-cell",
+    var selector = [
       ".solution-card",
-      ".industry-mini-card",
       ".why-card",
-      ".pillar-card",
       ".mv-card",
       ".process-step",
       ".solution-detail-card",
-      ".industry-full-card",
       ".cta-banner",
       ".panel-card",
       ".profile-card"
     ].join(",");
 
-    var nodes = Array.prototype.slice.call(activeSection.querySelectorAll(revealSelector));
-    if (!nodes.length || !("IntersectionObserver" in window)) return;
-
+    var nodes = Array.prototype.slice.call(activeSection.querySelectorAll(selector));
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -1354,17 +1064,17 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.08 }
     );
 
     nodes.forEach(function (el, idx) {
       el.classList.remove("is-visible");
       var rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.94) {
-        el.classList.add("reveal-3d", "is-visible");
+        el.classList.add("reveal-up", "is-visible");
       } else {
-        el.style.setProperty("--reveal-delay", ((idx % 4) * 65) + "ms");
-        el.classList.add("reveal-3d");
+        el.style.setProperty("--reveal-delay", ((idx % 4) * 55) + "ms");
+        el.classList.add("reveal-up");
         observer.observe(el);
       }
     });
@@ -1380,7 +1090,6 @@
     activeRouteParams = route.params;
     activeSolutionId = "";
 
-    // Open dedicated individual Solution Detail page on #solutions/<solution-id>
     if (activeView === "solutions" && activeAnchor) {
       var locItems = (data.locales[activeLocale] && data.locales[activeLocale].solutions.items) || [];
       var matchedSol = locItems.find(function (s) {
@@ -1412,17 +1121,6 @@
     renderAll();
 
     if (shouldScroll) {
-      if (activeAnchor) {
-        var prefix = activeView === "industries" ? "ind-" : "";
-        var targetEl =
-          document.getElementById(prefix + activeAnchor) || document.getElementById(activeAnchor);
-        if (targetEl) {
-          window.setTimeout(function () {
-            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          }, 50);
-          return;
-        }
-      }
       window.scrollTo({ top: 0, behavior: "instant" });
     }
   }
@@ -1468,9 +1166,7 @@
     if (activeView === "solution-detail") renderSolutionDetail(loc);
     renderContact(loc);
     setupContactInteractions();
-
-    initHero3DCanvas();
-    init3DScrollReveal();
+    initScrollReveal();
   }
 
   window.addEventListener("hashchange", function () {
@@ -1478,14 +1174,4 @@
   });
 
   syncActiveViewFromHash(false);
-  if (activeAnchor) {
-    var pref = activeView === "solutions" ? "sol-" : activeView === "industries" ? "ind-" : "";
-    var initialTarget =
-      document.getElementById(pref + activeAnchor) || document.getElementById(activeAnchor);
-    if (initialTarget) {
-      window.setTimeout(function () {
-        initialTarget.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 80);
-    }
-  }
 })();

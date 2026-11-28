@@ -246,7 +246,7 @@ window.NERA_CONTENT = {
         items: [
           {
             id: "medical-equipment",
-            icon: "medical-equipment",
+            image: "assets/images/sol-medical.jpg",
             shortTitle: "Medical Equipment & Instruments",
             title: "Medical Equipment, Instruments & Tools",
             summary:
@@ -263,7 +263,7 @@ window.NERA_CONTENT = {
           },
           {
             id: "water-treatment",
-            icon: "water-treatment",
+            image: "assets/images/sol-water.jpg",
             shortTitle: "Water Treatment",
             title: "Water Treatment - Industrial & Other Applications",
             summary:
@@ -280,7 +280,7 @@ window.NERA_CONTENT = {
           },
           {
             id: "alternative-power",
-            icon: "alternative-power",
+            image: "assets/images/sol-power.jpg",
             shortTitle: "Alternative Power",
             title: "Alternative Power Solutions",
             summary:
@@ -297,7 +297,7 @@ window.NERA_CONTENT = {
           },
           {
             id: "analytical-testing",
-            icon: "analytical-testing",
+            image: "assets/images/sol-analytical.jpg",
             shortTitle: "Analytical & Testing",
             title: "Analytical & Testing Equipment - Petroleum & Inorganic Materials",
             summary:
@@ -393,10 +393,10 @@ window.NERA_CONTENT = {
         eyebrow: "Contact & Business Inquiries",
         title: "Connect with NERA Technical Solutions",
         subtitle:
-          "Send a general business inquiry or submit a structured Request for Quotation (RFQ) with your technical requirements.",
+          "Reach out with a brief message or select a solution area to request a quotation. We will follow up directly by email.",
         tabs: {
-          inquiry: "General Business Inquiry",
-          rfq: "Request for Quotation (RFQ)"
+          inquiry: "General Inquiry",
+          rfq: "Request a Quote (RFQ)"
         },
         channelsTitle: "Direct Channels",
         emailLabel: "Business Email",
@@ -405,54 +405,34 @@ window.NERA_CONTENT = {
         whatsappAction: "WhatsApp",
         processTitle: "What Happens Next",
         processItems: [
-          "Your inquiry or RFQ is reviewed by our technical coordination team.",
-          "If additional specification details are needed, we follow up directly by email.",
-          "We provide a structured commercial or technical response."
+          "Our team reviews your message.",
+          "We follow up directly via email to discuss details as needed.",
+          "You receive a clear response or quotation."
         ],
         form: {
           name: "Full Name",
-          namePlaceholder: "Your full name",
-          organization: "Organization / Company",
-          organizationPlaceholder: "Company or institution name",
+          namePlaceholder: "Your name",
+          organization: "Company / Organization",
+          organizationPlaceholder: "Company name",
           email: "Business Email",
           emailPlaceholder: "name@company.com",
-          phone: "Phone Number (Optional)",
-          phonePlaceholder: "+000 00 000 0000",
-          inquiryType: "Inquiry Topic",
-          inquiryTypeDefault: "Select a topic",
-          inquiryGeneral: "General Business Inquiry",
-          inquiryPartnership: "Manufacturer / Technology Partnership",
-          industry: "Industry / Sector",
-          industryDefault: "Select your industry",
-          solution: "Requested Equipment / Solution",
-          solutionDefault: "Select a solution category",
-          application: "Application / Project Use",
-          applicationPlaceholder: "e.g., Hospital department, industrial plant water line, QA lab",
-          location: "Project / Delivery Location",
-          locationPlaceholder: "City, Country",
-          attachment: "Specification Attachment (Optional)",
-          attachmentHelp: "Accepted: PDF, DOC/DOCX, XLS/XLSX, PNG, JPG — max 10 MB.",
-          message: "Message / Technical Details",
-          messagePlaceholder: "Share a concise summary of your inquiry, required quantities, or technical specifications.",
+          solution: "Solution Area",
+          solutionDefault: "Select a solution area",
+          message: "Message",
+          messagePlaceholder: "How can we help you? Feel free to share a short note.",
           consent:
-            "I agree that NERA Technical Solutions may use these details solely to respond to my inquiry or RFQ. Please avoid submitting sensitive personal data.",
-          submitInquiry: "Send Business Inquiry",
-          submitRfq: "Submit RFQ Request",
-          submitting: "Submitting..."
+            "I agree that NERA Technical Solutions may use these details solely to respond to my inquiry.",
+          submitInquiry: "Send Message",
+          submitRfq: "Request a Quote",
+          submitting: "Sending..."
         },
         validation: {
-          nameRequired: "Please enter your full name.",
-          organizationRequired: "Please enter your organization or company name.",
-          emailRequired: "Please enter a valid business email address.",
-          inquiryTypeRequired: "Please select an inquiry topic.",
-          industryRequired: "Please select an industry.",
-          solutionRequired: "Please select a solution category.",
-          applicationRequired: "Please briefly describe the application.",
-          locationRequired: "Please specify the project or delivery location.",
-          messageRequired: "Please enter your message or technical summary.",
-          fileInvalidType: "Unsupported file type. Allowed: PDF, Word, Excel, PNG, JPG.",
-          fileTooLarge: "File exceeds the 10 MB limit. Please attach a smaller document.",
-          consentRequired: "Please confirm the privacy consent before submitting.",
+          nameRequired: "Please enter your name.",
+          organizationRequired: "Please enter your company or organization name.",
+          emailRequired: "Please enter a valid email address.",
+          solutionRequired: "Please select a solution area.",
+          messageRequired: "Please enter a brief message.",
+          consentRequired: "Please confirm the privacy consent before sending.",
           spamDetected: "Submission could not be verified. Please wait a moment and try again."
         },
         confirmation: {
@@ -691,7 +671,7 @@ window.NERA_CONTENT = {
         items: [
           {
             id: "medical-equipment",
-            icon: "medical-equipment",
+            image: "assets/images/sol-medical.jpg",
             shortTitle: "المعدات والأدوات الطبية",
             title: "المعدات والأدوات والمستلزمات الطبية",
             summary:
@@ -708,7 +688,7 @@ window.NERA_CONTENT = {
           },
           {
             id: "water-treatment",
-            icon: "water-treatment",
+            image: "assets/images/sol-water.jpg",
             shortTitle: "معالجة المياه",
             title: "معالجة المياه — التطبيقات الصناعية والأخرى",
             summary:
@@ -725,7 +705,7 @@ window.NERA_CONTENT = {
           },
           {
             id: "alternative-power",
-            icon: "alternative-power",
+            image: "assets/images/sol-power.jpg",
             shortTitle: "الطاقة البديلة",
             title: "حلول الطاقة البديلة",
             summary:
@@ -742,7 +722,7 @@ window.NERA_CONTENT = {
           },
           {
             id: "analytical-testing",
-            icon: "analytical-testing",
+            image: "assets/images/sol-analytical.jpg",
             shortTitle: "التحليل والاختبار",
             title: "معدات التحليل والاختبار — البترول والمواد غير العضوية",
             summary:
@@ -838,10 +818,10 @@ window.NERA_CONTENT = {
         eyebrow: "التواصل وطلبات عروض الأسعار",
         title: "تواصل مع نيرا للحلول التقنية",
         subtitle:
-          "أرسل استفسار أعمال عام أو قدّم طلب عرض سعر فني منظّم (RFQ) مع تفاصيل تطبيقك ومتطلباتك.",
+          "أرسل رسالة موجزة أو اختر مجال الحل لطلب عرض سعر، وسنتواصل معك مباشرة عبر البريد الإلكتروني.",
         tabs: {
-          inquiry: "استفسار أعمال عام",
-          rfq: "طلب عرض سعر فني (RFQ)"
+          inquiry: "استفسار عام",
+          rfq: "طلب عرض سعر (RFQ)"
         },
         channelsTitle: "قنوات التواصل المباشر",
         emailLabel: "البريد الإلكتروني للأعمال",
@@ -850,54 +830,34 @@ window.NERA_CONTENT = {
         whatsappAction: "واتساب",
         processTitle: "الخطوات التالية",
         processItems: [
-          "يراجع فريق التنسيق الفني استفسارك أو طلب عرض السعر.",
-          "في حال الحاجة لتفاصيل فنية إضافية نتواصل معك مباشرة عبر البريد الإلكتروني.",
-          "نقدّم رداً تجارياً أو فنياً منظماً وواضحاً."
+          "يراجع فريقنا رسالتك.",
+          "نتواصل معك مباشرة عبر البريد الإلكتروني عند الحاجة لأي تفاصيل إضافية.",
+          "نقدّم لك رداً واضحاً أو عرض سعر مناسب."
         ],
         form: {
           name: "الاسم الكامل",
-          namePlaceholder: "الاسم الكامل",
+          namePlaceholder: "الاسم",
           organization: "الشركة أو المؤسسة",
-          organizationPlaceholder: "اسم الشركة أو الجهة",
+          organizationPlaceholder: "اسم الشركة",
           email: "البريد الإلكتروني للعمل",
           emailPlaceholder: "name@company.com",
-          phone: "رقم الهاتف (اختياري)",
-          phonePlaceholder: "+000 00 000 0000",
-          inquiryType: "موضوع الاستفسار",
-          inquiryTypeDefault: "اختر موضوع الاستفسار",
-          inquiryGeneral: "استفسار أعمال عام",
-          inquiryPartnership: "شراكة مع مصنّعين أو مزوّدي تقنية",
-          industry: "القطاع",
-          industryDefault: "اختر القطاع",
-          solution: "المعدات / الحل المطلوب",
+          solution: "مجال الحل",
           solutionDefault: "اختر مجال الحل",
-          application: "التطبيق أو الاستخدام",
-          applicationPlaceholder: "مثال: قسم مستشفى، خط معالجة مياه صناعي، مختبر ضبط جودة",
-          location: "موقع المشروع أو التسليم",
-          locationPlaceholder: "المدينة، الدولة",
-          attachment: "ملف المواصفات (اختياري)",
-          attachmentHelp: "الملفات المدعومة: PDF, DOC/DOCX, XLS/XLSX, PNG, JPG — بحد أقصى 10 ميجابايت.",
-          message: "الرسالة / التفاصيل الفنية",
-          messagePlaceholder: "اذكر ملخصاً واضحاً لاستفسارك أو الكميات المطلوبة أو المواصفات الفنية.",
+          message: "الرسالة",
+          messagePlaceholder: "كيف يمكننا مساعدتك؟ يمكنك كتابة ملاحظة موجزة.",
           consent:
-            "أوافق على استخدام نيرا للحلول التقنية لهذه البيانات فقط للرد على استفساري أو طلب عرض السعر. يُرجى تجنب إرسال بيانات شخصية حساسة.",
-          submitInquiry: "إرسال استفسار الأعمال",
-          submitRfq: "إرسال طلب عرض السعر",
+            "أوافق على استخدام نيرا للحلول التقنية لهذه البيانات فقط للرد على استفساري.",
+          submitInquiry: "إرسال الرسالة",
+          submitRfq: "طلب عرض سعر",
           submitting: "جارٍ الإرسال..."
         },
         validation: {
-          nameRequired: "يُرجى إدخال الاسم الكامل.",
+          nameRequired: "يُرجى إدخال الاسم.",
           organizationRequired: "يُرجى إدخال اسم الشركة أو المؤسسة.",
-          emailRequired: "يُرجى إدخال بريد إلكتروني صحيح للعمل.",
-          inquiryTypeRequired: "يُرجى اختيار موضوع الاستفسار.",
-          industryRequired: "يُرجى اختيار القطاع.",
-          solutionRequired: "يُرجى اختيار مجال الحل المطلوب.",
-          applicationRequired: "يُرجى وصف التطبيق أو الاستخدام بإيجاز.",
-          locationRequired: "يُرجى تحديد موقع المشروع أو التسليم.",
-          messageRequired: "يُرجى كتابة الرسالة أو الملخص الفني.",
-          fileInvalidType: "نوع الملف غير مدعوم. الأنواع المسموحة: PDF, Word, Excel, PNG, JPG.",
-          fileTooLarge: "حجم الملف يتجاوز الحد المسموح (10 ميجابايت).",
-          consentRequired: "يُرجى تأكيد الموافقة على إشعار الخصوصية قبل الإرسال.",
+          emailRequired: "يُرجى إدخال بريد إلكتروني صحيح.",
+          solutionRequired: "يُرجى اختيار مجال الحل.",
+          messageRequired: "يُرجى كتابة رسالة موجزة.",
+          consentRequired: "يُرجى تأكيد الموافقة قبل الإرسال.",
           spamDetected: "تعذّر التحقق من الإرسال. يُرجى الانتظار لحظة والمحاولة مجدداً."
         },
         confirmation: {

@@ -24,8 +24,8 @@
          =================================================================== -->
     <div class="page-view" data-view="home">
       <section class="hero-corporate" aria-labelledby="hero-title">
-        <div class="container hero-grid">
-          <div>
+        <div class="container">
+          <div class="hero-main">
             <h1 class="hero-title" id="hero-title" data-i18n="home.headline">New Era Technical Solutions</h1>
             <p class="hero-subtitle" data-i18n="home.subheading">
               Supplying specialized equipment, instrumentation, and engineered solutions across healthcare, water treatment, alternative power, industrial operations, and analytical testing.
@@ -33,94 +33,77 @@
             <div class="hero-actions">
               <a class="btn btn-green" id="home-hero-solutions-btn" href="#solutions">
                 <span data-i18n="home.primaryCta">Explore Solutions</span>
-                <svg class="icon-arrow" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11 5.5 4.5 4.5L11 14.5"/></svg>
+                <svg class="icon-arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11 5.5 4.5 4.5L11 14.5"/></svg>
               </a>
               <a class="btn btn-outline-light" id="home-hero-rfq-btn" href="#contact?mode=rfq" data-i18n="home.secondaryCta">Request a Quote</a>
             </div>
           </div>
+        </div>
 
-          <aside class="hero-panel" aria-label="Business Lines">
-            <div class="hero-panel-head">
-              <div>
-                <p class="hero-panel-eyebrow" data-i18n="home.panelEyebrow">Core Business Lines</p>
-                <h2 class="hero-panel-title" data-i18n="home.panelTitle">Four Specialized Domains</h2>
-              </div>
-            </div>
+        <div class="hero-divisions-bar" aria-label="Core Business Lines">
+          <div class="container">
             <ul class="hero-domain-list" id="hero-domain-list"></ul>
-            <p class="hero-panel-note" data-i18n="home.panelNote">
-              NERA stands for New Era — structured technical sourcing for institutional and industrial buyers.
-            </p>
-          </aside>
+          </div>
         </div>
       </section>
 
-      <div class="container capability-strip-wrap">
-        <div class="capability-strip" id="capability-strip"></div>
-      </div>
-
+      <!-- About NERA Preview -->
       <section class="section" aria-labelledby="home-about-title">
         <div class="container split-grid">
           <div>
             <p class="eyebrow" data-i18n="home.aboutEyebrow">About NERA</p>
             <h2 class="section-title" id="home-about-title" data-i18n="home.aboutTitle">Established Technical Expertise Across Critical Sectors</h2>
-            <p class="lead-quote" data-i18n="home.aboutLead">
-              NERA Technical Solutions supplies specialized equipment and technical solutions for healthcare, water treatment, alternative power, industrial applications, and analytical testing. We welcome business inquiries and partnerships.
-            </p>
-            <p class="body-copy" data-i18n="home.aboutBody">
-              We bridge operational requirements with reliable technical equipment, supporting institutional buyers, project operators, and industrial facilities with disciplined sourcing and transparent communication.
-            </p>
+            <p class="lead-quote" data-i18n="home.aboutLead"></p>
+            <p class="body-copy" data-i18n="home.aboutBody"></p>
             <a class="btn btn-blue" id="home-about-btn" href="#about">
               <span data-i18n="home.aboutCta">Discover Who We Are</span>
-              <svg class="icon-arrow" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11 5.5 4.5 4.5L11 14.5"/></svg>
+              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11 5.5 4.5 4.5L11 14.5"/></svg>
             </a>
           </div>
           <div class="pillar-stack" id="home-about-pillars"></div>
         </div>
       </section>
 
+      <!-- Four Core Solutions (2x2 Editorial Photo Grid) -->
       <section class="section section--surface" aria-labelledby="home-solutions-title">
         <div class="container">
           <div class="section-head">
             <div class="section-head-copy">
               <p class="eyebrow" data-i18n="home.solutionsEyebrow">Business Lines</p>
               <h2 class="section-title" id="home-solutions-title" data-i18n="home.solutionsTitle">Our Four Core Solution Areas</h2>
-              <p class="section-subtitle" data-i18n="home.solutionsSubtitle">
-                Structured equipment and solution categories tailored for technical reliability and operational continuity.
-              </p>
+              <p class="section-subtitle" data-i18n="home.solutionsSubtitle"></p>
             </div>
             <a class="btn btn-outline-blue" id="home-all-solutions-btn" href="#solutions">
               <span data-i18n="common.viewAllSolutions">View All Solutions</span>
-              <svg class="icon-arrow" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11 5.5 4.5 4.5L11 14.5"/></svg>
+              <svg class="icon-arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11 5.5 4.5 4.5L11 14.5"/></svg>
             </a>
           </div>
           <div class="solutions-grid" id="home-solutions-grid"></div>
         </div>
       </section>
 
+      <!-- Value Proposition Matrix -->
       <section class="section" aria-labelledby="home-why-title">
         <div class="container">
           <div class="section-head">
             <div class="section-head-copy">
               <p class="eyebrow" data-i18n="home.whyEyebrow">Value Proposition</p>
               <h2 class="section-title" id="home-why-title" data-i18n="home.whyTitle">Why Organizations Work with NERA</h2>
-              <p class="section-subtitle" data-i18n="home.whySubtitle">
-                A disciplined B2B approach built around technical accuracy, responsiveness, and dependable supply.
-              </p>
+              <p class="section-subtitle" data-i18n="home.whySubtitle"></p>
             </div>
           </div>
           <div class="why-grid" id="home-why-grid"></div>
         </div>
       </section>
 
+      <!-- Corporate CTA Banner -->
       <section class="section section--surface" aria-labelledby="home-cta-title">
         <div class="container">
           <div class="cta-banner">
             <div class="cta-banner-copy">
               <p class="page-banner-eyebrow" data-i18n="home.ctaEyebrow">Start a Conversation</p>
               <h2 id="home-cta-title" data-i18n="home.ctaTitle">Have a Technical Requirement or Partnership Inquiry?</h2>
-              <p data-i18n="home.ctaBody">
-                Share your project application, required equipment category, or commercial inquiry with our team for a prompt, structured response.
-              </p>
+              <p data-i18n="home.ctaBody"></p>
             </div>
             <div class="cta-banner-actions">
               <a class="btn btn-green" id="home-cta-rfq-btn" href="#contact?mode=rfq" data-i18n="home.ctaPrimary">Submit an RFQ</a>
@@ -145,9 +128,7 @@
             </nav>
             <p class="page-banner-eyebrow" data-i18n="about.eyebrow">About NERA Technical Solutions</p>
             <h1 class="page-banner-title" id="about-banner-title" data-i18n="about.title">A New Era of Technical Supply &amp; Engineering Focus</h1>
-            <p class="page-banner-subtitle" data-i18n="about.subtitle">
-              NERA — meaning New Era — delivers specialized equipment and technical solutions designed for organizations that rely on operational precision.
-            </p>
+            <p class="page-banner-subtitle" data-i18n="about.subtitle"></p>
           </div>
         </div>
       </section>
@@ -161,7 +142,7 @@
           </div>
 
           <aside class="profile-card">
-            <img class="profile-card-logo" src="assets/nera-logo-light.svg" alt="NERA Technical Solutions" width="148" height="32">
+            <img class="profile-card-logo" src="assets/nera-logo-light.svg" alt="NERA Technical Solutions" width="142" height="31">
             <h3 data-i18n="about.profileTitle">Corporate Overview</h3>
             <ul class="profile-list" id="about-profile-list"></ul>
           </aside>
@@ -179,23 +160,13 @@
 
           <div class="mv-grid">
             <article class="mv-card">
-              <div class="mv-head">
-                <span class="mv-badge" data-i18n="about.mission.badge">Mission</span>
-                <span class="mv-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
-                </span>
-              </div>
+              <span class="mv-badge" data-i18n="about.mission.badge">Mission</span>
               <h3 data-i18n="about.mission.title">Delivering Dependable Technical Solutions</h3>
               <p data-i18n="about.mission.text"></p>
             </article>
 
             <article class="mv-card mv-card--green">
-              <div class="mv-head">
-                <span class="mv-badge" data-i18n="about.vision.badge">Vision</span>
-                <span class="mv-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-                </span>
-              </div>
+              <span class="mv-badge" data-i18n="about.vision.badge">Vision</span>
               <h3 data-i18n="about.vision.title">A Trusted Multi-Sector Technical Partner</h3>
               <p data-i18n="about.vision.text"></p>
             </article>
@@ -234,7 +205,7 @@
     </div>
 
     <!-- ===================================================================
-         VIEW 3: SOLUTIONS
+         VIEW 3: SOLUTIONS OVERVIEW
          =================================================================== -->
     <div class="page-view" data-view="solutions" hidden>
       <section class="page-banner" aria-labelledby="solutions-banner-title">
@@ -280,7 +251,7 @@
          VIEW 3B: INDIVIDUAL SOLUTION DETAIL PAGE (#solutions/<id>)
          =================================================================== -->
     <div class="page-view" data-view="solution-detail" hidden>
-      <section class="page-banner" aria-labelledby="sol-detail-title">
+      <section class="page-banner" id="sol-detail-banner" aria-labelledby="sol-detail-title">
         <div class="container">
           <div class="page-banner-inner">
             <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -302,36 +273,35 @@
       </section>
 
       <section class="section">
-        <div class="container sol-detail-layout">
+        <div class="container">
           <div class="sol-detail-main">
-            <div class="sol-detail-block">
-              <div class="sol-detail-icon-row">
-                <div class="icon-box" id="sol-detail-icon"></div>
-                <h2 class="section-title" style="margin:0;font-size:1.5rem" data-i18n="solutions.overviewHeading">Technical Overview</h2>
+            <div class="sol-detail-hero-grid">
+              <div>
+                <p class="eyebrow" data-i18n="solutions.overviewHeading">Technical Overview</p>
+                <p class="lead-quote" id="sol-detail-description" style="margin-bottom:0"></p>
               </div>
-              <p class="lead-quote" id="sol-detail-description" style="margin-top:1.25rem"></p>
+              <div class="sol-detail-photo">
+                <img id="sol-detail-image" src="assets/images/sol-medical.jpg" alt="" loading="lazy">
+              </div>
             </div>
 
-            <div class="sol-detail-block">
+            <div>
               <h2 class="sol-subhead" data-i18n="solutions.scopeHeading">Key Focus Areas</h2>
               <ul class="sol-scope-grid" id="sol-detail-scope"></ul>
             </div>
 
-            <div class="sol-detail-block">
+            <div>
               <h2 class="sol-subhead" data-i18n="solutions.supportHeading">Procurement &amp; Technical Alignment</h2>
-              <ul class="check-list" id="sol-detail-support"></ul>
+              <ul class="sol-support-list" id="sol-detail-support"></ul>
             </div>
 
             <div class="profile-card sol-detail-bottom-cta">
               <div class="sol-bottom-cta-copy">
                 <h3 data-i18n="solutions.sidebarTitle">Request a Quotation</h3>
                 <p class="sol-sidebar-note" data-i18n="solutions.sidebarNote"></p>
-                <div class="sol-sidebar-sectors">
-                  <span class="profile-label" data-i18n="solutions.sectorsHeading">Typical Applications</span>
-                  <div class="tag-row" id="sol-detail-sectors" style="margin-top:0.55rem;margin-bottom:0"></div>
-                </div>
+                <div class="tag-row" id="sol-detail-sectors"></div>
               </div>
-              <div class="sol-bottom-cta-action">
+              <div>
                 <a class="btn btn-green" id="sol-detail-side-rfq" href="#contact?mode=rfq" data-i18n="common.inquireNow">Inquire About This Solution</a>
               </div>
             </div>
@@ -426,68 +396,31 @@
               <div class="form-grid">
                 <div class="field">
                   <label class="field-label" for="field-name" data-i18n="contact.form.name">Full Name</label>
-                  <input class="field-input" type="text" id="field-name" name="name" required autocomplete="name" data-i18n-placeholder="contact.form.namePlaceholder" placeholder="Your full name">
+                  <input class="field-input" type="text" id="field-name" name="name" required autocomplete="name" data-i18n-placeholder="contact.form.namePlaceholder" placeholder="Your name">
                   <span class="field-error" id="field-name-error" role="alert"></span>
                 </div>
 
                 <div class="field">
-                  <label class="field-label" for="field-org" data-i18n="contact.form.organization">Organization / Company</label>
-                  <input class="field-input" type="text" id="field-org" name="organization" required autocomplete="organization" data-i18n-placeholder="contact.form.organizationPlaceholder" placeholder="Company or institution name">
+                  <label class="field-label" for="field-org" data-i18n="contact.form.organization">Company / Organization</label>
+                  <input class="field-input" type="text" id="field-org" name="organization" required autocomplete="organization" data-i18n-placeholder="contact.form.organizationPlaceholder" placeholder="Company name">
                   <span class="field-error" id="field-org-error" role="alert"></span>
                 </div>
 
-                <div class="field">
+                <div class="field field--full">
                   <label class="field-label" for="field-email" data-i18n="contact.form.email">Business Email</label>
                   <input class="field-input" type="email" id="field-email" name="email" required autocomplete="email" dir="ltr" data-i18n-placeholder="contact.form.emailPlaceholder" placeholder="name@company.com">
                   <span class="field-error" id="field-email-error" role="alert"></span>
                 </div>
 
-                <div class="field">
-                  <label class="field-label" for="field-phone" data-i18n="contact.form.phone">Phone Number (Optional)</label>
-                  <input class="field-input" type="tel" id="field-phone" name="phone" autocomplete="tel" dir="ltr" data-i18n-placeholder="contact.form.phonePlaceholder" placeholder="+000 00 000 0000">
-                  <span class="field-error" id="field-phone-error" role="alert"></span>
-                </div>
-
-                <div class="field field--full" data-mode-only="inquiry">
-                  <label class="field-label" for="field-inquiry-type" data-i18n="contact.form.inquiryType">Inquiry Topic</label>
-                  <select class="field-select" id="field-inquiry-type" name="inquiryType"></select>
-                  <span class="field-error" id="field-inquiry-type-error" role="alert"></span>
-                </div>
-
-                <div class="field" data-mode-only="rfq" hidden>
-                  <label class="field-label" for="field-industry" data-i18n="contact.form.industry">Industry / Sector</label>
-                  <select class="field-select" id="field-industry" name="industry"></select>
-                  <span class="field-error" id="field-industry-error" role="alert"></span>
-                </div>
-
-                <div class="field" data-mode-only="rfq" hidden>
-                  <label class="field-label" for="field-solution" data-i18n="contact.form.solution">Requested Equipment / Solution</label>
+                <div class="field field--full" data-mode-only="rfq" hidden>
+                  <label class="field-label" for="field-solution" data-i18n="contact.form.solution">Solution Area</label>
                   <select class="field-select" id="field-solution" name="solution"></select>
                   <span class="field-error" id="field-solution-error" role="alert"></span>
                 </div>
 
-                <div class="field" data-mode-only="rfq" hidden>
-                  <label class="field-label" for="field-application" data-i18n="contact.form.application">Application / Project Use</label>
-                  <input class="field-input" type="text" id="field-application" name="application" data-i18n-placeholder="contact.form.applicationPlaceholder" placeholder="e.g., Hospital department, industrial plant water line">
-                  <span class="field-error" id="field-application-error" role="alert"></span>
-                </div>
-
-                <div class="field" data-mode-only="rfq" hidden>
-                  <label class="field-label" for="field-location" data-i18n="contact.form.location">Project / Delivery Location</label>
-                  <input class="field-input" type="text" id="field-location" name="location" data-i18n-placeholder="contact.form.locationPlaceholder" placeholder="City, Country">
-                  <span class="field-error" id="field-location-error" role="alert"></span>
-                </div>
-
-                <div class="field field--full" data-mode-only="rfq" hidden>
-                  <label class="field-label" for="field-attachment" data-i18n="contact.form.attachment">Specification Attachment (Optional)</label>
-                  <input class="field-input" type="file" id="field-attachment" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
-                  <span class="field-help" data-i18n="contact.form.attachmentHelp">Accepted: PDF, DOC/DOCX, XLS/XLSX, PNG, JPG — max 10 MB.</span>
-                  <span class="field-error" id="field-attachment-error" role="alert"></span>
-                </div>
-
                 <div class="field field--full">
-                  <label class="field-label" for="field-message" data-i18n="contact.form.message">Message / Technical Details</label>
-                  <textarea class="field-textarea" id="field-message" name="message" required data-i18n-placeholder="contact.form.messagePlaceholder" placeholder="Share a concise summary of your inquiry, required quantities, or technical specifications."></textarea>
+                  <label class="field-label" for="field-message" data-i18n="contact.form.message">Message</label>
+                  <textarea class="field-textarea" id="field-message" name="message" required data-i18n-placeholder="contact.form.messagePlaceholder" placeholder="How can we help you?"></textarea>
                   <span class="field-error" id="field-message-error" role="alert"></span>
                 </div>
 
@@ -495,7 +428,7 @@
                   <div class="consent-row">
                     <input type="checkbox" id="field-consent" name="consent" required>
                     <label class="consent-text" for="field-consent" data-i18n="contact.form.consent">
-                      I agree that NERA Technical Solutions may use these details solely to respond to my inquiry or RFQ. Please avoid submitting sensitive personal data.
+                      I agree that NERA Technical Solutions may use these details solely to respond to my inquiry.
                     </label>
                   </div>
                   <span class="field-error" id="field-consent-error" role="alert"></span>
@@ -510,9 +443,6 @@
             </form>
 
             <div class="form-confirmation" id="form-confirmation" tabindex="-1" hidden>
-              <div class="confirmation-badge" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </div>
               <h3 data-i18n="contact.confirmation.title">Submission Received</h3>
               <p id="confirmation-body" data-i18n="contact.confirmation.bodyInquiry"></p>
               <div class="confirmation-actions">
