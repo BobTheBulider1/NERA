@@ -201,6 +201,7 @@
               (item.id === "solutions" && activeView === "solution-detail");
             var activeCls = isCurrent ? " is-active" : "";
             var ariaCur = isCurrent ? ' aria-current="page"' : "";
+            var megaAttr = item.id === "solutions" ? ' id="nav-solutions-trigger" aria-haspopup="true" aria-expanded="false"' : "";
             return (
               '<a class="nav-link' +
               activeCls +
@@ -208,6 +209,7 @@
               esc(item.href) +
               '"' +
               ariaCur +
+              megaAttr +
               ">" +
               esc(item.label) +
               "</a>"
@@ -222,10 +224,52 @@
         "</a>" +
         "</div>" +
         "</div>" +
+        '<div class="mega-menu" id="solutions-mega-menu" role="region" aria-label="' +
+        esc(nav.megaTitle || nav.solutions) +
+        '">' +
+        '<div class="container mega-menu-grid">' +
+        '<div class="mega-menu-intro">' +
+        '<h2 class="mega-menu-title">' +
+        esc(nav.megaTitle || "Our NERA Solutions") +
+        "</h2>" +
+        '<p class="mega-menu-desc">' +
+        esc(nav.megaDesc || "") +
+        "</p>" +
+        '<a class="inline-link" href="' +
+        esc(routeHref("solutions")) +
+        '"><span>' +
+        esc(loc.common.viewAllSolutions) +
+        "</span>" +
+        ARROW_ICON +
+        "</a>" +
+        "</div>" +
+        '<div class="mega-menu-list-col">' +
+        '<a class="mega-menu-heading" href="' +
+        esc(routeHref("solutions")) +
+        '">' +
+        esc(nav.megaListHeading || nav.solutions) +
+        "</a>" +
+        '<ul class="mega-menu-list">' +
+        loc.solutions.items
+          .map(function (s) {
+            return (
+              '<li><a class="mega-menu-item" href="' +
+              esc(routeHref("solutions", s.id)) +
+              '">' +
+              esc(s.title) +
+              "</a></li>"
+            );
+          })
+          .join("") +
+        "</ul>" +
+        "</div>" +
+        "</div>" +
+        "</div>" +
         "</header>";
 
       bindLangButtons(headerHost);
       setupMobileNav();
+      setupSolutionsMegaMenu();
     }
 
     if (footerHost) {
@@ -346,32 +390,6 @@
      ======================================================================== */
   function renderHome(loc) {
     var h = loc.home;
-
-    var heroList = document.getElementById("hero-domain-list");
-    if (heroList) {
-      heroList.innerHTML = loc.solutions.items
-        .map(function (s, idx) {
-          var num = String(idx + 1).padStart(2, "0");
-          return (
-            '<li><a class="hero-domain-link" href="' +
-            esc(routeHref("solutions", s.id)) +
-            '" title="' +
-            esc(s.title) +
-            '">' +
-            '<span class="hero-domain-top">' +
-            '<span class="hero-domain-num">' +
-            num +
-            "</span>" +
-            ARROW_ICON +
-            "</span>" +
-            '<span class="hero-domain-title">' +
-            esc(s.shortTitle || s.title) +
-            "</span>" +
-            "</a></li>"
-          );
-        })
-        .join("");
-    }
 
     var pillars = document.getElementById("home-about-pillars");
     if (pillars) {
@@ -992,6 +1010,52 @@
   /* ========================================================================
      Mobile Nav, Privacy Modal & Subtle Scroll Reveal
      ======================================================================== */
+  function setupSolutionsMegaMenu() {
+    var trigger = document.getElementById("nav-solutions-trigger");
+    var menu = document.getElementById("solutions-mega-menu");
+    if (!trigger || !menu) return;
+
+    var closeTimer = null;
+
+    function openMenu() {
+      if (window.innerWidth <= 760) return;
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      menu.classList.add("is-open");
+      trigger.setAttribute("aria-expanded", "true");
+    }
+
+    function scheduleClose() {
+      if (closeTimer) window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(function () {
+        menu.classList.remove("is-open");
+        trigger.setAttribute("aria-expanded", "false");
+      }, 130);
+    }
+
+    function closeNow() {
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      menu.classList.remove("is-open");
+      trigger.setAttribute("aria-expanded", "false");
+    }
+
+    trigger.addEventListener("mouseenter", openMenu);
+    trigger.addEventListener("focus", openMenu);
+    trigger.addEventListener("mouseleave", scheduleClose);
+    menu.addEventListener("mouseenter", openMenu);
+    menu.addEventListener("mouseleave", scheduleClose);
+
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeNow);
+    });
+    trigger.addEventListener("click", closeNow);
+  }
+
   function setupMobileNav() {
     var toggle = document.getElementById("menu-toggle");
     var navGroup = document.getElementById("header-nav-group");
@@ -1036,6 +1100,8 @@
     if (e.key === "Escape") {
       var modal = document.getElementById("privacy-modal");
       if (modal && !modal.hidden) modal.hidden = true;
+      var mega = document.getElementById("solutions-mega-menu");
+      if (mega) mega.classList.remove("is-open");
     }
   });
 
