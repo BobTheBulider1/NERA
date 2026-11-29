@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="55 82 490 335" fill="none" role="img" aria-label="NERA Technical Systems Isometric Blueprint">
+  <defs>
+    <linearGradient id="topFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#386685" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#16835c" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#274761" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#142636" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b3449" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#0f1e2b" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="emeraldGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#16835c" stop-opacity="0.08"/>
+    </linearGradient>
+    <radialGradient id="ambient" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#16835c" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#1C3041" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .grid-line { stroke: #93c5e8; stroke-opacity: 0.14; stroke-width: 0.85; }
+      .edge { stroke: #9bd0ee; stroke-opacity: 0.62; stroke-width: 1.15; stroke-linejoin: round; stroke-linecap: round; }
+      .edge-hi { stroke: #5eead4; stroke-opacity: 0.85; stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; }
+      .edge-dim { stroke: #7fb3d5; stroke-opacity: 0.34; stroke-width: 0.9; stroke-dasharray: 4 4; }
+      .flow { stroke: #5eead4; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 7 7; animation: flowDash 10s linear infinite; }
+      .flow-slow { stroke: #7dd3fc; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 5 8; animation: flowDash 14s linear infinite reverse; }
+      .label { font-family: "Inter", "Segoe UI", monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; fill: #9bd0ee; opacity: 0.85; }
+      .label-accent { font-family: "Inter", "Segoe UI", monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; fill: #5eead4; }
+      .pulse { animation: nodePulse 3.6s ease-in-out infinite; }
+      @keyframes flowDash { to { stroke-dashoffset: -140; } }
+      @keyframes nodePulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <!-- Subtle atmospheric glow behind schematic -->
+  <ellipse cx="305" cy="230" rx="265" ry="185" fill="url(#ambient)"/>
+
+  <!-- Isometric Base CAD Grid (centered at 300, 295) -->
+  <g>
+    <!-- Diamond outer boundary -->
+    <polygon points="300,145 520,272 300,399 80,272" fill="#132433" fill-opacity="0.45" stroke="#7fb3d5" stroke-opacity="0.28" stroke-width="1"/>
+    <!-- Internal isometric grid lines -->
+    <line class="grid-line" x1="135" y1="240" x2="355" y2="367"/>
+    <line class="grid-line" x1="190" y1="208" x2="410" y2="335"/>
+    <line class="grid-line" x1="245" y1="177" x2="465" y2="304"/>
+    <line class="grid-line" x1="465" y1="240" x2="245" y2="367"/>
+    <line class="grid-line" x1="410" y1="208" x2="190" y2="335"/>
+    <line class="grid-line" x1="355" y1="177" x2="135" y2="304"/>
+    <!-- Dimension tick lines -->
+    <line class="edge-dim" x1="64" y1="282" x2="284" y2="409"/>
+    <line class="edge-dim" x1="536" y1="282" x2="316" y2="409"/>
+    <circle cx="64" cy="282" r="2.2" fill="#5eead4" opacity="0.7"/>
+    <circle cx="284" cy="409" r="2.2" fill="#5eead4" opacity="0.7"/>
+    <circle cx="536" cy="282" r="2.2" fill="#9bd0ee" opacity="0.7"/>
+  </g>
+
+  <!-- MODULE 1 (Back-Left): Industrial Water Treatment Pressure Vessels -->
+  <g>
+    <!-- Base skid -->
+    <polygon points="210,175 280,215 215,253 145,213" fill="url(#topFace)" class="edge"/>
+    <polygon points="145,213 215,253 215,264 145,224" fill="url(#leftFace)" class="edge"/>
+    <polygon points="215,253 280,215 280,226 215,264" fill="url(#rightFace)" class="edge"/>
+
+    <!-- Vertical Vessel A -->
+    <path d="M174,126 L174,205 A20,11.5 0 0 0 214,205 L214,126" fill="url(#leftFace)" class="edge"/>
+    <ellipse cx="194" cy="126" rx="20" ry="11.5" fill="url(#topFace)" class="edge-hi"/>
+    <ellipse cx="194" cy="166" rx="20" ry="11.5" fill="none" stroke="#5eead4" stroke-opacity="0.38" stroke-width="1"/>
+    <!-- Top valve cap -->
+    <path d="M188,112 L188,124 A6,3.5 0 0 0 200,124 L200,112" fill="url(#rightFace)" class="edge"/>
+    <ellipse cx="194" cy="112" rx="6" ry="3.5" fill="#5eead4" fill-opacity="0.35" class="edge-hi"/>
+
+    <!-- Vertical Vessel B -->
+    <path d="M218,148 L218,225 A18,10.5 0 0 0 254,225 L254,148" fill="url(#rightFace)" class="edge"/>
+    <ellipse cx="236" cy="148" rx="18" ry="10.5" fill="url(#topFace)" class="edge-hi"/>
+    <ellipse cx="236" cy="186" rx="18" ry="10.5" fill="none" stroke="#9bd0ee" stroke-opacity="0.35" stroke-width="1"/>
+    <line class="edge-hi" x1="194" y1="108" x2="194" y2="96"/>
+    <line class="edge-hi" x1="194" y1="96" x2="236" y2="120"/>
+    <line class="edge-hi" x1="236" y1="120" x2="236" y2="144"/>
+  </g>
+
+  <!-- MODULE 2 (Center-Right): Alternative Power & Energy Control Unit -->
+  <g>
+    <!-- Main Isometric Cabinet -->
+    <polygon points="348,140 426,185 362,222 284,177" fill="url(#topFace)" class="edge-hi"/>
+    <polygon points="284,177 362,222 362,306 284,261" fill="url(#leftFace)" class="edge"/>
+    <polygon points="362,222 426,185 426,269 362,306" fill="url(#rightFace)" class="edge"/>
+
+    <!-- Solar / Power Angled Collector Array on top -->
+    <polygon points="350,122 418,161 364,192 296,153" fill="url(#emeraldGlow)" class="edge-hi"/>
+    <line class="edge" x1="323" y1="138" x2="391" y2="177" stroke-opacity="0.45"/>
+    <line class="edge" x1="330" y1="173" x2="384" y2="142" stroke-opacity="0.45"/>
+
+    <!-- Cabinet Front Telemetry Rack Lines -->
+    <line class="edge-hi" x1="298" y1="202" x2="348" y2="231" stroke-opacity="0.7"/>
+    <line class="edge" x1="298" y1="216" x2="348" y2="245" stroke-opacity="0.45"/>
+    <line class="edge" x1="298" y1="230" x2="348" y2="259" stroke-opacity="0.45"/>
+    <line class="edge" x1="298" y1="244" x2="348" y2="273" stroke-opacity="0.45"/>
+    <!-- Status LED nodes -->
+    <circle class="pulse" cx="305" cy="196" r="2.6" fill="#5eead4"/>
+    <circle cx="316" cy="202" r="2.2" fill="#7dd3fc" opacity="0.8"/>
+
+    <!-- Side cooling louvers -->
+    <line class="edge" x1="376" y1="232" x2="414" y2="210" stroke-opacity="0.45"/>
+    <line class="edge" x1="376" y1="244" x2="414" y2="222" stroke-opacity="0.45"/>
+    <line class="edge" x1="376" y1="256" x2="414" y2="234" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- MODULE 3 (Front-Left): Analytical & Clinical Precision Console -->
+  <g>
+    <!-- Console Desk Block -->
+    <polygon points="222,262 296,305 236,340 162,297" fill="url(#topFace)" class="edge"/>
+    <polygon points="162,297 236,340 236,368 162,325" fill="url(#leftFace)" class="edge"/>
+    <polygon points="236,340 296,305 296,333 236,368" fill="url(#rightFace)" class="edge"/>
+
+    <!-- Precision Diagnostic / Analytical Screen -->
+    <polygon points="184,242 246,278 246,314 184,278" fill="#112332" class="edge-hi"/>
+    <!-- Waveform / Spectrum Trace on Screen -->
+    <polyline points="191,268 202,274 208,262 215,284 222,270 230,282 239,288" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Instrument Sensor Cylinder -->
+    <path d="M248,274 L248,298 A12,7 0 0 0 272,298 L272,274" fill="url(#rightFace)" class="edge"/>
+    <ellipse cx="260" cy="274" rx="12" ry="7" fill="url(#emeraldGlow)" class="edge-hi"/>
+  </g>
+
+  <!-- Animated Conduit Flow Paths Connecting All Modules -->
+  <path class="flow" d="M254,225 L284,242 L284,258"/>
+  <path class="flow-slow" d="M296,312 L348,282 L362,290"/>
+  <path class="flow" d="M215,264 L215,274 L200,282"/>
+</svg>

@@ -1,20 +1,17 @@
 /**
- * NERA Technical Solutions — Multi-Page Corporate Website Content & Config
- * ------------------------------------------------------------------------
- * Centralized CMS-ready data model for all 5 corporate pages:
- *   1. Home (index.html)
- *   2. About NERA (about.html)
- *   3. Solutions (solutions.html)
- *   4. Industries (industries.html)
- *   5. Contact & RFQ (contact.html)
+ * NERA Technical Solutions — Multi-View Corporate Content & Config
+ * -----------------------------------------------------------------
+ * Positioning: Commercial Representation, Authorized Agency & Technical Liaison
+ * (NERA represents specialized manufacturers & connects B2B/institutional
+ * organizations with technical solutions; NERA does not manufacture or directly
+ * retail equipment.)
  *
  * Launch locales: English ("en"), Arabic ("ar") with full RTL support.
- * Provisioned locale: Turkish ("tr") — add "tr" to `site.enabledLocales` to activate.
  */
 window.NERA_CONTENT = {
   site: {
     brandName: "NERA Technical Solutions",
-    domain: "https://example.com", // Replace with confirmed NERA domain before launch
+    domain: "https://example.com",
     defaultLocale: "en",
     enabledLocales: ["en", "ar"],
     reservedLocales: ["tr"],
@@ -24,16 +21,14 @@ window.NERA_CONTENT = {
       measurementId: ""
     },
     form: {
-      endpoint: "", // Optional backend/CMS endpoint; empty uses client validation + confirmation
-      minSubmitSeconds: 2,
-      maxFileSizeMb: 10,
-      allowedExtensions: [".pdf", ".doc", ".docx", ".xls", ".xlsx", ".png", ".jpg", ".jpeg"]
+      endpoint: "",
+      minSubmitSeconds: 2
     },
     contact: {
       email: "info@nera-technical.com",
       phoneDisplay: "+000 00 000 0000",
-      phoneHref: "", // e.g. "tel:+905000000000"
-      whatsappHref: "" // e.g. "https://wa.me/905000000000"
+      phoneHref: "",
+      whatsappHref: ""
     }
   },
 
@@ -49,43 +44,38 @@ window.NERA_CONTENT = {
           home: {
             title: "NERA | New Era Technical Solutions",
             description:
-              "NERA Technical Solutions supplies specialized equipment and technical solutions for healthcare, water treatment, alternative power, industrial applications, and analytical testing."
+              "NERA Technical Solutions provides commercial representation and technical liaison for specialized equipment across healthcare, water treatment, alternative power, and analytical testing."
           },
           about: {
             title: "About NERA | NERA Technical Solutions",
             description:
-              "Learn about NERA Technical Solutions — our mission, vision, B2B operating model, and specialized technical sourcing capabilities."
+              "Learn about NERA Technical Solutions — our commercial representation model, mission, vision, and technical liaison process."
           },
           solutions: {
             title: "Solutions | NERA Technical Solutions",
             description:
-              "Explore NERA's five core technical solution categories across medical equipment, medical instruments, water treatment, alternative power, and analytical testing."
-          },
-          industries: {
-            title: "Industries Served | NERA Technical Solutions",
-            description:
-              "Discover how NERA Technical Solutions supports healthcare, manufacturing, water and utilities, energy and petroleum, and infrastructure sectors."
+              "Explore the four specialized technical domains represented by NERA across medical systems, water treatment, alternative power, and analytical testing."
           },
           contact: {
-            title: "Contact & RFQ | NERA Technical Solutions",
+            title: "Contact | NERA Technical Solutions",
             description:
-              "Contact NERA Technical Solutions for general business inquiries, partnerships, or submit a technical Request for Quotation (RFQ)."
+              "Connect with NERA Technical Solutions for commercial representation, manufacturer partnerships, or technical inquiry coordination."
           }
         }
       },
       common: {
         skipToContent: "Skip to main content",
-        topBarTagline: "NERA Technical Solutions — A New Era of Technical Solutions",
+        topBarTagline: "NERA Technical Solutions — Commercial Representation & Technical Liaison",
         nav: {
           home: "Home",
           about: "About NERA",
           solutions: "Solutions",
           industries: "Industries",
           contact: "Contact",
-          rfqCta: "Request a Quote",
-          megaTitle: "Our NERA Solutions",
+          rfqCta: "Inquire Now",
+          megaTitle: "NERA Solutions",
           megaDesc:
-            "Specialized B2B equipment and technical solutions across four core engineering and clinical domains.",
+            "Commercial representation and technical coordination across four specialized engineering and clinical domains.",
           megaListHeading: "Solutions",
           menuLabel: "Toggle navigation menu",
           langSwitchLabel: "Language selector"
@@ -94,159 +84,154 @@ window.NERA_CONTENT = {
         learnMore: "Learn More",
         viewAllSolutions: "View All Solutions",
         viewAllIndustries: "Explore All Industries",
-        requestQuote: "Request a Quote",
-        inquireNow: "Inquire About This Solution",
+        requestQuote: "Coordinate an Inquiry",
+        inquireNow: "Inquire About This Area",
         contactUs: "Contact Us"
       },
       home: {
-        badge: "Specialized B2B Technical Supply",
         headline: "New Era Technical Solutions",
         subheading:
-          "Supplying specialized equipment, instrumentation, and engineered solutions across healthcare, water treatment, alternative power, industrial operations, and analytical testing.",
+          "Commercial representation and technical liaison connecting institutional and industrial organizations with specialized equipment manufacturers across healthcare, water treatment, alternative power, and analytical testing.",
         primaryCta: "Explore Solutions",
-        secondaryCta: "Request a Quote",
-        panelEyebrow: "Core Business Lines",
-        panelTitle: "Four Specialized Domains",
-        panelNote: "NERA stands for New Era — structured technical sourcing for institutional and industrial buyers.",
-        stripItems: [
-          { tag: "01", title: "Institutional Supply", text: "Built for healthcare, utility, and industrial procurement teams." },
-          { tag: "02", title: "Technical Alignment", text: "Equipment selection matched to real operational specifications." },
-          { tag: "03", title: "Multi-Sector Scope", text: "Four integrated business lines under one accountable partner." },
-          { tag: "04", title: "Direct Engagement", text: "Clear communication from initial technical inquiry to delivery." }
-        ],
+        secondaryCta: "Contact Us",
         aboutEyebrow: "About NERA",
-        aboutTitle: "Established Technical Expertise Across Critical Sectors",
+        aboutTitle: "Dedicated Commercial Representation Across Critical Technical Sectors",
         aboutLead:
-          "NERA Technical Solutions supplies specialized equipment and technical solutions for healthcare, water treatment, alternative power, industrial applications, and analytical testing. We welcome business inquiries and partnerships.",
+          "NERA Technical Solutions acts as a commercial representative and technical intermediary for specialized equipment and engineering solutions across healthcare, water treatment, alternative power, industrial applications, and analytical testing. We do not manufacture or directly retail products — we bridge institutions with trusted manufacturers and welcome representation partnerships.",
         aboutBody:
-          "We bridge operational requirements with reliable technical equipment, supporting institutional buyers, project operators, and industrial facilities with disciplined sourcing and transparent communication.",
+          "By focusing strictly on authorized representation and technical coordination, we provide impartial specification alignment, direct manufacturer communication, and structured commercial support for both institutional buyers and international technology principals.",
         aboutCta: "Discover Who We Are",
         aboutPillars: [
-          { title: "Specification-Driven", text: "Every inquiry starts with application context, technical parameters, and site requirements." },
-          { title: "Cross-Industry Focus", text: "Serving healthcare facilities, industrial plants, utilities, laboratories, and energy operations." },
-          { title: "Long-Term Partnerships", text: "Open to structured commercial relationships with institutional buyers and approved manufacturers." }
+          {
+            title: "Authorized Representation",
+            text: "Acting as a dedicated commercial representative and regional liaison for specialized equipment manufacturers."
+          },
+          {
+            title: "Technical Alignment",
+            text: "Connecting institutional requirements with the right manufacturer specifications without direct retail bias."
+          },
+          {
+            title: "Long-Term Agency Partnerships",
+            text: "Building transparent, structured representation relationships with global manufacturers and institutional stakeholders."
+          }
         ],
-        solutionsEyebrow: "Business Lines",
-        solutionsTitle: "Our Four Core Solution Areas",
+        solutionsEyebrow: "Represented Domains",
+        solutionsTitle: "Four Core Solution Areas",
         solutionsSubtitle:
-          "Structured equipment and solution categories tailored for technical reliability and operational continuity.",
-        industriesEyebrow: "Sectors We Serve",
-        industriesTitle: "Supporting Critical Industries",
-        industriesSubtitle:
-          "Targeted technical supply aligned to the operational demands of five foundational sectors.",
-        whyEyebrow: "Value Proposition",
-        whyTitle: "Why Organizations Work with NERA",
+          "Four specialized technical domains in which NERA provides commercial representation and technical coordination.",
+        whyEyebrow: "Why NERA",
+        whyTitle: "Why Organizations & Manufacturers Work with NERA",
         whySubtitle:
-          "A disciplined B2B approach built around technical accuracy, responsiveness, and dependable supply.",
+          "A focused representation model built on technical clarity, transparency, and accountable liaison.",
         whyItems: [
           {
             num: "01",
-            title: "Focused Technical Portfolio",
-            text: "Concentrated expertise across four well-defined equipment domains rather than unfocused general trading."
+            title: "Pure Representation Focus",
+            text: "We focus exclusively on commercial agency and technical liaison — never competing with the manufacturers we represent."
           },
           {
             num: "02",
-            title: "Application-First Sourcing",
-            text: "Recommendations aligned with operational conditions, compatibility needs, and site infrastructure."
+            title: "Four Defined Domains",
+            text: "Concentrated sector understanding across healthcare, water treatment, alternative power, and analytical testing."
           },
           {
             num: "03",
-            title: "Structured Commercial Process",
-            text: "Clear quotations, organized technical documentation, and transparent response timelines for B2B buyers."
+            title: "Structured Technical Liaison",
+            text: "Clear specification exchange, organized documentation, and direct coordination between clients and principals."
           },
           {
             num: "04",
             title: "Partnership Readiness",
-            text: "Built to collaborate closely with procurement teams, engineering consultants, and technology providers."
+            text: "Equipped to represent international technology providers and support institutional procurement teams."
           }
         ],
         ctaEyebrow: "Start a Conversation",
-        ctaTitle: "Have a Technical Requirement or Partnership Inquiry?",
+        ctaTitle: "Looking for Representation or Technical Coordination?",
         ctaBody:
-          "Share your project application, required equipment category, or commercial inquiry with our team for a prompt, structured response.",
-        ctaPrimary: "Submit an RFQ",
+          "Whether you are a manufacturer seeking regional representation or an institution looking to connect with specialized technical solutions, reach out to our team.",
+        ctaPrimary: "Coordinate a Technical Inquiry",
         ctaSecondary: "Contact Our Team"
       },
       about: {
         eyebrow: "About NERA Technical Solutions",
-        title: "A New Era of Technical Supply & Engineering Focus",
+        title: "A New Era of Commercial Representation & Technical Liaison",
         subtitle:
-          "NERA — meaning New Era — delivers specialized equipment and technical solutions designed for organizations that rely on operational precision.",
+          "NERA — meaning New Era — serves as a commercial representative and technical intermediary connecting specialized global manufacturers with institutional and industrial organizations.",
         whoEyebrow: "Who We Are",
-        whoTitle: "Built for Institutional & Industrial Reliability",
+        whoTitle: "Independent Representation Built on Technical Clarity",
         whoParagraphs: [
-          "NERA Technical Solutions supplies specialized equipment and technical solutions for healthcare, water treatment, alternative power, industrial applications, and analytical testing. We welcome business inquiries and partnerships.",
-          "Our work centers on understanding practical operating environments — from clinical spaces and testing laboratories to industrial utilities and backup power systems — so every supplied solution fits its real technical purpose.",
-          "We work directly with B2B buyers, institutional procurement units, and project teams to simplify sourcing across complex equipment categories."
+          "NERA Technical Solutions operates as a commercial representative and technical liaison for specialized equipment and solutions across healthcare, water treatment, alternative power, industrial applications, and analytical testing. We welcome representation inquiries and institutional partnerships.",
+          "We do not manufacture equipment or operate as a direct retail seller. Instead, we represent specialized technology principals and facilitate accurate technical and commercial coordination between manufacturers and institutional end-users.",
+          "Our role simplifies complex cross-border and technical communication — helping manufacturers establish structured market presence and helping organizations identify the right technical solutions."
         ],
         profileTitle: "Corporate Overview",
         profileRows: [
           { label: "Company Name", value: "NERA Technical Solutions" },
           { label: "Name Meaning", value: "NERA — New Era" },
-          { label: "Business Model", value: "B2B Specialized Equipment & Technical Solutions" },
-          { label: "Core Solution Lines", value: "4 Technical Categories" },
-          { label: "Primary Sectors", value: "Healthcare, Industry, Water, Energy & Infrastructure" }
+          { label: "Role & Model", value: "Commercial Representative & Technical Agency (B2B)" },
+          { label: "Represented Domains", value: "4 Technical Categories" },
+          { label: "Core Focus", value: "Manufacturer Representation & Technical Liaison" }
         ],
         mvEyebrow: "Direction & Purpose",
         mvTitle: "Mission & Vision",
         mission: {
           badge: "Mission",
-          title: "Delivering Dependable Technical Solutions",
-          text: "To supply organizations with reliable, fit-for-purpose specialized equipment and technical solutions through disciplined sourcing, clear technical alignment, and responsive B2B service."
+          title: "Bridging Manufacturers and Institutions with Clarity",
+          text: "To provide dependable commercial representation and technical liaison that connects specialized manufacturers with institutional and industrial organizations through transparent, specification-driven coordination."
         },
         vision: {
           badge: "Vision",
-          title: "A Trusted Multi-Sector Technical Partner",
-          text: "To be recognized as a dependable partner for healthcare, water, power, industrial, and laboratory institutions seeking modern technical solutions and long-term operational value."
+          title: "A Trusted Multi-Sector Representation Partner",
+          text: "To be recognized as a reliable commercial agency and technical representative across healthcare, water treatment, alternative power, and analytical testing."
         },
         expertiseEyebrow: "How We Work",
-        expertiseTitle: "Structured B2B Engagement Process",
+        expertiseTitle: "Structured Representation & Liaison Process",
         expertiseSubtitle:
-          "Every inquiry follows a clear, accountable workflow from technical scoping through delivery coordination.",
+          "Every engagement follows a clear, transparent workflow connecting requirements with the right technical principals.",
         steps: [
           {
             num: "01",
-            title: "Requirement Assessment",
-            text: "Reviewing operational context, application needs, site constraints, and technical specifications."
+            title: "Requirement Review",
+            text: "Understanding the operational context, technical parameters, and institutional objectives behind each inquiry."
           },
           {
             num: "02",
-            title: "Solution & Equipment Matching",
-            text: "Identifying suitable equipment configurations across our four specialized technical domains."
+            title: "Principal & Solution Matching",
+            text: "Aligning requirements with appropriate specialized manufacturers across our four represented domains."
           },
           {
             num: "03",
-            title: "Commercial Proposal & Alignment",
-            text: "Providing clear commercial terms, technical documentation, and delivery schedules."
+            title: "Technical & Commercial Liaison",
+            text: "Facilitating direct specification exchange, manufacturer proposals, and clear commercial documentation."
           },
           {
             num: "04",
-            title: "Delivery & Ongoing Coordination",
-            text: "Coordinating fulfillment and maintaining an open channel for future operational needs."
+            title: "Ongoing Representation Support",
+            text: "Maintaining a dependable local communication channel between principals and institutional partners."
           }
         ]
       },
       solutions: {
-        eyebrow: "Solution Portfolio",
+        eyebrow: "Represented Domains",
         title: "Specialized Technical Solutions",
         subtitle:
-          "Four core business lines organized to support healthcare institutions, industrial plants, utilities, energy operators, and testing laboratories.",
+          "Four core technical domains in which NERA provides commercial representation and technical liaison — connecting institutions with specialized manufacturers.",
         filterAll: "All Solutions (4)",
-        scopeHeading: "Key Focus Areas",
-        sectorsHeading: "Typical Applications",
-        detailEyebrow: "Solution Details",
+        scopeHeading: "Represented Focus Areas",
+        sectorsHeading: "Relevant Sectors",
+        detailEyebrow: "Represented Domain Details",
         backToSolutions: "Back to All Solutions",
-        viewDetails: "View Solution Details",
-        overviewHeading: "Technical Overview",
-        supportHeading: "Procurement & Technical Alignment",
+        viewDetails: "View Domain Details",
+        overviewHeading: "Representation Scope",
+        supportHeading: "How NERA Coordinates This Domain",
         supportPoints: [
-          "Specification review matched to your operational and site requirements",
-          "Structured B2B commercial quotation with clear technical documentation",
-          "Direct coordination from inquiry through fulfillment and ongoing supply"
+          "Commercial representation and direct liaison with specialized equipment manufacturers",
+          "Structured technical specification exchange between institutional teams and principals",
+          "Transparent quotation coordination and ongoing communication support — without direct product manufacturing or retail"
         ],
-        sidebarTitle: "Request a Quotation",
-        sidebarNote: "Share your technical parameters, application, and delivery location to receive a tailored response.",
-        otherSolutionsTitle: "Explore Other Solutions",
+        sidebarTitle: "Discuss This Solution Area",
+        sidebarNote: "Share a brief note regarding institutional inquiry coordination or manufacturer representation in this domain.",
+        otherSolutionsTitle: "Explore Other Domains",
         items: [
           {
             id: "medical-equipment",
@@ -254,14 +239,14 @@ window.NERA_CONTENT = {
             shortTitle: "Medical Equipment & Instruments",
             title: "Medical Equipment, Instruments & Tools",
             summary:
-              "Clinical, diagnostic, and hospital equipment alongside precision surgical instruments and essential medical tools.",
+              "Commercial representation and technical liaison for clinical, diagnostic, and hospital systems alongside precision medical instruments and tools.",
             description:
-              "We supply specialized medical systems, hand-held clinical instruments, and procedural tools designed for hospitals, clinics, and diagnostic centers requiring dependable clinical performance.",
+              "We represent specialized manufacturers of medical systems, clinical hand instruments, and procedural tools — supporting hospitals, clinics, and diagnostic centers with accurate specification liaison and direct manufacturer coordination.",
             scope: [
               "Diagnostic, patient monitoring, and hospital department systems",
               "Precision surgical and procedural instruments",
               "Examination tools, clinical accessories, and laboratory support systems",
-              "Technical specification matching for institutional healthcare procurement"
+              "Manufacturer liaison for institutional healthcare requirements"
             ],
             sectors: ["Healthcare", "Development & Infrastructure"]
           },
@@ -271,13 +256,13 @@ window.NERA_CONTENT = {
             shortTitle: "Water Treatment",
             title: "Water Treatment - Industrial & Other Applications",
             summary:
-              "Process water, filtration, and purification systems designed for industrial facilities, utilities, and commercial use.",
+              "Commercial representation for industrial process water, filtration, and purification system manufacturers serving facilities and utilities.",
             description:
-              "Engineered water treatment solutions addressing feed-water preparation, industrial process quality, filtration, and utility-scale purification requirements.",
+              "We act as a technical intermediary for engineered water treatment technologies — connecting industrial plants, utilities, and commercial facilities with specialized manufacturers of filtration, reverse osmosis, and water conditioning systems.",
             scope: [
-              "Industrial filtration and reverse osmosis systems",
-              "Process water conditioning and dosing equipment",
-              "Commercial and utility water purification units",
+              "Industrial filtration and reverse osmosis technologies",
+              "Process water conditioning and dosing systems",
+              "Commercial and utility water purification solutions",
               "System components, membranes, and monitoring instrumentation"
             ],
             sectors: ["Water & Utilities", "Manufacturing & Industry", "Development & Infrastructure"]
@@ -288,12 +273,12 @@ window.NERA_CONTENT = {
             shortTitle: "Alternative Power",
             title: "Alternative Power Solutions",
             summary:
-              "Reliable renewable, hybrid, and backup power equipment engineered for continuous operation and energy resilience.",
+              "Representation and technical coordination for renewable, hybrid, and backup power technology providers supporting continuous operations.",
             description:
-              "Technical power solutions helping facilities maintain stable energy availability, optimize energy usage, and support critical loads across commercial and industrial sites.",
+              "We represent providers of renewable, hybrid, and energy resilience systems — facilitating technical alignment between facility operators and specialized power equipment manufacturers.",
             scope: [
-              "Solar and hybrid power system equipment",
-              "Energy storage, inverters, and power conditioning units",
+              "Solar and hybrid power system technologies",
+              "Energy storage, inverters, and power conditioning equipment",
               "Backup and continuity power solutions for critical facilities",
               "Off-grid and remote-site power configurations"
             ],
@@ -305,12 +290,12 @@ window.NERA_CONTENT = {
             shortTitle: "Analytical & Testing",
             title: "Analytical & Testing Equipment - Petroleum & Inorganic Materials",
             summary:
-              "Laboratory and field instrumentation for accurate petroleum analysis, inorganic testing, and quality verification.",
+              "Technical representation for laboratory and field instrumentation manufacturers specializing in petroleum analysis and inorganic testing.",
             description:
-              "Precision analytical instruments supporting quality control laboratories, petroleum testing operations, and inorganic materials characterization.",
+              "We connect quality control laboratories and petroleum testing operations with specialized manufacturers of analytical instrumentation and inorganic materials testing equipment.",
             scope: [
               "Petroleum, fuel, and lubricant testing instrumentation",
-              "Inorganic materials and chemical analysis equipment",
+              "Inorganic materials and chemical analysis systems",
               "Sample preparation and laboratory measurement devices",
               "Quality control and verification instruments for industrial labs"
             ],
@@ -319,88 +304,22 @@ window.NERA_CONTENT = {
         ]
       },
       industries: {
-        eyebrow: "Industries Served",
-        title: "Technical Supply Aligned to Sector Demands",
-        subtitle:
-          "NERA serves five core sectors where equipment reliability, specification accuracy, and dependable B2B coordination are essential.",
-        relatedLabel: "Relevant Solutions",
-        ctaLabel: "Discuss a Sector Requirement",
         items: [
-          {
-            id: "healthcare",
-            icon: "healthcare",
-            title: "Healthcare",
-            summary:
-              "Supporting hospitals, clinics, and diagnostic institutions with dependable medical equipment, clinical instruments, and continuous power resilience.",
-            challenges: [
-              "Consistent clinical availability and operational uptime",
-              "Alignment with institutional procurement specifications",
-              "Reliable power backup and facility water quality"
-            ],
-            solutions: ["medical-equipment", "alternative-power"]
-          },
-          {
-            id: "manufacturing",
-            icon: "manufacturing",
-            title: "Manufacturing & Industry",
-            summary:
-              "Equipping industrial facilities with process water treatment, energy continuity systems, and analytical quality testing instruments.",
-            challenges: [
-              "Stable process water quality for production lines",
-              "In-house testing for raw materials and output verification",
-              "Uninterrupted power for sensitive industrial equipment"
-            ],
-            solutions: ["water-treatment", "analytical-testing", "alternative-power"]
-          },
-          {
-            id: "water-utilities",
-            icon: "water-utilities",
-            title: "Water & Utilities",
-            summary:
-              "Delivering industrial filtration, treatment components, and water-quality analytical tools for municipal, commercial, and facility water operations.",
-            challenges: [
-              "Consistent treatment output across varied feed-water profiles",
-              "Accurate monitoring and laboratory testing of water parameters",
-              "Durable equipment built for continuous utility duty"
-            ],
-            solutions: ["water-treatment", "analytical-testing"]
-          },
-          {
-            id: "energy-petroleum",
-            icon: "energy-petroleum",
-            title: "Energy & Petroleum",
-            summary:
-              "Providing specialized analytical testing instrumentation for petroleum products alongside alternative and remote-site power equipment.",
-            challenges: [
-              "Precision fuel, oil, and inorganic laboratory analysis",
-              "Reliable power systems for remote or hybrid field sites",
-              "Strict technical conformance in demanding environments"
-            ],
-            solutions: ["analytical-testing", "alternative-power", "water-treatment"]
-          },
-          {
-            id: "development-infrastructure",
-            icon: "development-infrastructure",
-            title: "Development & Infrastructure",
-            summary:
-              "Supporting institutional developments and facility projects with integrated water, alternative power, and healthcare equipment packages.",
-            challenges: [
-              "Coordinating multi-category equipment across project phases",
-              "Clear documentation for contractors and institutional buyers",
-              "Scalable systems built for long-term facility operation"
-            ],
-            solutions: ["water-treatment", "alternative-power", "medical-equipment"]
-          }
+          { id: "healthcare", title: "Healthcare" },
+          { id: "manufacturing", title: "Manufacturing & Industry" },
+          { id: "water-utilities", title: "Water & Utilities" },
+          { id: "energy-petroleum", title: "Energy & Petroleum" },
+          { id: "development-infrastructure", title: "Development & Infrastructure" }
         ]
       },
       contact: {
-        eyebrow: "Contact & Business Inquiries",
+        eyebrow: "Contact & Representation",
         title: "Connect with NERA Technical Solutions",
         subtitle:
-          "Reach out with a brief message or select a solution area to request a quotation. We will follow up directly by email.",
+          "Reach out for manufacturer representation discussions or technical inquiry coordination. We will follow up directly by email.",
         tabs: {
-          inquiry: "General Inquiry",
-          rfq: "Request a Quote (RFQ)"
+          inquiry: "General & Representation Inquiry",
+          rfq: "Technical Coordination (RFQ)"
         },
         channelsTitle: "Direct Channels",
         emailLabel: "Business Email",
@@ -409,9 +328,9 @@ window.NERA_CONTENT = {
         whatsappAction: "WhatsApp",
         processTitle: "What Happens Next",
         processItems: [
-          "Our team reviews your message.",
-          "We follow up directly via email to discuss details as needed.",
-          "You receive a clear response or quotation."
+          "Our team reviews your message or representation inquiry.",
+          "We follow up directly via email to align on scope and next steps.",
+          "We coordinate directly with the relevant technical principal as needed."
         ],
         form: {
           name: "Full Name",
@@ -423,11 +342,11 @@ window.NERA_CONTENT = {
           solution: "Solution Area",
           solutionDefault: "Select a solution area",
           message: "Message",
-          messagePlaceholder: "How can we help you? Feel free to share a short note.",
+          messagePlaceholder: "How can we help? Share a brief note on your inquiry or representation interest.",
           consent:
             "I agree that NERA Technical Solutions may use these details solely to respond to my inquiry.",
           submitInquiry: "Send Message",
-          submitRfq: "Request a Quote",
+          submitRfq: "Send Coordination Request",
           submitting: "Sending..."
         },
         validation: {
@@ -440,18 +359,18 @@ window.NERA_CONTENT = {
           spamDetected: "Submission could not be verified. Please wait a moment and try again."
         },
         confirmation: {
-          title: "Submission Received",
+          title: "Message Received",
           bodyInquiry:
-            "Thank you for contacting NERA Technical Solutions. Your business inquiry has been recorded and our team will respond via email.",
+            "Thank you for contacting NERA Technical Solutions. Your inquiry has been recorded and our team will respond via email.",
           bodyRfq:
-            "Thank you for your Request for Quotation. Your technical scope summary has been recorded and our team will review and respond via email.",
+            "Thank you for your coordination request. Your summary has been recorded and our team will follow up via email.",
           mailtoHint: "Open Pre-Filled Email",
-          reset: "Submit Another Request"
+          reset: "Send Another Message"
         }
       },
       footer: {
         tagline:
-          "Specialized equipment and technical solutions across healthcare, water treatment, alternative power, industrial applications, and analytical testing.",
+          "Commercial representation and technical liaison across healthcare, water treatment, alternative power, industrial applications, and analytical testing.",
         companyHeading: "Company",
         solutionsHeading: "Solutions",
         contactHeading: "Contact & Language",
@@ -459,8 +378,8 @@ window.NERA_CONTENT = {
         privacyLink: "Privacy Notice",
         privacyTitle: "Privacy & Inquiry Data Notice",
         privacyBody: [
-          "NERA Technical Solutions collects only the business contact and technical inquiry details you voluntarily submit (such as name, organization, email, topic/RFQ scope, and message).",
-          "This information is used solely to review and respond to your commercial inquiry, quotation request, or partnership proposal and is not sold or disclosed to unrelated third parties.",
+          "NERA Technical Solutions collects only the business contact and inquiry details you voluntarily submit (name, organization, email, topic, and message).",
+          "This information is used solely to review and respond to your commercial representation or technical coordination inquiry and is not sold or disclosed to unrelated third parties.",
           "Please avoid submitting sensitive personal, medical, or confidential financial data through web forms. To request removal of prior correspondence, contact us directly via email."
         ],
         closeLabel: "Close"
@@ -478,43 +397,38 @@ window.NERA_CONTENT = {
           home: {
             title: "NERA للحلول التقنية | عصر جديد للحلول التقنية",
             description:
-              "توفّر NERA للحلول التقنية المعدات المتخصصة والحلول التقنية للرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات الصناعية ومعدات التحليل والاختبار."
+              "تقدّم NERA للحلول التقنية خدمات التمثيل التجاري والوساطة التقنية للمعدات المتخصصة في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة والتحليل والاختبار."
           },
           about: {
             title: "عن NERA | NERA للحلول التقنية",
             description:
-              "تعرّف على NERA للحلول التقنية — رسالتنا ورؤيتنا ونموذج عملنا في التوريد التقني المتخصص لقطاع الأعمال."
+              "تعرّف على NERA للحلول التقنية — نموذج التمثيل التجاري والوكالة التقنية ورسالتنا ورؤيتنا ومنهجية التنسيق لدينا."
           },
           solutions: {
             title: "الحلول | NERA للحلول التقنية",
             description:
-              "استكشف مجالات الحلول الخمسة لدى NERA: المعدات الطبية، الأدوات الطبية، معالجة المياه، الطاقة البديلة، ومعدات التحليل والاختبار."
-          },
-          industries: {
-            title: "القطاعات | NERA للحلول التقنية",
-            description:
-              "اكتشف كيف تدعم NERA للحلول التقنية قطاعات الرعاية الصحية والتصنيع والمياه والمرافق والطاقة والبترول والبنية التحتية."
+              "استكشف المجالات التقنية الأربعة التي تمثّلها NERA في المعدات الطبية ومعالجة المياه والطاقة البديلة والتحليل والاختبار."
           },
           contact: {
-            title: "تواصل معنا وطلب عرض سعر | NERA للحلول التقنية",
+            title: "تواصل معنا | NERA للحلول التقنية",
             description:
-              "تواصل مع NERA للحلول التقنية لاستفسارات الأعمال والشراكات أو قدّم طلب عرض سعر فني (RFQ)."
+              "تواصل مع NERA للحلول التقنية لفرص التمثيل التجاري والشراكات مع المصنّعين أو تنسيق الاستفسارات التقنية."
           }
         }
       },
       common: {
         skipToContent: "الانتقال إلى المحتوى الرئيسي",
-        topBarTagline: "NERA للحلول التقنية — عصر جديد للحلول التقنية",
+        topBarTagline: "NERA للحلول التقنية — التمثيل التجاري والوساطة التقنية",
         nav: {
           home: "الرئيسية",
           about: "عن NERA",
           solutions: "الحلول",
           industries: "القطاعات",
           contact: "تواصل معنا",
-          rfqCta: "اطلب عرض سعر",
+          rfqCta: "تواصل معنا",
           megaTitle: "حلول NERA التقنية",
           megaDesc:
-            "معدات متخصصة وحلول تقنية للأعمال عبر أربعة مجالات هندسية وسريرية رئيسية.",
+            "تمثيل تجاري وتنسيق تقني متخصص عبر أربعة مجالات هندسية وسريرية رئيسية.",
           megaListHeading: "الحلول",
           menuLabel: "فتح أو إغلاق قائمة التنقل",
           langSwitchLabel: "اختيار اللغة"
@@ -523,159 +437,154 @@ window.NERA_CONTENT = {
         learnMore: "اعرف المزيد",
         viewAllSolutions: "عرض جميع الحلول",
         viewAllIndustries: "استكشف جميع القطاعات",
-        requestQuote: "اطلب عرض سعر",
-        inquireNow: "استفسر عن هذا الحل",
+        requestQuote: "تنسيق استفسار تقني",
+        inquireNow: "استفسر عن هذا المجال",
         contactUs: "تواصل معنا"
       },
       home: {
-        badge: "توريد وحلول تقنية متخصصة للأعمال",
         headline: "عصر جديد للحلول التقنية",
         subheading:
-          "نوفّر المعدات المتخصصة وأجهزة القياس والحلول الهندسية لقطاعات الرعاية الصحية ومعالجة المياه والطاقة البديلة والعمليات الصناعية والتحليل والاختبار.",
+          "التمثيل التجاري والوساطة التقنية لربط المؤسسات والمنشآت الصناعية بالشركات المصنّعة للمعدات المتخصصة في الرعاية الصحية ومعالجة المياه والطاقة البديلة والتحليل والاختبار.",
         primaryCta: "استكشف الحلول",
-        secondaryCta: "اطلب عرض سعر",
-        panelEyebrow: "مجالات العمل الأساسية",
-        panelTitle: "أربعة مجالات تقنية متخصصة",
-        panelNote: "تعني NERA «عصر جديد» — توريد تقني منظّم للمؤسسات والمنشآت الصناعية.",
-        stripItems: [
-          { tag: "01", title: "توريد مؤسسي", text: "مصمّم لتلبية احتياجات فرق المشتريات الطبية والصناعية والمرافق." },
-          { tag: "02", title: "مواءمة فنية دقيقة", text: "اختيار المعدات بما يتوافق مع المواصفات التشغيلية الفعلية." },
-          { tag: "03", title: "نطاق متعدد القطاعات", text: "أربعة خطوط أعمال متكاملة عبر شريك واحد موثوق." },
-          { tag: "04", title: "تواصل مباشر", text: "متابعة واضحة ومنظمة من الاستفسار الفني وحتى التوريد." }
-        ],
+        secondaryCta: "تواصل معنا",
         aboutEyebrow: "عن NERA",
-        aboutTitle: "خبرة تقنية راسخة لخدمة القطاعات الحيوية",
+        aboutTitle: "تمثيل تجاري وتنسيق تقني متخصص عبر القطاعات الحيوية",
         aboutLead:
-          "توفّر NERA للحلول التقنية المعدات المتخصصة والحلول التقنية للرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات الصناعية ومعدات التحليل والاختبار. نرحب باستفسارات الأعمال والشراكات.",
+          "تعمل NERA للحلول التقنية كممثل تجاري ووكيل تقني للمعدات المتخصصة والحلول الهندسية في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات الصناعية ومعدات التحليل والاختبار. نحن لا نقوم بالتصنيع أو البيع المباشر للمنتجات، بل نربط المؤسسات بالشركات المصنّعة الموثوقة ونرحب بشراكات التمثيل والأعمال.",
         aboutBody:
-          "نربط المتطلبات التشغيلية الفعلية بالمعدات التقنية الموثوقة، وندعم الجهات المؤسسية والمنشآت الصناعية والمختبرات بتوريد منضبط وتواصل واضح وشفاف.",
+          "من خلال التركيز الحصري على التمثيل التجاري والتنسيق الفني، نوفّر مواءمة دقيقة للمواصفات وتواصلاً مباشراً ومنظماً بين الجهات المؤسسية والشركات المصنّعة العالمية.",
         aboutCta: "تعرّف على من نحن",
         aboutPillars: [
-          { title: "توريد مبني على المواصفات", text: "يبدأ كل طلب بفهم بيئة التطبيق والمعايير الفنية ومتطلبات الموقع." },
-          { title: "تغطية لقطاعات متعددة", text: "نخدم المنشآت الصحية والمصانع والمرافق والمختبرات وقطاع الطاقة." },
-          { title: "شراكات طويلة الأمد", text: "نرحب بالعلاقات التجارية المستدامة مع المؤسسات والشركات المصنّعة." }
+          {
+            title: "تمثيل تجاري معتمد",
+            text: "العمل كممثل تجاري وحلقة وصل تقنية مخصصة للشركات المصنّعة للمعدات المتخصصة."
+          },
+          {
+            title: "مواءمة فنية محايدة",
+            text: "ربط متطلبات المؤسسات بالمواصفات المناسبة لدى المصنّعين دون تضارب مع البيع المباشر."
+          },
+          {
+            title: "شراكات وكالة طويلة الأمد",
+            text: "بناء علاقات تمثيل شفافة ومنظمة مع مزوّدي التكنولوجيا العالميين والجهات المؤسسية."
+          }
         ],
-        solutionsEyebrow: "مجالات العمل",
-        solutionsTitle: "مجالات الحلول الأربعة لدينا",
+        solutionsEyebrow: "المجالات الممثَّلة",
+        solutionsTitle: "مجالات الحلول الأربعة",
         solutionsSubtitle:
-          "فئات معدات وحلول تقنية منظمة لضمان الموثوقية التشغيلية واستمرارية الأداء.",
-        industriesEyebrow: "القطاعات التي نخدمها",
-        industriesTitle: "دعم القطاعات الحيوية والبنية التشغيلية",
-        industriesSubtitle:
-          "توريد تقني موجّه يواكب المتطلبات العملية لخمسة قطاعات أساسية.",
-        whyEyebrow: "القيمة المضافة",
-        whyTitle: "لماذا تتعامل المؤسسات مع NERA",
+          "أربعة مجالات تقنية متخصصة تقدّم فيها NERA خدمات التمثيل التجاري والتنسيق الفني.",
+        whyEyebrow: "لماذا NERA",
+        whyTitle: "لماذا تتعاون المؤسسات والمصنّعون مع NERA",
         whySubtitle:
-          "نهج أعمال منضبط يرتكز على الدقة الفنية وسرعة الاستجابة وموثوقية التوريد.",
+          "نموذج تمثيل تجاري مركّز يرتكز على الوضوح الفني والشفافية والتنسيق المسؤول.",
         whyItems: [
           {
             num: "01",
-            title: "محفظة تقنية مركّزة",
-            text: "تخصص واضح في أربعة مجالات تقنية محددة بدلاً من التوريد العام غير المتخصص."
+            title: "تركيز خالص على التمثيل",
+            text: "نتفرغ بالكامل للوكالة التجارية والتنسيق الفني ولا ننافس الشركات المصنّعة التي نمثّلها."
           },
           {
             num: "02",
-            title: "اختيار يبدأ من التطبيق",
-            text: "توصيات تتوافق مع ظروف التشغيل الفعلية ومتطلبات التكامل والبنية التحتية."
+            title: "أربعة مجالات واضحة",
+            text: "فهم قطاعي مركّز يشمل الرعاية الصحية ومعالجة المياه والطاقة البديلة والتحليل والاختبار."
           },
           {
             num: "03",
-            title: "إجراءات تجارية منظمة",
-            text: "عروض أسعار واضحة ووثائق فنية مرتبة وجداول زمنية شفافة لفرق المشتريات."
+            title: "تنسيق فني منظم",
+            text: "تبادل واضح للمواصفات وتوثيق مرتب وتواصل مباشر بين العملاء والجهات المصنّعة."
           },
           {
             num: "04",
-            title: "جاهزية للشراكات",
-            text: "تعاون مباشر مع إدارات المشتريات والاستشاريين الهندسيين ومزوّدي التكنولوجيا."
+            title: "جاهزية لشراكات الوكالة",
+            text: "مهيّأون لتمثيل الشركات التكنولوجية العالمية ودعم فرق المشتريات والمشاريع المؤسسية."
           }
         ],
         ctaEyebrow: "ابدأ التواصل",
-        ctaTitle: "هل لديك متطلب فني أو رغبة في الشراكة؟",
+        ctaTitle: "هل تبحث عن تمثيل تجاري أو تنسيق تقني؟",
         ctaBody:
-          "شاركنا تفاصيل التطبيق أو فئة المعدات المطلوبة أو استفسارك التجاري ليقوم فريقنا بالرد بشكل منظّم وسريع.",
-        ctaPrimary: "قدّم طلب عرض سعر",
+          "سواء كنت شركة مصنّعة تبحث عن تمثيل في المنطقة أو مؤسسة ترغب بالتواصل مع حلول تقنية متخصصة، يسعدنا تواصلك مع فريقنا.",
+        ctaPrimary: "تنسيق استفسار تقني",
         ctaSecondary: "تواصل مع فريقنا"
       },
       about: {
         eyebrow: "عن NERA للحلول التقنية",
-        title: "عصر جديد في التوريد التقني والتركيز الهندسي",
+        title: "عصر جديد في التمثيل التجاري والتنسيق التقني",
         subtitle:
-          "NERA — وتعني «عصر جديد» — تقدّم معدات متخصصة وحلولاً تقنية للمؤسسات التي تعتمد على الدقة والموثوقية التشغيلية.",
+          "NERA — وتعني «عصر جديد» — تعمل كممثل تجاري ووسيط تقني يربط الشركات المصنّعة العالمية المتخصصة بالمؤسسات والمنشآت الصناعية.",
         whoEyebrow: "من نحن",
-        whoTitle: "موثوقية مصممة لقطاع المؤسسات والصناعة",
+        whoTitle: "تمثيل تجاري مستقل يرتكز على الدقة التقنية",
         whoParagraphs: [
-          "توفّر NERA للحلول التقنية المعدات المتخصصة والحلول التقنية للرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات الصناعية ومعدات التحليل والاختبار. نرحب باستفسارات الأعمال والشراكات.",
-          "يرتكز عملنا على فهم بيئات التشغيل الفعلية — من الأقسام السريرية ومختبرات التحليل إلى مرافق معالجة المياه وأنظمة الطاقة الاحتياطية — لضمان ملاءمة كل حل لمتطلباته العملية.",
-          "نتعاون مباشرة مع إدارات المشتريات والجهات المؤسسية وفرق المشاريع لتبسيط عمليات التوريد في الفئات التقنية المتخصصة."
+          "تعمل NERA للحلول التقنية كممثل تجاري ووكيل تقني للمعدات المتخصصة والحلول الهندسية في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات الصناعية ومعدات التحليل والاختبار. نرحب باستفسارات الأعمال وشراكات التمثيل.",
+          "نحن لا ننتج المعدات ولا نعمل كبائع تجزئة مباشر؛ بل نمثّل الشركات المصنّعة المتخصصة ونسهّل التنسيق الفني والتجاري الدقيق بين المصنّعين والجهات المستفيدة.",
+          "يبسّط دورنا التواصل الفني والتجاري العابر للحدود، مما يساعد المصنّعين على حضور منظّم ويساعد المؤسسات على الوصول إلى الحلول التقنية المناسبة."
         ],
         profileTitle: "نبذة مؤسسية",
         profileRows: [
           { label: "اسم الشركة", value: "NERA للحلول التقنية" },
           { label: "معنى الاسم", value: "NERA — عصر جديد (New Era)" },
-          { label: "نموذج العمل", value: "توريد معدات متخصصة وحلول تقنية للأعمال (B2B)" },
-          { label: "مجالات الحلول", value: "4 فئات تقنية رئيسية" },
-          { label: "القطاعات الأساسية", value: "الرعاية الصحية، الصناعة، المياه، الطاقة والبنية التحتية" }
+          { label: "الدور ونموذج العمل", value: "التمثيل التجاري والوكالة التقنية للأعمال (B2B)" },
+          { label: "المجالات الممثَّلة", value: "4 فئات تقنية رئيسية" },
+          { label: "التركيز الأساسي", value: "تمثيل المصنّعين والتنسيق التقني" }
         ],
         mvEyebrow: "التوجه والهدف",
         mvTitle: "الرسالة والرؤية",
         mission: {
           badge: "الرسالة",
-          title: "تقديم حلول تقنية موثوقة",
-          text: "تزويد المؤسسات بمعدات متخصصة وحلول تقنية موثوقة ومناسبة للتطبيق عبر توريد منضبط ومواءمة فنية دقيقة وخدمة أعمال سريعة الاستجابة."
+          title: "ربط المصنّعين بالمؤسسات بوضوح وموثوقية",
+          text: "تقديم تمثيل تجاري موثوق وتنسيق تقني منضبط يربط الشركات المصنّعة المتخصصة بالمؤسسات والمنشآت الصناعية بشفافية ودقة في المواصفات."
         },
         vision: {
           badge: "الرؤية",
-          title: "شريك تقني موثوق متعدد القطاعات",
-          text: "أن نكون شريكاً يعتمد عليه في قطاعات الرعاية الصحية والمياه والطاقة والصناعة والمختبرات للحلول التقنية الحديثة والقيمة التشغيلية المستدامة."
+          title: "شريك تمثيل موثوق متعدد القطاعات",
+          text: "أن نكون وكالة تجارية وممثلاً تقنياً معتمداً في قطاعات الرعاية الصحية ومعالجة المياه والطاقة البديلة ومعدات التحليل والاختبار."
         },
         expertiseEyebrow: "منهجية العمل",
-        expertiseTitle: "مسار عمل منظّم لطلبات الأعمال",
+        expertiseTitle: "مسار عمل منظّم للتمثيل والتنسيق",
         expertiseSubtitle:
-          "يتبع كل استفسار مساراً واضحاً ومسؤولاً بدءاً من دراسة المتطلبات وحتى تنسيق التوريد.",
+          "يتبع كل تواصل مساراً واضحاً وشفافاً لربط المتطلبات بالشركات المصنّعة المناسبة.",
         steps: [
           {
             num: "01",
-            title: "تقييم المتطلبات",
-            text: "مراجعة سياق التشغيل ومتطلبات التطبيق وقيود الموقع والمواصفات الفنية."
+            title: "دراسة المتطلبات",
+            text: "فهم سياق التشغيل والمعايير الفنية والأهداف المؤسسية لكل استفسار."
           },
           {
             num: "02",
-            title: "مواءمة الحلول والمعدات",
-            text: "تحديد تكوينات المعدات المناسبة ضمن مجالاتنا التقنية الأربعة المتخصصة."
+            title: "المواءمة مع المصنّعين",
+            text: "ربط المتطلبات بالشركات المصنّعة المتخصصة المناسبة ضمن مجالاتنا الأربعة الممثَّلة."
           },
           {
             num: "03",
-            title: "العرض التجاري والمواءمة",
-            text: "تقديم شروط تجارية واضحة ووثائق فنية وجداول تسليم محددة."
+            title: "التنسيق الفني والتجاري",
+            text: "تسهيل تبادل المواصفات وعروض المصنّعين وتنظيم الوثائق التجارية بوضوح."
           },
           {
             num: "04",
-            title: "التوريد والتنسيق المستمر",
-            text: "متابعة التنفيذ والحفاظ على قناة تواصل مباشرة للاحتياجات التشغيلية المستقبلية."
+            title: "المتابعة المستمرة للتمثيل",
+            text: "توفير قناة تواصل محلية موثوقة ومستمرة بين المصنّعين والجهات المستفيدة."
           }
         ]
       },
       solutions: {
-        eyebrow: "محفظة الحلول",
+        eyebrow: "المجالات الممثَّلة",
         title: "الحلول التقنية المتخصصة",
         subtitle:
-          "أربعة مجالات عمل أساسية لخدمة المنشآت الصحية والمصانع والمرافق وقطاع الطاقة ومختبرات التحليل والاختبار.",
+          "أربعة مجالات تقنية أساسية تقدّم فيها NERA خدمات التمثيل التجاري والتنسيق الفني لربط المؤسسات بالشركات المصنّعة المتخصصة.",
         filterAll: "جميع الحلول (4)",
-        scopeHeading: "نطاق التركيز الرئيسي",
+        scopeHeading: "نطاق التمثيل والتركيز",
         sectorsHeading: "القطاعات المرتبطة",
-        detailEyebrow: "تفاصيل الحل التقني",
+        detailEyebrow: "تفاصيل المجال الممثَّل",
         backToSolutions: "العودة إلى جميع الحلول",
-        viewDetails: "عرض تفاصيل الحل",
-        overviewHeading: "نظرة فنية شاملة",
-        supportHeading: "المواءمة الفنية وإجراءات التوريد",
+        viewDetails: "عرض تفاصيل المجال",
+        overviewHeading: "نطاق التمثيل التجاري",
+        supportHeading: "كيف تنسّق NERA هذا المجال",
         supportPoints: [
-          "مراجعة المواصفات الفنية بما يتوافق مع متطلبات التشغيل والموقع",
-          "عرض تجاري منظم للأعمال مع توثيق فني واضح ومرتب",
-          "تنسيق مباشر منذ الاستفسار الأول وحتى التسليم والمتابعة المستمرة"
+          "تمثيل تجاري وتواصل مباشر مع الشركات المصنّعة للمعدات المتخصصة",
+          "تنسيق منظّم لتبادل المواصفات الفنية بين فرق المؤسسات والجهات المصنّعة",
+          "متابعة شفافة للعروض والتواصل المستمر — دون تصنيع أو بيع مباشر للمنتجات"
         ],
-        sidebarTitle: "اطلب عرض سعر لهذا الحل",
-        sidebarNote: "شاركنا المعايير الفنية والتطبيق وموقع التسليم للحصول على رد مخصص وسريع.",
-        otherSolutionsTitle: "استكشف حلولاً أخرى",
+        sidebarTitle: "ناقش هذا المجال التقني",
+        sidebarNote: "شاركنا ملاحظة موجزة حول تنسيق استفسار مؤسسي أو فرص التمثيل التجاري في هذا المجال.",
+        otherSolutionsTitle: "استكشف مجالات أخرى",
         items: [
           {
             id: "medical-equipment",
@@ -683,14 +592,14 @@ window.NERA_CONTENT = {
             shortTitle: "المعدات والأدوات الطبية",
             title: "المعدات والأدوات والمستلزمات الطبية",
             summary:
-              "أنظمة ومعدات سريرية وتشخيصية متخصصة إلى جانب الأدوات الجراحية الدقيقة والمستلزمات الطبية الأساسية.",
+              "التمثيل التجاري والتنسيق الفني لمصنّعي الأنظمة السريرية والتشخيصية والأدوات والمستلزمات الطبية الدقيقة.",
             description:
-              "نوفّر الأنظمة الطبية المتخصصة والأدوات السريرية والجراحية الدقيقة للمستشفيات والعيادات ومراكز التشخيص التي تتطلب أداءً سريرياً موثوقاً وتوثيقاً فنياً منظماً.",
+              "نمثّل الشركات المصنّعة للأنظمة الطبية المتخصصة والأدوات السريرية والجراحية الدقيقة، ونسهّل التنسيق الفني المباشر بين المستشفيات ومراكز التشخيص والجهات المصنّعة.",
             scope: [
               "أنظمة التشخيص ومراقبة المرضى وأقسام المستشفيات",
               "الأدوات الجراحية والإجرائية الدقيقة",
               "أدوات الفحص والمستلزمات السريرية والأنظمة المخبرية المساندة",
-              "مواءمة المواصفات الفنية لمشتريات القطاع الصحي المؤسسي"
+              "التنسيق المباشر مع المصنّعين لمتطلبات القطاع الصحي"
             ],
             sectors: ["الرعاية الصحية", "التطوير والبنية التحتية"]
           },
@@ -700,13 +609,13 @@ window.NERA_CONTENT = {
             shortTitle: "معالجة المياه",
             title: "معالجة المياه — التطبيقات الصناعية والأخرى",
             summary:
-              "أنظمة تنقية وترشيح ومعالجة المياه للمنشآت الصناعية والمرافق والتطبيقات التشغيلية المتنوعة.",
+              "التمثيل التجاري لمصنّعي أنظمة معالجة وترشيح وتنقية المياه الصناعية والتطبيقات التشغيلية للمرافق.",
             description:
-              "حلول معالجة مياه مصممة لتحضير مياه العمليات الصناعية والترشيح والتنقية لمرافق الإنتاج والمنشآت التجارية والمرافق.",
+              "نعمل كوسيط وممثل تقني لتقنيات معالجة المياه الهندسية، ونربط المصانع والمرافق والمنشآت التجارية بالشركات المصنّعة لأنظمة الترشيح والتناضح العكسي وتهيئة المياه.",
             scope: [
-              "أنظمة الترشيح الصناعي والتناضح العكسي",
-              "معدات معالجة وتهيئة مياه العمليات والجرعات الكيميائية",
-              "وحدات تنقية المياه للمنشآت التجارية والمرافق",
+              "تقنيات الترشيح الصناعي والتناضح العكسي",
+              "أنظمة معالجة وتهيئة مياه العمليات والجرعات",
+              "حلول تنقية المياه للمنشآت التجارية والمرافق",
               "مكونات الأنظمة والأغشية وأجهزة مراقبة الجودة"
             ],
             sectors: ["المياه والمرافق", "التصنيع والصناعة", "التطوير والبنية التحتية"]
@@ -717,12 +626,12 @@ window.NERA_CONTENT = {
             shortTitle: "الطاقة البديلة",
             title: "حلول الطاقة البديلة",
             summary:
-              "معدات طاقة متجددة وهجينة واحتياطية موثوقة لضمان استمرارية التشغيل وكفاءة الطاقة.",
+              "التمثيل والتنسيق التقني لمزوّدي أنظمة الطاقة المتجددة والهجينة والاحتياطية لضمان استمرارية التشغيل.",
             description:
-              "حلول طاقة تقنية تساعد المنشآت على استقرار إمدادات الكهرباء وتحسين كفاءة الاستهلاك وحماية الأحمال الحرجة في المواقع الصناعية والتجارية.",
+              "نمثّل مزوّدي ومصنّعي تقنيات الطاقة المتجددة والهجينة وحلول استمرارية الطاقة، ونسهّل المواءمة الفنية بين مشغّلي المنشآت والجهات المصنّعة المتخصصة.",
             scope: [
-              "معدات أنظمة الطاقة الشمسية والهجينة",
-              "وحدات تخزين الطاقة والمحوّلات وتنظيم القدرة",
+              "تقنيات أنظمة الطاقة الشمسية والهجينة",
+              "معدات تخزين الطاقة والمحوّلات وتنظيم القدرة",
               "حلول الطاقة الاحتياطية واستمرارية التشغيل للمرافق الحيوية",
               "تكوينات الطاقة للمواقع البعيدة وخارج الشبكة"
             ],
@@ -734,12 +643,12 @@ window.NERA_CONTENT = {
             shortTitle: "التحليل والاختبار",
             title: "معدات التحليل والاختبار — البترول والمواد غير العضوية",
             summary:
-              "أجهزة تحليل واختبار مخبرية وميدانية دقيقة لمنتجات البترول والمواد غير العضوية وضبط الجودة.",
+              "التمثيل التقني لمصنّعي أجهزة التحليل والاختبار المخبرية والميدانية لمنتجات البترول والمواد غير العضوية.",
             description:
-              "أجهزة تحليل دقيقة تدعم مختبرات ضبط الجودة وعمليات اختبار المنتجات البترولية وتحليل المواد غير العضوية بكفاءة عالية.",
+              "نربط مختبرات ضبط الجودة وعمليات فحص المنتجات البترولية بالشركات المصنّعة المتخصصة في أجهزة التحليل الدقيق ومعدات اختبار المواد غير العضوية.",
             scope: [
               "أجهزة اختبار البترول والوقود وزيوت التشحيم",
-              "معدات تحليل المواد غير العضوية والاختبارات الكيميائية",
+              "أنظمة تحليل المواد غير العضوية والاختبارات الكيميائية",
               "أجهزة تحضير العينات والقياس المخبري الدقيق",
               "أدوات ضبط الجودة والتحقق للمختبرات الصناعية"
             ],
@@ -748,88 +657,22 @@ window.NERA_CONTENT = {
         ]
       },
       industries: {
-        eyebrow: "القطاعات التي نخدمها",
-        title: "توريد تقني يواكب متطلبات كل قطاع",
-        subtitle:
-          "تخدم NERA خمسة قطاعات رئيسية تتطلب موثوقية المعدات ودقة المواصفات والتنسيق المؤسسي المسؤول.",
-        relatedLabel: "الحلول المرتبطة",
-        ctaLabel: "ناقش متطلبات قطاعك",
         items: [
-          {
-            id: "healthcare",
-            icon: "healthcare",
-            title: "الرعاية الصحية",
-            summary:
-              "دعم المستشفيات والعيادات ومراكز التشخيص بالمعدات الطبية والأدوات السريرية وحلول استمرارية الطاقة.",
-            challenges: [
-              "جاهزية سريرية مستمرة واستقرار تشغيلي",
-              "التوافق مع مواصفات المشتريات المؤسسية",
-              "استمرارية الطاقة وجودة المياه داخل المنشأة"
-            ],
-            solutions: ["medical-equipment", "alternative-power"]
-          },
-          {
-            id: "manufacturing",
-            icon: "manufacturing",
-            title: "التصنيع والصناعة",
-            summary:
-              "تجهيز المصانع بأنظمة معالجة مياه العمليات وحلول الطاقة البديلة وأجهزة التحليل والاختبار لضبط الجودة.",
-            challenges: [
-              "ثبات جودة المياه المستخدمة في خطوط الإنتاج",
-              "إجراء اختبارات دقيقة للمواد الخام والمنتجات",
-              "تأمين طاقة مستقرة للمعدات الصناعية الحساسة"
-            ],
-            solutions: ["water-treatment", "analytical-testing", "alternative-power"]
-          },
-          {
-            id: "water-utilities",
-            icon: "water-utilities",
-            title: "المياه والمرافق",
-            summary:
-              "توريد أنظمة الترشيح والمعالجة الصناعية وأجهزة التحليل المخبري لعمليات المياه والمرافق.",
-            challenges: [
-              "ثبات كفاءة المعالجة مع اختلاف خصائص المياه",
-              "دقة القياس والتحليل المخبري لمعايير جودة المياه",
-              "اعتمادية المعدات للعمل المستمر في المرافق"
-            ],
-            solutions: ["water-treatment", "analytical-testing"]
-          },
-          {
-            id: "energy-petroleum",
-            icon: "energy-petroleum",
-            title: "الطاقة والبترول",
-            summary:
-              "توفير أجهزة التحليل والاختبار المتخصصة للمنتجات البترولية إلى جانب حلول الطاقة البديلة للمواقع الميدانية.",
-            challenges: [
-              "دقة تحاليل الوقود والزيوت والمواد غير العضوية",
-              "أنظمة طاقة موثوقة للمواقع البعيدة والهجينة",
-              "التزام صارم بالمواصفات الفنية في بيئات العمل الصعبة"
-            ],
-            solutions: ["analytical-testing", "alternative-power", "water-treatment"]
-          },
-          {
-            id: "development-infrastructure",
-            icon: "development-infrastructure",
-            title: "التطوير والبنية التحتية",
-            summary:
-              "دعم مشاريع المرافق والإنشاءات المؤسسية بحزم متكاملة تشمل معالجة المياه والطاقة البديلة والتجهيزات الطبية.",
-            challenges: [
-              "تنسيق توريد فئات متعددة عبر مراحل المشروع",
-              "توثيق فني واضح للمقاولين والجهات المالكة",
-              "أنظمة قابلة للتوسع ومصممة للتشغيل طويل الأمد"
-            ],
-            solutions: ["water-treatment", "alternative-power", "medical-equipment"]
-          }
+          { id: "healthcare", title: "الرعاية الصحية" },
+          { id: "manufacturing", title: "التصنيع والصناعة" },
+          { id: "water-utilities", title: "المياه والمرافق" },
+          { id: "energy-petroleum", title: "الطاقة والبترول" },
+          { id: "development-infrastructure", title: "التطوير والبنية التحتية" }
         ]
       },
       contact: {
-        eyebrow: "التواصل وطلبات عروض الأسعار",
+        eyebrow: "التواصل والتمثيل التجاري",
         title: "تواصل مع NERA للحلول التقنية",
         subtitle:
-          "أرسل رسالة موجزة أو اختر مجال الحل لطلب عرض سعر، وسنتواصل معك مباشرة عبر البريد الإلكتروني.",
+          "تواصل معنا لبحث فرص التمثيل التجاري مع المصنّعين أو لتنسيق استفسار تقني، وسنرد عليك مباشرة عبر البريد الإلكتروني.",
         tabs: {
-          inquiry: "استفسار عام",
-          rfq: "طلب عرض سعر (RFQ)"
+          inquiry: "استفسار عام أو طلب تمثيل",
+          rfq: "تنسيق استفسار تقني (RFQ)"
         },
         channelsTitle: "قنوات التواصل المباشر",
         emailLabel: "البريد الإلكتروني للأعمال",
@@ -838,9 +681,9 @@ window.NERA_CONTENT = {
         whatsappAction: "واتساب",
         processTitle: "الخطوات التالية",
         processItems: [
-          "يراجع فريقنا رسالتك.",
-          "نتواصل معك مباشرة عبر البريد الإلكتروني عند الحاجة لأي تفاصيل إضافية.",
-          "نقدّم لك رداً واضحاً أو عرض سعر مناسب."
+          "يراجع فريقنا رسالتك أو طلب التمثيل التجاري.",
+          "نتواصل معك مباشرة عبر البريد الإلكتروني لتوضيح النطاق والخطوات التالية.",
+          "ننسّق مباشرة مع الجهة المصنّعة المتخصصة عند الحاجة."
         ],
         form: {
           name: "الاسم الكامل",
@@ -852,11 +695,11 @@ window.NERA_CONTENT = {
           solution: "مجال الحل",
           solutionDefault: "اختر مجال الحل",
           message: "الرسالة",
-          messagePlaceholder: "كيف يمكننا مساعدتك؟ يمكنك كتابة ملاحظة موجزة.",
+          messagePlaceholder: "كيف يمكننا مساعدتك؟ يمكنك كتابة ملاحظة موجزة حول الاستفسار أو التمثيل التجاري.",
           consent:
             "أوافق على استخدام NERA للحلول التقنية لهذه البيانات فقط للرد على استفساري.",
           submitInquiry: "إرسال الرسالة",
-          submitRfq: "طلب عرض سعر",
+          submitRfq: "إرسال طلب التنسيق",
           submitting: "جارٍ الإرسال..."
         },
         validation: {
@@ -869,18 +712,18 @@ window.NERA_CONTENT = {
           spamDetected: "تعذّر التحقق من الإرسال. يُرجى الانتظار لحظة والمحاولة مجدداً."
         },
         confirmation: {
-          title: "تم استلام طلبك بنجاح",
+          title: "تم استلام رسالتك بنجاح",
           bodyInquiry:
-            "شكراً لتواصلك مع NERA للحلول التقنية. تم تسجيل استفسارك وسيتواصل معك فريقنا عبر البريد الإلكتروني.",
+            "شكراً لتواصلك مع NERA للحلول التقنية. تم تسجيل رسالتك وسيتواصل معك فريقنا عبر البريد الإلكتروني.",
           bodyRfq:
-            "شكراً لتقديم طلب عرض السعر. تم تسجيل ملخص متطلباتك الفنية وسيتواصل معك فريقنا بعد المراجعة عبر البريد الإلكتروني.",
+            "شكراً لطلب التنسيق التقني. تم تسجيل ملخص طلبك وسيتواصل معك فريقنا عبر البريد الإلكتروني.",
           mailtoHint: "فتح رسالة بريد جاهزة",
-          reset: "إرسال طلب آخر"
+          reset: "إرسال رسالة أخرى"
         }
       },
       footer: {
         tagline:
-          "معدات متخصصة وحلول تقنية لقطاعات الرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات الصناعية ومعدات التحليل والاختبار.",
+          "التمثيل التجاري والوساطة التقنية في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات الصناعية ومعدات التحليل والاختبار.",
         companyHeading: "الشركة",
         solutionsHeading: "الحلول",
         contactHeading: "التواصل واللغة",
@@ -888,8 +731,8 @@ window.NERA_CONTENT = {
         privacyLink: "إشعار الخصوصية",
         privacyTitle: "إشعار الخصوصية وبيانات الاستفسارات",
         privacyBody: [
-          "تجمع NERA للحلول التقنية فقط بيانات التواصل المهنية وتفاصيل الاستفسار التي تقدّمها طوعاً (الاسم، المؤسسة، البريد الإلكتروني، موضوع الاستفسار أو نطاق عرض السعر، والرسالة).",
-          "تُستخدم هذه المعلومات حصراً لمراجعة استفسارك التجاري أو طلب عرض السعر أو مقترح الشراكة والرد عليه، ولا تُباع أو تُشارك مع أطراف خارجية غير ذات صلة.",
+          "تجمع NERA للحلول التقنية فقط بيانات التواصل المهنية وتفاصيل الاستفسار التي تقدّمها طوعاً (الاسم، المؤسسة، البريد الإلكتروني، المجال، والرسالة).",
+          "تُستخدم هذه المعلومات حصراً لمراجعة استفسارك التجاري أو طلب التمثيل أو التنسيق التقني والرد عليه، ولا تُباع أو تُشارك مع أطراف خارجية غير ذات صلة.",
           "يُرجى عدم إدراج بيانات شخصية حساسة أو طبية أو مالية سرية عبر النماذج. لطلب حذف مراسلة سابقة، تواصل معنا مباشرة عبر البريد الإلكتروني."
         ],
         closeLabel: "إغلاق"

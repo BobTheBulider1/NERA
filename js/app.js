@@ -230,7 +230,7 @@
         '<div class="container mega-menu-grid">' +
         '<div class="mega-menu-intro">' +
         '<h2 class="mega-menu-title">' +
-        esc(nav.megaTitle || "Our NERA Solutions") +
+        esc(nav.megaTitle || "NERA Solutions") +
         "</h2>" +
         '<p class="mega-menu-desc">' +
         esc(nav.megaDesc || "") +
@@ -1015,46 +1015,54 @@
     var menu = document.getElementById("solutions-mega-menu");
     if (!trigger || !menu) return;
 
-    var closeTimer = null;
+    function setMegaState(isOpen) {
+      var curMenu = document.getElementById("solutions-mega-menu");
+      var curTrigger = document.getElementById("nav-solutions-trigger");
+      var curNav = curTrigger ? curTrigger.closest(".main-nav") : null;
+      if (curMenu) curMenu.classList.toggle("is-open", isOpen);
+      if (curTrigger) {
+        curTrigger.classList.toggle("is-mega-open", isOpen);
+        curTrigger.setAttribute("aria-expanded", String(isOpen));
+      }
+      if (curNav) curNav.classList.toggle("is-mega-active", isOpen);
+    }
 
-    function openMenu() {
+    function closeMenu() {
+      setMegaState(false);
+    }
+
+    function toggleMenu(e) {
       if (window.innerWidth <= 760) return;
-      if (closeTimer) {
-        window.clearTimeout(closeTimer);
-        closeTimer = null;
-      }
-      menu.classList.add("is-open");
-      trigger.setAttribute("aria-expanded", "true");
+      e.preventDefault();
+      var willOpen = !menu.classList.contains("is-open");
+      setMegaState(willOpen);
     }
 
-    function scheduleClose() {
-      if (closeTimer) window.clearTimeout(closeTimer);
-      closeTimer = window.setTimeout(function () {
-        menu.classList.remove("is-open");
-        trigger.setAttribute("aria-expanded", "false");
-      }, 220);
-    }
-
-    function closeNow() {
-      if (closeTimer) {
-        window.clearTimeout(closeTimer);
-        closeTimer = null;
-      }
-      menu.classList.remove("is-open");
-      trigger.setAttribute("aria-expanded", "false");
-    }
-
-    trigger.addEventListener("mouseenter", openMenu);
-    trigger.addEventListener("mouseover", openMenu);
-    trigger.addEventListener("focus", openMenu);
-    trigger.addEventListener("mouseleave", scheduleClose);
-    menu.addEventListener("mouseenter", openMenu);
-    menu.addEventListener("mouseleave", scheduleClose);
+    trigger.addEventListener("click", toggleMenu);
 
     menu.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", closeNow);
+      link.addEventListener("click", closeMenu);
     });
-    trigger.addEventListener("click", closeNow);
+
+    if (!document.body.dataset.megaOutsideBound) {
+      document.body.dataset.megaOutsideBound = "1";
+      document.addEventListener("click", function (e) {
+        var curMenu = document.getElementById("solutions-mega-menu");
+        var curTrigger = document.getElementById("nav-solutions-trigger");
+        if (!curMenu || !curMenu.classList.contains("is-open")) return;
+        if (curMenu.contains(e.target) || (curTrigger && curTrigger.contains(e.target))) return;
+        setMegaState(false);
+      });
+      window.addEventListener(
+        "scroll",
+        function () {
+          var curMenu = document.getElementById("solutions-mega-menu");
+          if (!curMenu || !curMenu.classList.contains("is-open")) return;
+          setMegaState(false);
+        },
+        { passive: true }
+      );
+    }
   }
 
   function setupMobileNav() {
@@ -1102,7 +1110,14 @@
       var modal = document.getElementById("privacy-modal");
       if (modal && !modal.hidden) modal.hidden = true;
       var mega = document.getElementById("solutions-mega-menu");
+      var trig = document.getElementById("nav-solutions-trigger");
       if (mega) mega.classList.remove("is-open");
+      if (trig) {
+        trig.classList.remove("is-mega-open");
+        trig.setAttribute("aria-expanded", "false");
+        var nav = trig.closest(".main-nav");
+        if (nav) nav.classList.remove("is-mega-active");
+      }
     }
   });
 
@@ -1192,6 +1207,68 @@
     }
   }
 
+  function applyNeraWordmarks() {
+    var d = window.NERA_WORDMARK_PATH;
+    if (!d || !document.createTreeWalker) return;
+
+    var skipTags = {
+      SCRIPT: 1,
+      STYLE: 1,
+      TEXTAREA: 1,
+      INPUT: 1,
+      SELECT: 1,
+      OPTION: 1,
+      SVG: 1,
+      TITLE: 1
+    };
+
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || node.nodeValue.indexOf("NERA") === -1) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        var p = node.parentNode;
+        if (!p || skipTags[p.tagName]) return NodeFilter.FILTER_REJECT;
+        if (p.closest && (p.closest(".nera-wm") || p.closest('a[href^="mailto:"]'))) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    var textNodes = [];
+    var current;
+    while ((current = walker.nextNode())) {
+      textNodes.push(current);
+    }
+
+    textNodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var parts = text.split(/(\bNERA\b)/g);
+      if (parts.length < 3) return;
+      var frag = document.createDocumentFragment();
+      parts.forEach(function (part) {
+        if (part === "NERA") {
+          var span = document.createElement("span");
+          span.className = "nera-wm";
+          span.setAttribute("dir", "ltr");
+          span.setAttribute("aria-label", "NERA");
+          span.innerHTML =
+            '<svg viewBox="1095 2800 1902 442" focusable="false" aria-hidden="true">' +
+            '<path fill="currentColor" fill-rule="evenodd" d="' +
+            d +
+            '"/></svg>';
+          frag.appendChild(span);
+        } else if (part) {
+          frag.appendChild(document.createTextNode(part));
+        }
+      });
+      if (node.parentNode) {
+        node.parentNode.replaceChild(frag, node);
+      }
+    });
+  }
+
   function renderAll() {
     var loc = data.locales[activeLocale];
     if (!loc) return;
@@ -1233,6 +1310,7 @@
     if (activeView === "solution-detail") renderSolutionDetail(loc);
     renderContact(loc);
     setupContactInteractions();
+    applyNeraWordmarks();
     initScrollReveal();
   }
 
