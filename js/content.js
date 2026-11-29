@@ -54,7 +54,7 @@ window.NERA_CONTENT = {
           solutions: {
             title: "Solutions | NERA Technical Solutions",
             description:
-              "Explore the four specialized technical domains represented by NERA across medical systems, water treatment, alternative power, and analytical testing."
+              "Explore the four specialized technical areas represented by NERA across medical systems, water treatment, alternative power, and analytical testing."
           },
           contact: {
             title: "Contact | NERA Technical Solutions",
@@ -75,7 +75,7 @@ window.NERA_CONTENT = {
           rfqCta: "Inquire Now",
           megaTitle: "NERA Solutions",
           megaDesc:
-            "Commercial representation and technical coordination across four specialized engineering and clinical domains.",
+            "Commercial representation and technical coordination across four specialized engineering and clinical fields.",
           megaListHeading: "Solutions",
           menuLabel: "Toggle navigation menu",
           langSwitchLabel: "Language selector"
@@ -91,16 +91,16 @@ window.NERA_CONTENT = {
       home: {
         headline: "New Era Technical Solutions",
         subheading:
-          "Commercial representation and technical liaison connecting institutional and industrial organizations with specialized equipment manufacturers across healthcare, water treatment, alternative power, and analytical testing.",
+          "Commercial representation and technical liaison across Syria and the surrounding region, connecting institutional and industrial organizations with specialized equipment manufacturers in healthcare, water treatment, alternative power, and analytical testing.",
         primaryCta: "Explore Solutions",
         secondaryCta: "Contact Us",
         aboutEyebrow: "About NERA",
         aboutTitle: "Dedicated Commercial Representation Across Critical Technical Sectors",
         aboutLead:
-          "NERA Technical Solutions acts as a commercial representative and technical intermediary for specialized equipment and engineering solutions across healthcare, water treatment, alternative power, industrial applications, and analytical testing. We do not manufacture or directly retail products — we bridge institutions with trusted manufacturers and welcome representation partnerships.",
+          "NERA Technical Solutions acts as a commercial representative and technical intermediary for specialized equipment and engineering solutions across healthcare, water treatment, alternative power, and analytical testing. We bridge institutions with trusted manufacturers and welcome representation partnerships.",
         aboutBody:
           "By focusing strictly on authorized representation and technical coordination, we provide impartial specification alignment, direct manufacturer communication, and structured commercial support for both institutional buyers and international technology principals.",
-        aboutCta: "Discover Who We Are",
+        aboutCta: "Who We Are",
         aboutPillars: [
           {
             title: "Authorized Representation",
@@ -115,10 +115,10 @@ window.NERA_CONTENT = {
             text: "Building transparent, structured representation relationships with global manufacturers and institutional stakeholders."
           }
         ],
-        solutionsEyebrow: "Represented Domains",
+        solutionsEyebrow: "Represented Sectors",
         solutionsTitle: "Four Core Solution Areas",
         solutionsSubtitle:
-          "Four specialized technical domains in which NERA provides commercial representation and technical coordination.",
+          "Four specialized technical areas in which NERA provides commercial representation and technical coordination.",
         whyEyebrow: "Why NERA",
         whyTitle: "Why Organizations & Manufacturers Work with NERA",
         whySubtitle:
@@ -131,7 +131,7 @@ window.NERA_CONTENT = {
           },
           {
             num: "02",
-            title: "Four Defined Domains",
+            title: "Four Defined Sectors",
             text: "Concentrated sector understanding across healthcare, water treatment, alternative power, and analytical testing."
           },
           {
@@ -146,9 +146,9 @@ window.NERA_CONTENT = {
           }
         ],
         ctaEyebrow: "Start a Conversation",
-        ctaTitle: "Looking for Representation or Technical Coordination?",
+        ctaTitle: "Looking to Work with NERA?",
         ctaBody:
-          "Whether you are a manufacturer seeking regional representation or an institution looking to connect with specialized technical solutions, reach out to our team.",
+          "Operating across Syria and the surrounding region — whether you are a manufacturer seeking regional representation or an institution looking to connect with specialized technical solutions, reach out to our team.",
         ctaPrimary: "Coordinate a Technical Inquiry",
         ctaSecondary: "Contact Our Team"
       },
@@ -156,20 +156,21 @@ window.NERA_CONTENT = {
         eyebrow: "About NERA Technical Solutions",
         title: "A New Era of Commercial Representation & Technical Liaison",
         subtitle:
-          "NERA — meaning New Era — serves as a commercial representative and technical intermediary connecting specialized global manufacturers with institutional and industrial organizations.",
+          "NERA — meaning New Era — serves as a commercial representative and technical intermediary across Syria and the surrounding region, connecting specialized global manufacturers with institutional and industrial organizations.",
         whoEyebrow: "Who We Are",
         whoTitle: "Independent Representation Built on Technical Clarity",
         whoParagraphs: [
-          "NERA Technical Solutions operates as a commercial representative and technical liaison for specialized equipment and solutions across healthcare, water treatment, alternative power, industrial applications, and analytical testing. We welcome representation inquiries and institutional partnerships.",
-          "We do not manufacture equipment or operate as a direct retail seller. Instead, we represent specialized technology principals and facilitate accurate technical and commercial coordination between manufacturers and institutional end-users.",
-          "Our role simplifies complex cross-border and technical communication — helping manufacturers establish structured market presence and helping organizations identify the right technical solutions."
+          "NERA Technical Solutions operates across Syria and the surrounding region as a commercial representative and technical liaison for specialized equipment and solutions in healthcare, water treatment, alternative power, and analytical testing. We welcome representation inquiries and institutional partnerships.",
+          "We represent specialized technology principals and facilitate accurate technical and commercial coordination between international manufacturers and institutional end-users.",
+          "Our role simplifies complex cross-border and technical communication — helping manufacturers establish structured market presence in Syria and neighboring markets while helping organizations identify the right technical solutions."
         ],
         profileTitle: "Corporate Overview",
         profileRows: [
           { label: "Company Name", value: "NERA Technical Solutions" },
           { label: "Name Meaning", value: "NERA — New Era" },
           { label: "Role & Model", value: "Commercial Representative & Technical Agency (B2B)" },
-          { label: "Represented Domains", value: "4 Technical Categories" },
+          { label: "Operating Region", value: "Syria & Surrounding Region" },
+          { label: "Represented Sectors", value: "4 Technical Categories" },
           { label: "Core Focus", value: "Manufacturer Representation & Technical Liaison" }
         ],
         mvEyebrow: "Direction & Purpose",
@@ -197,7 +198,7 @@ window.NERA_CONTENT = {
           {
             num: "02",
             title: "Principal & Solution Matching",
-            text: "Aligning requirements with appropriate specialized manufacturers across our four represented domains."
+            text: "Aligning requirements with appropriate specialized manufacturers across our four represented sectors."
           },
           {
             num: "03",
@@ -212,26 +213,26 @@ window.NERA_CONTENT = {
         ]
       },
       solutions: {
-        eyebrow: "Represented Domains",
+        eyebrow: "Represented Sectors",
         title: "Specialized Technical Solutions",
         subtitle:
-          "Four core technical domains in which NERA provides commercial representation and technical liaison — connecting institutions with specialized manufacturers.",
+          "Four core technical areas in which NERA provides commercial representation and technical liaison — connecting institutions with specialized manufacturers.",
         filterAll: "All Solutions (4)",
         scopeHeading: "Represented Focus Areas",
         sectorsHeading: "Relevant Sectors",
-        detailEyebrow: "Represented Domain Details",
+        detailEyebrow: "Details",
         backToSolutions: "Back to All Solutions",
-        viewDetails: "View Domain Details",
+        viewDetails: "Details",
         overviewHeading: "Representation Scope",
-        supportHeading: "How NERA Coordinates This Domain",
+        supportHeading: "How NERA Coordinates This Area",
         supportPoints: [
           "Commercial representation and direct liaison with specialized equipment manufacturers",
           "Structured technical specification exchange between institutional teams and principals",
           "Transparent quotation coordination and ongoing communication support — without direct product manufacturing or retail"
         ],
         sidebarTitle: "Discuss This Solution Area",
-        sidebarNote: "Share a brief note regarding institutional inquiry coordination or manufacturer representation in this domain.",
-        otherSolutionsTitle: "Explore Other Domains",
+        sidebarNote: "Share a brief note regarding institutional inquiry coordination or manufacturer representation in this field.",
+        otherSolutionsTitle: "Explore Other Solutions",
         items: [
           {
             id: "medical-equipment",
@@ -444,16 +445,16 @@ window.NERA_CONTENT = {
       home: {
         headline: "عصر جديد للحلول التقنية",
         subheading:
-          "التمثيل التجاري والوساطة التقنية لربط المؤسسات والمنشآت الصناعية بالشركات المصنّعة للمعدات المتخصصة في الرعاية الصحية ومعالجة المياه والطاقة البديلة والتحليل والاختبار.",
+          "التمثيل التجاري والوساطة التقنية في سوريا والمنطقة المحيطة لربط المؤسسات والمنشآت الصناعية بالشركات المصنّعة للمعدات المتخصصة في الرعاية الصحية ومعالجة المياه والطاقة البديلة والتحليل والاختبار.",
         primaryCta: "استكشف الحلول",
         secondaryCta: "تواصل معنا",
         aboutEyebrow: "عن NERA",
         aboutTitle: "تمثيل تجاري وتنسيق تقني متخصص عبر القطاعات الحيوية",
         aboutLead:
-          "تعمل NERA للحلول التقنية كممثل تجاري ووكيل تقني للمعدات المتخصصة والحلول الهندسية في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات الصناعية ومعدات التحليل والاختبار. نحن لا نقوم بالتصنيع أو البيع المباشر للمنتجات، بل نربط المؤسسات بالشركات المصنّعة الموثوقة ونرحب بشراكات التمثيل والأعمال.",
+          "تعمل NERA للحلول التقنية كممثل تجاري ووكيل تقني للمعدات المتخصصة والحلول الهندسية في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة ومعدات التحليل والاختبار. نربط المؤسسات بالشركات المصنّعة الموثوقة ونرحب بشراكات التمثيل والأعمال.",
         aboutBody:
           "من خلال التركيز الحصري على التمثيل التجاري والتنسيق الفني، نوفّر مواءمة دقيقة للمواصفات وتواصلاً مباشراً ومنظماً بين الجهات المؤسسية والشركات المصنّعة العالمية.",
-        aboutCta: "تعرّف على من نحن",
+        aboutCta: "من نحن",
         aboutPillars: [
           {
             title: "تمثيل تجاري معتمد",
@@ -499,9 +500,9 @@ window.NERA_CONTENT = {
           }
         ],
         ctaEyebrow: "ابدأ التواصل",
-        ctaTitle: "هل تبحث عن تمثيل تجاري أو تنسيق تقني؟",
+        ctaTitle: "هل تتطلع للعمل مع NERA؟",
         ctaBody:
-          "سواء كنت شركة مصنّعة تبحث عن تمثيل في المنطقة أو مؤسسة ترغب بالتواصل مع حلول تقنية متخصصة، يسعدنا تواصلك مع فريقنا.",
+          "نعمل في سوريا والمنطقة المحيطة — سواء كنت شركة مصنّعة تبحث عن تمثيل في المنطقة أو مؤسسة ترغب بالتواصل مع حلول تقنية متخصصة، يسعدنا تواصلك مع فريقنا.",
         ctaPrimary: "تنسيق استفسار تقني",
         ctaSecondary: "تواصل مع فريقنا"
       },
@@ -509,19 +510,20 @@ window.NERA_CONTENT = {
         eyebrow: "عن NERA للحلول التقنية",
         title: "عصر جديد في التمثيل التجاري والتنسيق التقني",
         subtitle:
-          "NERA — وتعني «عصر جديد» — تعمل كممثل تجاري ووسيط تقني يربط الشركات المصنّعة العالمية المتخصصة بالمؤسسات والمنشآت الصناعية.",
+          "NERA — وتعني «عصر جديد» — تعمل كممثل تجاري ووسيط تقني في سوريا والمنطقة المحيطة لربط الشركات المصنّعة العالمية المتخصصة بالمؤسسات والمنشآت الصناعية.",
         whoEyebrow: "من نحن",
         whoTitle: "تمثيل تجاري مستقل يرتكز على الدقة التقنية",
         whoParagraphs: [
-          "تعمل NERA للحلول التقنية كممثل تجاري ووكيل تقني للمعدات المتخصصة والحلول الهندسية في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات الصناعية ومعدات التحليل والاختبار. نرحب باستفسارات الأعمال وشراكات التمثيل.",
-          "نحن لا ننتج المعدات ولا نعمل كبائع تجزئة مباشر؛ بل نمثّل الشركات المصنّعة المتخصصة ونسهّل التنسيق الفني والتجاري الدقيق بين المصنّعين والجهات المستفيدة.",
-          "يبسّط دورنا التواصل الفني والتجاري العابر للحدود، مما يساعد المصنّعين على حضور منظّم ويساعد المؤسسات على الوصول إلى الحلول التقنية المناسبة."
+          "تعمل NERA للحلول التقنية في سوريا والمنطقة المحيطة كممثل تجاري ووكيل تقني للمعدات المتخصصة والحلول الهندسية في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة ومعدات التحليل والاختبار. نرحب باستفسارات الأعمال وشراكات التمثيل.",
+          "نمثّل الشركات المصنّعة المتخصصة ونسهّل التنسيق الفني والتجاري الدقيق بين المصنّعين العالميين والجهات المؤسسية المستفيدة.",
+          "يبسّط دورنا التواصل الفني والتجاري العابر للحدود، مما يساعد المصنّعين على حضور منظّم في سوريا والأسواق المجاورة ويساعد المؤسسات على الوصول إلى الحلول التقنية المناسبة."
         ],
         profileTitle: "نبذة مؤسسية",
         profileRows: [
           { label: "اسم الشركة", value: "NERA للحلول التقنية" },
           { label: "معنى الاسم", value: "NERA — عصر جديد (New Era)" },
           { label: "الدور ونموذج العمل", value: "التمثيل التجاري والوكالة التقنية للأعمال (B2B)" },
+          { label: "نطاق العمل الجغرافي", value: "سوريا والمنطقة المحيطة" },
           { label: "المجالات الممثَّلة", value: "4 فئات تقنية رئيسية" },
           { label: "التركيز الأساسي", value: "تمثيل المصنّعين والتنسيق التقني" }
         ],
@@ -572,9 +574,9 @@ window.NERA_CONTENT = {
         filterAll: "جميع الحلول (4)",
         scopeHeading: "نطاق التمثيل والتركيز",
         sectorsHeading: "القطاعات المرتبطة",
-        detailEyebrow: "تفاصيل المجال الممثَّل",
+        detailEyebrow: "التفاصيل",
         backToSolutions: "العودة إلى جميع الحلول",
-        viewDetails: "عرض تفاصيل المجال",
+        viewDetails: "التفاصيل",
         overviewHeading: "نطاق التمثيل التجاري",
         supportHeading: "كيف تنسّق NERA هذا المجال",
         supportPoints: [
