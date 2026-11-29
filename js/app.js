@@ -1032,7 +1032,7 @@
       closeTimer = window.setTimeout(function () {
         menu.classList.remove("is-open");
         trigger.setAttribute("aria-expanded", "false");
-      }, 130);
+      }, 220);
     }
 
     function closeNow() {
@@ -1045,6 +1045,7 @@
     }
 
     trigger.addEventListener("mouseenter", openMenu);
+    trigger.addEventListener("mouseover", openMenu);
     trigger.addEventListener("focus", openMenu);
     trigger.addEventListener("mouseleave", scheduleClose);
     menu.addEventListener("mouseenter", openMenu);
