@@ -50,7 +50,7 @@
   --font-arabic: "IBM Plex Sans Arabic", "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
   --font-sans: var(--font-latin);
 
-  --container-max: 1200px;
+  --container-max: 2200px;
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -73,6 +73,12 @@ html[dir="rtl"] {
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+}
+
+@media (min-width: 1500px) {
+  html {
+    font-size: clamp(16px, 0.98vw, 21px);
+  }
 }
 
 body {
@@ -160,7 +166,7 @@ textarea {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: clamp(1.25rem, 4vw, 5rem);
 }
 
 /* ==========================================================================
@@ -404,6 +410,44 @@ html[dir="rtl"] .mega-menu-heading {
   gap: 0.65rem;
 }
 
+.mega-menu .mega-menu-heading,
+.mega-menu .mega-menu-list > li {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 220ms ease 0ms,
+    transform 220ms ease 0ms;
+}
+
+.mega-menu.is-open .mega-menu-heading,
+.mega-menu.is-open .mega-menu-list > li {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mega-menu.is-open .mega-menu-heading {
+  transition-delay: 100ms;
+}
+
+.mega-menu.is-open .mega-menu-list > li:nth-child(1) {
+  transition-delay: 170ms;
+}
+
+.mega-menu.is-open .mega-menu-list > li:nth-child(2) {
+  transition-delay: 250ms;
+}
+
+.mega-menu.is-open .mega-menu-list > li:nth-child(3) {
+  transition-delay: 330ms;
+}
+
+.mega-menu.is-open .mega-menu-list > li:nth-child(4) {
+  transition-delay: 410ms;
+}
+
 .mega-menu-item {
   display: inline-block;
   padding: 0.15rem 0;
@@ -631,7 +675,7 @@ html[dir="rtl"] .inline-link:hover .icon-arrow {
 }
 
 .hero-main {
-  max-width: 720px;
+  max-width: 46rem;
 }
 
 .hero-blueprint {
@@ -642,19 +686,19 @@ html[dir="rtl"] .inline-link:hover .icon-arrow {
 
 .hero-blueprint img {
   width: 112%;
-  max-width: 660px;
+  max-width: min(46rem, 44vw);
   height: auto;
-  transform: translateX(42px);
+  transform: translateX(clamp(20px, 2.4vw, 48px));
   filter: drop-shadow(0 20px 38px rgba(8, 17, 26, 0.38));
 }
 
 html[dir="rtl"] .hero-blueprint img {
-  transform: translateX(-42px);
+  transform: translateX(calc(clamp(20px, 2.4vw, 48px) * -1));
 }
 
 .hero-title {
   margin: 0 0 1.35rem;
-  font-size: clamp(2.15rem, 3.65vw, 3.35rem);
+  font-size: clamp(2.15rem, 3.25vw, 3.85rem);
   line-height: 1.12;
   font-weight: 700;
   letter-spacing: -0.025em;
