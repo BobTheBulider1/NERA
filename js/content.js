@@ -237,6 +237,7 @@ window.NERA_CONTENT = {
           {
             id: "medical-equipment",
             image: "assets/images/sol-medical.jpg",
+            blueprint: "assets/blueprint-medical.svg?v=3",
             shortTitle: "Medical Equipment & Instruments",
             title: "Medical Equipment, Instruments & Tools",
             summary:
@@ -254,6 +255,7 @@ window.NERA_CONTENT = {
           {
             id: "water-treatment",
             image: "assets/images/sol-water.jpg",
+            blueprint: "assets/blueprint-water.svg?v=3",
             shortTitle: "Water Treatment",
             title: "Water Treatment - Industrial & Other Applications",
             summary:
@@ -271,6 +273,7 @@ window.NERA_CONTENT = {
           {
             id: "alternative-power",
             image: "assets/images/sol-power.jpg",
+            blueprint: "assets/blueprint-power.svg?v=2",
             shortTitle: "Alternative Power",
             title: "Alternative Power Solutions",
             summary:
@@ -288,6 +291,7 @@ window.NERA_CONTENT = {
           {
             id: "analytical-testing",
             image: "assets/images/sol-analytical.jpg",
+            blueprint: "assets/blueprint-analytical.svg?v=2",
             shortTitle: "Analytical & Testing",
             title: "Analytical & Testing Equipment - Petroleum & Inorganic Materials",
             summary:
@@ -591,6 +595,7 @@ window.NERA_CONTENT = {
           {
             id: "medical-equipment",
             image: "assets/images/sol-medical.jpg",
+            blueprint: "assets/blueprint-medical.svg?v=3",
             shortTitle: "المعدات والأدوات الطبية",
             title: "المعدات والأدوات والمستلزمات الطبية",
             summary:
@@ -608,6 +613,7 @@ window.NERA_CONTENT = {
           {
             id: "water-treatment",
             image: "assets/images/sol-water.jpg",
+            blueprint: "assets/blueprint-water.svg?v=3",
             shortTitle: "معالجة المياه",
             title: "معالجة المياه — التطبيقات الصناعية والأخرى",
             summary:
@@ -625,6 +631,7 @@ window.NERA_CONTENT = {
           {
             id: "alternative-power",
             image: "assets/images/sol-power.jpg",
+            blueprint: "assets/blueprint-power.svg?v=2",
             shortTitle: "الطاقة البديلة",
             title: "حلول الطاقة البديلة",
             summary:
@@ -642,6 +649,7 @@ window.NERA_CONTENT = {
           {
             id: "analytical-testing",
             image: "assets/images/sol-analytical.jpg",
+            blueprint: "assets/blueprint-analytical.svg?v=2",
             shortTitle: "التحليل والاختبار",
             title: "معدات التحليل والاختبار — البترول والمواد غير العضوية",
             summary:

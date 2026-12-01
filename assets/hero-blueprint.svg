@@ -21,17 +21,19 @@
       <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.07"/>
       <stop offset="100%" stop-color="#1C3041" stop-opacity="0"/>
     </radialGradient>
+    <clipPath id="heroScreenClip">
+      <polygon points="187,247 243,280 243,309 187,276"/>
+    </clipPath>
     <style>
       .grid-line { stroke: #93c5e8; stroke-opacity: 0.14; stroke-width: 0.85; }
       .edge { stroke: #9bd0ee; stroke-opacity: 0.62; stroke-width: 1.15; stroke-linejoin: round; stroke-linecap: round; }
       .edge-hi { stroke: #5eead4; stroke-opacity: 0.85; stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; }
       .edge-dim { stroke: #7fb3d5; stroke-opacity: 0.34; stroke-width: 0.9; stroke-dasharray: 4 4; }
-      .flow { stroke: #5eead4; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 7 7; animation: flowDash 10s linear infinite; }
-      .flow-slow { stroke: #7dd3fc; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 5 8; animation: flowDash 14s linear infinite reverse; }
-      .label { font-family: "Inter", "Segoe UI", monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; fill: #9bd0ee; opacity: 0.85; }
-      .label-accent { font-family: "Inter", "Segoe UI", monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; fill: #5eead4; }
+      .ecg-scroll { animation: ecgInfinite 2.4s linear infinite; }
+      .ecg-glow { stroke: #5eead4; stroke-opacity: 0.28; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+      .ecg-line { stroke: #5eead4; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
       .pulse { animation: nodePulse 3.6s ease-in-out infinite; }
-      @keyframes flowDash { to { stroke-dashoffset: -140; } }
+      @keyframes ecgInfinite { from { transform: translateX(0); } to { transform: translateX(-64px); } }
       @keyframes nodePulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
     </style>
   </defs>
@@ -117,16 +119,22 @@
     <polygon points="236,340 296,305 296,333 236,368" fill="url(#rightFace)" class="edge"/>
 
     <!-- Precision Diagnostic / Analytical Screen -->
-    <polygon points="184,242 246,278 246,314 184,278" fill="#112332" class="edge-hi"/>
-    <!-- Waveform / Spectrum Trace on Screen -->
-    <polyline points="191,268 202,274 208,262 215,284 222,270 230,282 239,288" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="184,242 246,278 246,314 184,278" fill="#0c1b28" class="edge-hi"/>
+    <!-- Subtle Horizontal Monitor Baseline Grid -->
+    <line x1="188" y1="264" x2="242" y2="295" stroke="#5eead4" stroke-opacity="0.14" stroke-width="0.7"/>
+    <!-- Seamless Infinite Scrolling ECG Heartbeat Rhythm -->
+    <g clip-path="url(#heroScreenClip)">
+      <g transform="translate(184, 263) skewY(30)">
+        <g class="ecg-scroll">
+          <!-- Cycle 1 (0..64): flat baseline -> P wave -> sharp QRS heartbeat -> T wave -> flat baseline -->
+          <!-- Cycle 2 (64..128): exact repeat for seamless infinite scroll -->
+          <path class="ecg-glow" d="M 0,0 L 18,0 L 21,-2.5 L 24,0 L 27,0 L 29,3 L 32,-13 L 35,8 L 38,-1.5 L 41,0 L 45,-3.2 L 49,0 L 64,0 L 82,0 L 85,-2.5 L 88,0 L 91,0 L 93,3 L 96,-13 L 99,8 L 102,-1.5 L 105,0 L 109,-3.2 L 113,0 L 128,0"/>
+          <path class="ecg-line" d="M 0,0 L 18,0 L 21,-2.5 L 24,0 L 27,0 L 29,3 L 32,-13 L 35,8 L 38,-1.5 L 41,0 L 45,-3.2 L 49,0 L 64,0 L 82,0 L 85,-2.5 L 88,0 L 91,0 L 93,3 L 96,-13 L 99,8 L 102,-1.5 L 105,0 L 109,-3.2 L 113,0 L 128,0"/>
+        </g>
+      </g>
+    </g>
     <!-- Instrument Sensor Cylinder -->
     <path d="M248,274 L248,298 A12,7 0 0 0 272,298 L272,274" fill="url(#rightFace)" class="edge"/>
     <ellipse cx="260" cy="274" rx="12" ry="7" fill="url(#emeraldGlow)" class="edge-hi"/>
   </g>
-
-  <!-- Animated Conduit Flow Paths Connecting All Modules -->
-  <path class="flow" d="M254,225 L284,242 L284,258"/>
-  <path class="flow-slow" d="M296,312 L348,282 L362,290"/>
-  <path class="flow" d="M215,264 L215,274 L200,282"/>
 </svg>

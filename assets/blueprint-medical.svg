@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 66 480 344" fill="none" role="img" aria-label="Medical Equipment 3D Isometric MRI Schematic">
+  <defs>
+    <linearGradient id="mTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3c6f91" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#16835c" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="mShell" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#366280" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#224159" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#112231" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="mFront" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c536e" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#152b3d" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="mBore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08131d"/>
+      <stop offset="60%" stop-color="#0f2334"/>
+      <stop offset="100%" stop-color="#1a3b52"/>
+    </linearGradient>
+    <linearGradient id="mLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#274761" stop-opacity="0.64"/>
+      <stop offset="100%" stop-color="#142636" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="mRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b3449" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#0f1e2b" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="mBed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.44"/>
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#16835c" stop-opacity="0.18"/>
+    </linearGradient>
+    <radialGradient id="mAmb" cx="52%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#16835c" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#1C3041" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="boreClip">
+      <ellipse cx="322" cy="196" rx="31" ry="42" transform="rotate(-24 322 196)"/>
+    </clipPath>
+    <style>
+      .gl { stroke: #93c5e8; stroke-opacity: 0.14; stroke-width: 0.85; }
+      .ed { stroke: #9bd0ee; stroke-opacity: 0.7; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+      .eh { stroke: #5eead4; stroke-opacity: 0.92; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+      .ecg { stroke: #5eead4; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 65; stroke-dashoffset: 65; animation: ecgDraw 3.4s ease-in-out infinite; }
+      .pu { animation: mPul 3.2s ease-in-out infinite; }
+      @keyframes ecgDraw { 0% { stroke-dashoffset: 65; opacity: 0.4; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0.35; } }
+      @keyframes mPul { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <ellipse cx="304" cy="232" rx="236" ry="164" fill="url(#mAmb)"/>
+
+  <!-- Isometric Base Platform -->
+  <polygon points="300,132 512,254 300,376 88,254" fill="#132433" fill-opacity="0.48" stroke="#7fb3d5" stroke-opacity="0.3" stroke-width="1"/>
+  <line class="gl" x1="141" y1="224" x2="353" y2="346"/>
+  <line class="gl" x1="194" y1="193" x2="406" y2="315"/>
+  <line class="gl" x1="247" y1="163" x2="459" y2="285"/>
+  <line class="gl" x1="459" y1="224" x2="247" y2="346"/>
+  <line class="gl" x1="406" y1="193" x2="194" y2="315"/>
+  <line class="gl" x1="353" y1="163" x2="141" y2="285"/>
+
+  <!-- Floor Mounting Rails under MRI & Patient Table -->
+  <line x1="172" y1="296" x2="328" y2="206" stroke="#7fb3d5" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- ===================================================================
+       3D ISOMETRIC MRI SCANNER (Rounded Cylindrical Magnet + Deep Bore)
+       =================================================================== -->
+  <g>
+    <!-- Rear Floor Skirt / Base Plinth -->
+    <polygon points="274,234 360,184 446,234 360,284" fill="#11212f" fill-opacity="0.85" class="ed"/>
+    <polygon points="274,234 360,284 360,298 274,248" fill="url(#mLeft)" class="ed"/>
+    <polygon points="360,284 446,234 446,248 360,298" fill="url(#mRight)" class="ed"/>
+
+    <!-- Main Cylindrical Magnet Body (Extruded Back-Right along +48, -28) -->
+    <!-- Outer curved drum body connecting front face (322,196) to rear face (374,166) -->
+    <path d="M 284,136 C 316,104 358,92 388,104 L 424,125 C 446,144 452,188 434,232 L 382,262 L 274,234 Z" fill="url(#mShell)" class="ed"/>
+
+    <!-- Top Cryostat / Cooling Chimney Accent -->
+    <polygon points="348,102 374,87 396,100 370,115" fill="url(#mTop)" class="eh"/>
+    <polygon points="348,102 370,115 370,127 348,114" fill="url(#mLeft)" class="ed"/>
+    <polygon points="370,115 396,100 396,112 370,127" fill="url(#mRight)" class="ed"/>
+
+    <!-- Contour Rib Lines on Curved Magnet Housing -->
+    <path d="M 332,126 C 352,118 372,118 388,128" stroke="#7dd3fc" stroke-opacity="0.38" stroke-width="1"/>
+    <path d="M 358,112 C 378,104 398,104 414,114" stroke="#7dd3fc" stroke-opacity="0.3" stroke-width="1"/>
+
+    <!-- Front Sculpted Gantry Face (Rounded Arch Silhouette) -->
+    <path d="M 274,234 L 274,176 C 274,128 318,106 356,128 C 384,144 392,182 384,228 L 382,262 L 360,284 L 274,234 Z" fill="url(#mFront)" class="eh"/>
+
+    <!-- Subtle Front Panel Bevel & Status Strip -->
+    <path d="M 286,168 C 292,138 322,124 350,138" stroke="#5eead4" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="364" cy="150" r="2.6" fill="#5eead4" class="pu"/>
+    <circle cx="371" cy="158" r="2.2" fill="#38bdf8"/>
+
+    <!-- Outer Beveled Bore Ring -->
+    <ellipse cx="322" cy="196" rx="35" ry="47" transform="rotate(-24 322 196)" fill="#102130" stroke="#9bd0ee" stroke-opacity="0.85" stroke-width="1.35"/>
+
+    <!-- Deep Recessed Bore Tunnel -->
+    <ellipse cx="322" cy="196" rx="31" ry="42" transform="rotate(-24 322 196)" fill="url(#mBore)" stroke="#5eead4" stroke-width="1.5"/>
+
+    <!-- Inside Bore: Rear Opening + Concentric Ambient LED Rings (Clipped to Bore) -->
+    <g clip-path="url(#boreClip)">
+      <!-- Mid-tunnel ring -->
+      <ellipse cx="338" cy="187" rx="28" ry="38" transform="rotate(-24 338 187)" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="1.1"/>
+      <!-- Deep rear tunnel exit -->
+      <ellipse cx="356" cy="177" rx="24" ry="33" transform="rotate(-24 356 177)" fill="#18364c" fill-opacity="0.65" stroke="#5eead4" stroke-opacity="0.6" stroke-width="1.1"/>
+      <!-- Glowing Laser Positioning Ring -->
+      <ellipse cx="328" cy="193" rx="29" ry="40" transform="rotate(-24 328 193)" stroke="#5eead4" stroke-opacity="0.7" stroke-width="1.4" class="pu"/>
+      <!-- Patient Table Inside Bore -->
+      <polygon points="280,218 352,176 368,185 296,227" fill="url(#mBed)" stroke="#5eead4" stroke-width="1.1"/>
+      <!-- Inner RF Head Coil Arch inside Bore -->
+      <path d="M 318,196 C 324,183 338,184 342,197" stroke="#5eead4" stroke-width="1.4" stroke-opacity="0.85"/>
+    </g>
+  </g>
+
+  <!-- ===================================================================
+       MOTORIZED PATIENT TABLE (Aligned Directly on Bore Axis)
+       =================================================================== -->
+  <g>
+    <!-- Sleek Pedestal Base Column -->
+    <polygon points="196,282 246,253 278,272 228,301" fill="url(#mTop)" class="ed"/>
+    <polygon points="196,282 228,301 228,324 196,305" fill="url(#mLeft)" class="ed"/>
+    <polygon points="228,301 278,272 278,295 228,324" fill="url(#mRight)" class="ed"/>
+
+    <!-- Vertical Hydraulic Lift Column -->
+    <polygon points="214,250 242,234 260,244 232,260" fill="url(#mTop)" class="ed"/>
+    <polygon points="214,250 232,260 232,286 214,276" fill="url(#mLeft)" class="ed"/>
+    <polygon points="232,260 260,244 260,270 232,286" fill="url(#mRight)" class="ed"/>
+
+    <!-- Contoured Patient Table Deck Sliding Straight Into Bore -->
+    <polygon points="168,262 308,181 334,196 194,277" fill="url(#mBed)" class="eh"/>
+    <polygon points="168,262 194,277 194,286 168,271" fill="url(#mLeft)" class="ed"/>
+    <polygon points="194,277 334,196 334,205 194,286" fill="url(#mRight)" class="ed"/>
+
+    <!-- Ergonomic Mattress Cushion & Center Track -->
+    <polygon points="178,262 296,194 314,204 196,272" fill="#18384d" fill-opacity="0.65" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="0.9"/>
+    <!-- RF Surface Coil Module on Bed -->
+    <path d="M 244,224 C 250,213 266,214 272,226" stroke="#5eead4" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 254,218 C 260,207 276,208 282,220" stroke="#7dd3fc" stroke-width="1.2" stroke-opacity="0.7" stroke-linecap="round"/>
+  </g>
+
+  <!-- ===================================================================
+       CLINICAL OPERATOR MONITOR (Left)
+       =================================================================== -->
+  <g>
+    <polygon points="122,224 158,203 186,219 150,240" fill="url(#mTop)" class="ed"/>
+    <polygon points="122,224 150,240 150,249 122,233" fill="url(#mLeft)" class="ed"/>
+    <polygon points="150,240 186,219 186,228 150,249" fill="url(#mRight)" class="ed"/>
+    <line x1="154" y1="222" x2="154" y2="174" stroke="#9bd0ee" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="128,142 182,111 182,158 128,189" fill="#10202e" class="eh"/>
+    <polygon points="132,146 178,119 178,154 132,181" fill="#0b1722" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="0.9"/>
+    <polyline class="ecg" points="135,169 143,164 147,166 151,150 155,168 159,158 164,155 175,148"/>
+    <circle cx="138" cy="151" r="2.1" fill="#5eead4" class="pu"/>
+    <circle cx="145" cy="147" r="2.1" fill="#38bdf8"/>
+  </g>
+
+  <!-- ===================================================================
+       STERILE INSTRUMENT & CONTROL CONSOLE (Front-Right)
+       =================================================================== -->
+  <g>
+    <polygon points="384,284 432,256 468,277 420,305" fill="url(#mTop)" class="eh"/>
+    <polygon points="384,284 420,305 420,334 384,313" fill="url(#mLeft)" class="ed"/>
+    <polygon points="420,305 468,277 468,306 420,334" fill="url(#mRight)" class="ed"/>
+    <polygon points="398,283 428,265 450,278 420,296" fill="url(#mBed)" stroke="#5eead4" stroke-width="1"/>
+    <line x1="408" y1="284" x2="430" y2="271" stroke="#7dd3fc" stroke-width="1.1"/>
+    <line x1="415" y1="288" x2="437" y2="275" stroke="#7dd3fc" stroke-width="1.1"/>
+  </g>
+</svg>

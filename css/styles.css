@@ -183,7 +183,7 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 36px;
+  min-height: 2.35rem;
   gap: 1rem;
 }
 
@@ -236,8 +236,8 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 76px;
-  gap: 1.5rem;
+  min-height: 4.75rem;
+  gap: clamp(1rem, 2vw, 2.5rem);
 }
 
 .brand-link {
@@ -247,28 +247,29 @@ textarea {
 }
 
 .brand-logo {
-  height: 38px;
+  height: 2.4rem;
   width: auto;
 }
 
 .header-nav-group {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: clamp(1rem, 2vw, 2.5rem);
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: clamp(0.15rem, 0.7vw, 0.85rem);
 }
 
 .nav-link {
   color: #090e14;
   font-weight: 600;
-  font-size: 0.925rem;
-  padding: 0.55rem 0.9rem;
+  font-size: 0.94rem;
+  padding: 0.55rem clamp(0.65rem, 0.85vw, 1.1rem);
   position: relative;
+  white-space: nowrap;
 }
 
 .nav-link:hover {
@@ -284,7 +285,7 @@ textarea {
 .nav-link.is-mega-open::after {
   content: "";
   position: absolute;
-  inset-inline: 0.9rem;
+  inset-inline: clamp(0.65rem, 0.85vw, 1.1rem);
   inset-block-end: -1px;
   height: 2px;
   background: var(--nera-green);
@@ -855,6 +856,44 @@ html[dir="rtl"] .hero-domain-link::before {
   position: relative;
   z-index: 2;
   max-width: 780px;
+}
+
+.sol-banner-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(1.75rem, 3vw, 3.5rem);
+}
+
+.sol-banner-blueprint {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.sol-banner-blueprint img {
+  width: 108%;
+  max-width: min(40rem, 42vw);
+  height: auto;
+  filter: drop-shadow(0 20px 36px rgba(8, 17, 26, 0.42));
+}
+
+@media (max-width: 960px) {
+  .sol-banner-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .sol-banner-blueprint {
+    justify-content: center;
+  }
+
+  .sol-banner-blueprint img {
+    width: 100%;
+    max-width: 440px;
+  }
 }
 
 .breadcrumb {

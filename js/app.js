@@ -427,9 +427,6 @@
             '" alt="' +
             esc(s.title) +
             '" loading="lazy">' +
-            '<span class="solution-index">' +
-            num +
-            "</span>" +
             "</div>" +
             '<div class="solution-body">' +
             "<h3>" +
@@ -585,9 +582,6 @@
             '" alt="' +
             esc(item.title) +
             '" loading="lazy">' +
-            '<span class="solution-index">' +
-            num +
-            "</span>" +
             "</div>" +
             '<div class="solution-row-body">' +
             "<div>" +
@@ -648,6 +642,7 @@
     var summaryEl = document.getElementById("sol-detail-summary");
     var descEl = document.getElementById("sol-detail-description");
     var imgEl = document.getElementById("sol-detail-image");
+    var blueprintEl = document.getElementById("sol-detail-blueprint");
     var scopeEl = document.getElementById("sol-detail-scope");
     var supportEl = document.getElementById("sol-detail-support");
     var sectorsEl = document.getElementById("sol-detail-sectors");
@@ -663,6 +658,10 @@
     if (imgEl && item.image) {
       imgEl.src = base + item.image;
       imgEl.alt = item.title;
+    }
+    if (blueprintEl) {
+      blueprintEl.src = base + (item.blueprint || "assets/hero-blueprint.svg");
+      blueprintEl.alt = item.title;
     }
     if (heroRfq) heroRfq.setAttribute("href", rfqHref);
     if (sideRfq) sideRfq.setAttribute("href", rfqHref);

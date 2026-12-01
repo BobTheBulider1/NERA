@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 64 488 346" fill="none" role="img" aria-label="Industrial Water Treatment Plant 3D Isometric Schematic">
+  <defs>
+    <linearGradient id="wTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3c6f91" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#16835c" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="wLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a4e6b" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#132637" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="wRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d3950" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0d1c29" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="wVessel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#386b8f" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#1f425c" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#112638" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="wWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.62"/>
+      <stop offset="55%" stop-color="#0ea5e9" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#16835c" stop-opacity="0.34"/>
+    </linearGradient>
+    <radialGradient id="wAmb" cx="52%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.2"/>
+      <stop offset="55%" stop-color="#16835c" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1C3041" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .gl { stroke: #93c5e8; stroke-opacity: 0.14; stroke-width: 0.85; }
+      .ed { stroke: #9bd0ee; stroke-opacity: 0.72; stroke-width: 1.15; stroke-linejoin: round; stroke-linecap: round; }
+      .eh { stroke: #5eead4; stroke-opacity: 0.92; stroke-width: 1.35; stroke-linejoin: round; stroke-linecap: round; }
+      .pipe { stroke: #7dd3fc; stroke-opacity: 0.82; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .pipe-hi { stroke: #5eead4; stroke-opacity: 0.88; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .pu { animation: wPul 3.2s ease-in-out infinite; }
+      .wave { animation: wWave 4.5s ease-in-out infinite; }
+      @keyframes wPul { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @keyframes wWave { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }
+    </style>
+  </defs>
+
+  <ellipse cx="300" cy="234" rx="238" ry="165" fill="url(#wAmb)"/>
+
+  <!-- Isometric Base Platform -->
+  <polygon points="300,130 516,255 300,380 84,255" fill="#132433" fill-opacity="0.48" stroke="#7fb3d5" stroke-opacity="0.3" stroke-width="1"/>
+  <line class="gl" x1="138" y1="224" x2="354" y2="349"/>
+  <line class="gl" x1="192" y1="193" x2="408" y2="318"/>
+  <line class="gl" x1="246" y1="162" x2="462" y2="287"/>
+  <line class="gl" x1="462" y1="224" x2="246" y2="349"/>
+  <line class="gl" x1="408" y1="193" x2="192" y2="318"/>
+  <line class="gl" x1="354" y1="162" x2="138" y2="287"/>
+
+  <!-- ===================================================================
+       1. DUAL VERTICAL FRP MULTI-MEDIA & CARBON FILTRATION COLUMNS (Back-Left)
+       =================================================================== -->
+  <g>
+    <!-- Column Base Pad -->
+    <polygon points="146,226 246,168 286,191 186,249" fill="url(#wTop)" class="ed"/>
+    <polygon points="146,226 186,249 186,258 146,235" fill="url(#wLeft)" class="ed"/>
+    <polygon points="186,249 286,191 286,200 186,258" fill="url(#wRight)" class="ed"/>
+
+    <!-- Column A (Front-Left) -->
+    <path d="M168,144 L168,224 A22,12.5 0 0,0 212,224 L212,144 Z" fill="url(#wVessel)" class="ed"/>
+    <path d="M168,144 C168,128 212,128 212,144" fill="url(#wTop)" class="eh"/>
+    <ellipse cx="190" cy="144" rx="22" ry="12.5" fill="url(#wTop)" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="1"/>
+    <path d="M168,176 A22,12.5 0 0,0 212,176" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1"/>
+    <path d="M168,200 A22,12.5 0 0,0 212,200" stroke="#5eead4" stroke-opacity="0.5" stroke-width="1"/>
+    <!-- Top Multiport Valve Head A -->
+    <rect x="183" y="118" width="14" height="14" rx="2" fill="#173247" class="eh"/>
+
+    <!-- Column B (Back-Right) -->
+    <path d="M218,115 L218,195 A22,12.5 0 0,0 262,195 L262,115 Z" fill="url(#wVessel)" class="ed"/>
+    <path d="M218,115 C218,99 262,99 262,115" fill="url(#wTop)" class="eh"/>
+    <ellipse cx="240" cy="115" rx="22" ry="12.5" fill="url(#wTop)" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="1"/>
+    <path d="M218,147 A22,12.5 0 0,0 262,147" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1"/>
+    <path d="M218,171 A22,12.5 0 0,0 262,171" stroke="#5eead4" stroke-opacity="0.5" stroke-width="1"/>
+    <!-- Top Multiport Valve Head B -->
+    <rect x="233" y="89" width="14" height="14" rx="2" fill="#173247" class="eh"/>
+
+    <!-- Rigid Overhead Interconnect Header Pipe -->
+    <polyline class="pipe" points="190,118 190,104 240,75 240,89"/>
+  </g>
+
+  <!-- ===================================================================
+       2. INDUSTRIAL REVERSE OSMOSIS (RO) MEMBRANE RACK (Center)
+       =================================================================== -->
+  <g>
+    <!-- Stainless Skid Frame Platform -->
+    <polygon points="244,234 374,159 428,190 298,265" fill="url(#wTop)" class="ed"/>
+    <polygon points="244,234 298,265 298,278 244,247" fill="url(#wLeft)" class="ed"/>
+    <polygon points="298,265 428,190 428,203 298,278" fill="url(#wRight)" class="ed"/>
+
+    <!-- Vertical Rack Frame Stanchions -->
+    <line x1="272" y1="234" x2="272" y2="146" stroke="#9bd0ee" stroke-width="2.2"/>
+    <line x1="302" y1="251" x2="302" y2="163" stroke="#9bd0ee" stroke-width="2.2"/>
+    <line x1="372" y1="176" x2="372" y2="88" stroke="#9bd0ee" stroke-opacity="0.65" stroke-width="1.8"/>
+    <line x1="402" y1="193" x2="402" y2="105" stroke="#9bd0ee" stroke-width="2.2"/>
+
+    <!-- Back Row RO Pressure Vessels (3 stacked) -->
+    <path d="M266,210 L368,151 A8.5,11.5 -30 0,1 378,169 L276,228 Z" fill="url(#wVessel)" class="ed"/>
+    <path d="M266,184 L368,125 A8.5,11.5 -30 0,1 378,143 L276,202 Z" fill="url(#wVessel)" class="ed"/>
+    <path d="M266,158 L368,99 A8.5,11.5 -30 0,1 378,117 L276,176 Z" fill="url(#wVessel)" class="eh"/>
+
+    <!-- Front Row RO Pressure Vessels (3 stacked, offset +26, +15) -->
+    <!-- Lower -->
+    <path d="M292,225 L394,166 A9,12 -30 0,1 405,185 L303,244 Z" fill="url(#wVessel)" class="ed"/>
+    <ellipse cx="297" cy="234" rx="8.5" ry="12" transform="rotate(-30 297 234)" fill="#0e2030" class="eh"/>
+    <!-- Middle -->
+    <path d="M292,199 L394,140 A9,12 -30 0,1 405,159 L303,218 Z" fill="url(#wVessel)" class="ed"/>
+    <ellipse cx="297" cy="208" rx="8.5" ry="12" transform="rotate(-30 297 208)" fill="#0e2030" class="eh"/>
+    <!-- Upper -->
+    <path d="M292,173 L394,114 A9,12 -30 0,1 405,133 L303,192 Z" fill="url(#wVessel)" class="eh"/>
+    <ellipse cx="297" cy="182" rx="8.5" ry="12" transform="rotate(-30 297 182)" fill="#0e2030" class="eh"/>
+
+    <!-- Vertical Permeate Collector Manifold on Left End of Vessels -->
+    <line class="pipe-hi" x1="297" y1="182" x2="297" y2="234"/>
+    <circle cx="297" cy="182" r="2.6" fill="#5eead4"/>
+    <circle cx="297" cy="208" r="2.6" fill="#5eead4"/>
+    <circle cx="297" cy="234" r="2.6" fill="#5eead4"/>
+  </g>
+
+  <!-- ===================================================================
+       3. HIGH-PRESSURE BOOSTER PUMP & SCADA PANEL (Front-Left)
+       =================================================================== -->
+  <g>
+    <!-- Pump Base -->
+    <polygon points="154,274 206,244 252,271 200,301" fill="url(#wTop)" class="ed"/>
+    <polygon points="154,274 200,301 200,322 154,295" fill="url(#wLeft)" class="ed"/>
+    <polygon points="200,301 252,271 252,292 200,322" fill="url(#wRight)" class="ed"/>
+
+    <!-- Cylindrical Electric Motor Housing -->
+    <path d="M174,264 L212,242 A9,12 -30 0,1 223,261 L185,283 Z" fill="url(#wVessel)" class="eh"/>
+    <ellipse cx="179" cy="273" rx="8.5" ry="12" transform="rotate(-30 179 273)" fill="#102232" class="ed"/>
+
+    <!-- Vertical SCADA Control Cabinet -->
+    <polygon points="214,292 252,270 278,285 240,307" fill="url(#wTop)" class="eh"/>
+    <polygon points="214,292 240,307 240,348 214,333" fill="url(#wLeft)" class="ed"/>
+    <polygon points="240,307 278,285 278,326 240,348" fill="url(#wRight)" class="ed"/>
+    <!-- HMI Screen on Cabinet -->
+    <polygon points="246,310 272,295 272,316 246,331" fill="#0b1824" stroke="#5eead4" stroke-width="1"/>
+    <circle cx="253" cy="316" r="2" fill="#5eead4" class="pu"/>
+    <circle cx="261" cy="311" r="2" fill="#38bdf8"/>
+  </g>
+
+  <!-- ===================================================================
+       4. PURIFIED PERMEATE STORAGE TANK WITH WATER LEVEL (Front-Right)
+       =================================================================== -->
+  <g>
+    <!-- Tank Body -->
+    <path d="M372,232 L372,306 A36,20.5 0 0,0 444,306 L444,232 Z" fill="url(#wRight)" class="ed"/>
+    <!-- Animated Translucent Water Volume -->
+    <g class="wave">
+      <path d="M374,264 L374,305 A34,19 0 0,0 442,305 L442,264 Z" fill="url(#wWater)"/>
+      <ellipse cx="408" cy="264" rx="34" ry="18.5" fill="#38bdf8" fill-opacity="0.28" stroke="#5eead4" stroke-width="1.15"/>
+    </g>
+    <!-- Tank Roof & Inspection Hatch -->
+    <ellipse cx="408" cy="232" rx="36" ry="20.5" fill="url(#wTop)" class="eh"/>
+    <ellipse cx="408" cy="230" rx="12" ry="6.8" fill="#13293b" stroke="#7dd3fc" stroke-width="1"/>
+    <!-- External Level Sight-Glass Tube -->
+    <line x1="382" y1="252" x2="382" y2="306" stroke="#7dd3fc" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="382" y1="268" x2="382" y2="306" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Rigid Solid Stainless Process Interconnect Piping (Static, Clean) -->
+  <polyline class="pipe" points="190,236 190,254"/>
+  <polyline class="pipe" points="222,250 258,230"/>
+  <polyline class="pipe-hi" points="402,174 422,186 422,226"/>
+</svg>
