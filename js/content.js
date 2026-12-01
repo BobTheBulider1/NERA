@@ -120,7 +120,7 @@ window.NERA_CONTENT = {
         solutionsSubtitle:
           "Four specialized technical areas in which NERA provides commercial representation and technical coordination.",
         whyEyebrow: "Why NERA",
-        whyTitle: "Why Organizations & Manufacturers Work with NERA",
+        whyTitle: "Why Work with NERA",
         whySubtitle:
           "A focused representation model built on technical clarity, transparency, and accountable liaison.",
         whyItems: [
@@ -478,7 +478,7 @@ window.NERA_CONTENT = {
         solutionsSubtitle:
           "أربعة مجالات تقنية متخصصة تقدّم فيها NERA خدمات التمثيل التجاري والتنسيق الفني.",
         whyEyebrow: "لماذا NERA",
-        whyTitle: "لماذا تتعاون المؤسسات والمصنّعون مع NERA",
+        whyTitle: "لماذا العمل مع NERA",
         whySubtitle:
           "نموذج تمثيل تجاري مركّز يرتكز على الوضوح الفني والشفافية والتنسيق المسؤول.",
         whyItems: [
