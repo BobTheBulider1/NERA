@@ -1231,6 +1231,11 @@ html[dir="rtl"] .section-title {
 }
 
 @media (min-width: 901px) {
+  .why-card {
+    height: 15.5rem;
+    min-height: 15.5rem;
+  }
+
   .why-card p {
     margin-top: 0;
     max-height: 0;
