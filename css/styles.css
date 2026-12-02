@@ -679,6 +679,21 @@ html[dir="rtl"] .inline-link:hover .icon-arrow {
   max-width: 46rem;
 }
 
+.hero-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: clamp(0.84rem, 1vw, 0.98rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+}
+
+html[dir="rtl"] .hero-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 1rem;
+}
+
 .hero-blueprint {
   display: flex;
   align-items: center;
@@ -1047,38 +1062,71 @@ html[dir="rtl"] .section-title {
   color: var(--text-body);
 }
 
-/* Clean horizontal-ruled institutional index (no boxed icon-card clutter) */
-.pillar-stack {
-  border-top: 1px solid var(--border-light);
+.about-editorial-copy {
+  max-width: 72ch;
+}
+
+.about-editorial-copy .section-title {
+  margin-bottom: 1.5rem;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.75rem;
 }
 
 .pillar-card {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 1rem;
-  padding-block: 1.4rem;
-  border-bottom: 1px solid var(--border-light);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem 1.85rem;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(20, 36, 50, 0.05);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.pillar-card:hover {
+  border-color: var(--nera-green);
+  box-shadow: 0 10px 26px rgba(20, 36, 50, 0.09);
 }
 
 .pillar-num {
-  font-size: 0.82rem;
+  display: block;
+  font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--nera-green);
-  padding-top: 0.15rem;
+  margin-bottom: 0.85rem;
+}
+
+.pillar-icon {
+  width: 30px;
+  height: 30px;
+  color: #04577f;
+  margin-bottom: 1.05rem;
+}
+
+.pillar-icon svg {
+  width: 100%;
+  height: 100%;
 }
 
 .pillar-card h3 {
-  margin: 0 0 0.35rem;
-  font-size: 1rem;
-  font-weight: 600;
+  margin: 0 0 0.7rem;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  font-weight: 700;
   color: var(--text-heading);
 }
 
 .pillar-card p {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.93rem;
+  line-height: 1.65;
   color: var(--text-muted);
 }
 
@@ -2284,6 +2332,7 @@ html[dir="rtl"] .footer-heading {
 
 @media (max-width: 900px) {
   .split-grid,
+  .pillar-grid,
   .solutions-grid,
   .solution-detail-card,
   .sol-detail-hero-grid,

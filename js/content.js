@@ -42,9 +42,9 @@ window.NERA_CONTENT = {
         logoAlt: "NERA Technical Solutions Logo",
         pages: {
           home: {
-            title: "NERA | New Era Technical Solutions",
+            title: "NERA Technical Solutions | Engineering a New Era",
             description:
-              "NERA Technical Solutions provides commercial representation and technical liaison for specialized equipment across healthcare, water treatment, alternative power, and analytical testing."
+              "Connecting global innovation with local needs through advanced technical solutions that enhance human well-being, drive industrial progress, and preserve natural resources."
           },
           about: {
             title: "About NERA | NERA Technical Solutions",
@@ -89,30 +89,31 @@ window.NERA_CONTENT = {
         contactUs: "Contact Us"
       },
       home: {
-        headline: "New Era Technical Solutions",
+        eyebrow: "NERA TECHNICAL SOLUTIONS",
+        headline: "Engineering a New Era",
         subheading:
-          "Commercial representation and technical liaison across Syria and the surrounding region, connecting institutional and industrial organizations with specialized equipment manufacturers in healthcare, water treatment, alternative power, and analytical testing.",
+          "Connecting global innovation with local needs through advanced technical solutions that enhance human well-being, drive industrial progress, and preserve natural resources.",
         primaryCta: "Explore Solutions",
         secondaryCta: "Contact Us",
         aboutEyebrow: "About NERA",
         aboutTitle: "Dedicated Commercial Representation Across Critical Technical Sectors",
         aboutLead:
-          "NERA Technical Solutions acts as a commercial representative and technical intermediary for specialized equipment and engineering solutions across healthcare, water treatment, alternative power, and analytical testing. We bridge institutions with trusted manufacturers and welcome representation partnerships.",
+          "NERA Technical Solutions combines advanced technologies and engineering expertise to address the evolving needs of healthcare facilities, industries, and institutions.",
         aboutBody:
-          "By focusing strictly on authorized representation and technical coordination, we provide impartial specification alignment, direct manufacturer communication, and structured commercial support for both institutional buyers and international technology principals.",
+          "Through technology selection, international collaboration, and customer-focused technical solutions, we aim to improve operational efficiency, conserve natural resources, and advance Syria's technological and economic development.",
         aboutCta: "Who We Are",
         aboutPillars: [
           {
-            title: "Authorized Representation",
-            text: "Acting as a dedicated commercial representative and regional liaison for specialized equipment manufacturers."
+            title: "Technology & Engineering Excellence",
+            text: "Connecting global innovation with local needs through engineering expertise, advanced technologies, and application-oriented solutions."
           },
           {
-            title: "Technical Alignment",
-            text: "Connecting institutional requirements with the right manufacturer specifications without direct retail bias."
+            title: "Customer-Centered Solutions",
+            text: "Understanding the unique requirements of healthcare establishments, industries, and institutions to deliver reliable, efficient, and commercially viable solutions."
           },
           {
-            title: "Long-Term Agency Partnerships",
-            text: "Building transparent, structured representation relationships with global manufacturers and institutional stakeholders."
+            title: "Sustainable Progress & Partnerships",
+            text: "Fostering long-term technology partnerships that advance human well-being, strengthen industrial capabilities, and promote the responsible use of natural resources."
           }
         ],
         solutionsEyebrow: "Represented Sectors",
@@ -153,62 +154,60 @@ window.NERA_CONTENT = {
         ctaSecondary: "Contact Our Team"
       },
       about: {
-        eyebrow: "About NERA Technical Solutions",
-        title: "A New Era of Commercial Representation & Technical Liaison",
+        eyebrow: "NERA Technical Solutions",
+        title: "Engineering a New Era",
         subtitle:
-          "NERA — meaning New Era — serves as a commercial representative and technical intermediary across Syria and the surrounding region, connecting specialized global manufacturers with institutional and industrial organizations.",
+          "Specializing in advanced equipment and integrated solutions for healthcare, water treatment, alternative power, and industrial analytical applications.",
         whoEyebrow: "Who We Are",
-        whoTitle: "Independent Representation Built on Technical Clarity",
+        whoTitle: "NERA Technical Solutions — Engineering a New Era",
         whoParagraphs: [
-          "NERA Technical Solutions operates across Syria and the surrounding region as a commercial representative and technical liaison for specialized equipment and solutions in healthcare, water treatment, alternative power, and analytical testing. We welcome representation inquiries and institutional partnerships.",
-          "We represent specialized technology principals and facilitate accurate technical and commercial coordination between international manufacturers and institutional end-users.",
-          "Our role simplifies complex cross-border and technical communication — helping manufacturers establish structured market presence in Syria and neighboring markets while helping organizations identify the right technical solutions."
+          "NERA Technical Solutions is an engineering and technology company specializing in advanced equipment and integrated solutions for healthcare, water treatment, alternative power, and industrial analytical applications.",
+          "Based in Syria with a regional outlook, NERA connects local market needs with international manufacturers and technology providers, fostering commercial representation, technical collaboration, and institutional partnerships."
         ],
         profileTitle: "Corporate Overview",
         profileRows: [
           { label: "Company Name", value: "NERA Technical Solutions" },
-          { label: "Name Meaning", value: "NERA — New Era" },
-          { label: "Role & Model", value: "Commercial Representative & Technical Agency (B2B)" },
-          { label: "Operating Region", value: "Syria & Surrounding Region" },
-          { label: "Represented Sectors", value: "4 Technical Categories" },
-          { label: "Core Focus", value: "Manufacturer Representation & Technical Liaison" }
+          { label: "Slogan", value: "Engineering a New Era" },
+          { label: "Base & Outlook", value: "Based in Syria — Regional Outlook" },
+          { label: "Core Focus", value: "Engineering, Commercial Representation & Integrated Solutions" },
+          { label: "Key Sectors", value: "Healthcare, Water, Alternative Power & Analytical" }
         ],
-        mvEyebrow: "Direction & Purpose",
-        mvTitle: "Mission & Vision",
+        mvEyebrow: "Purpose & Direction",
+        mvTitle: "Vision & Mission",
         mission: {
           badge: "Mission",
-          title: "Bridging Manufacturers and Institutions with Clarity",
-          text: "To provide dependable commercial representation and technical liaison that connects specialized manufacturers with institutional and industrial organizations through transparent, specification-driven coordination."
+          title: "Our Mission",
+          text: "To provide innovative, reliable technical solutions that advance healthcare, improve water quality, enhance energy efficiency, and strengthen industrial performance—creating lasting value for people, businesses, and the environment."
         },
         vision: {
           badge: "Vision",
-          title: "A Trusted Multi-Sector Representation Partner",
-          text: "To be recognized as a reliable commercial agency and technical representative across healthcare, water treatment, alternative power, and analytical testing."
+          title: "Our Vision",
+          text: "To contribute to a new era of prosperity and well-being in Syria through technological advancement and environmental sustainability."
         },
-        expertiseEyebrow: "How We Work",
-        expertiseTitle: "Structured Representation & Liaison Process",
+        expertiseEyebrow: "Our Approach",
+        expertiseTitle: "Beyond Conventional Equipment Trading",
         expertiseSubtitle:
-          "Every engagement follows a clear, transparent workflow connecting requirements with the right technical principals.",
+          "We go beyond conventional equipment trading by combining engineering expertise with appropriate technology selection and application-oriented solutions. From system integration and commissioning to training and after-sales support, our approach emphasizes operational reliability, resource efficiency, and long-term customer value.",
         steps: [
           {
             num: "01",
-            title: "Requirement Review",
-            text: "Understanding the operational context, technical parameters, and institutional objectives behind each inquiry."
+            title: "Technology Selection",
+            text: "Matching operational requirements with appropriate engineering technologies and trusted international manufacturers."
           },
           {
             num: "02",
-            title: "Principal & Solution Matching",
-            text: "Aligning requirements with appropriate specialized manufacturers across our four represented sectors."
+            title: "System Integration",
+            text: "Designing application-oriented configurations tailored to clinical, utility, power, and industrial environments."
           },
           {
             num: "03",
-            title: "Technical & Commercial Liaison",
-            text: "Facilitating direct specification exchange, manufacturer proposals, and clear commercial documentation."
+            title: "Commissioning & Training",
+            text: "Supporting structured deployment, startup verification, and practical technical training for local teams."
           },
           {
             num: "04",
-            title: "Ongoing Representation Support",
-            text: "Maintaining a dependable local communication channel between principals and institutional partners."
+            title: "After-Sales Support",
+            text: "Delivering responsive application support and ongoing service coordination focused on long-term reliability."
           }
         ]
       },
@@ -400,9 +399,9 @@ window.NERA_CONTENT = {
         logoAlt: "شعار NERA للحلول التقنية",
         pages: {
           home: {
-            title: "NERA للحلول التقنية | عصر جديد للحلول التقنية",
+            title: "NERA للحلول التقنية | هندسة عصر جديد",
             description:
-              "تقدّم NERA للحلول التقنية خدمات التمثيل التجاري والوساطة التقنية للمعدات المتخصصة في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة والتحليل والاختبار."
+              "نربط الابتكار العالمي بالاحتياجات المحلية عبر حلول تقنية متقدمة تعزّز رفاه الإنسان وتدفع التقدم الصناعي وتصون الموارد الطبيعية."
           },
           about: {
             title: "عن NERA | NERA للحلول التقنية",
@@ -447,30 +446,31 @@ window.NERA_CONTENT = {
         contactUs: "تواصل معنا"
       },
       home: {
-        headline: "عصر جديد للحلول التقنية",
+        eyebrow: "NERA للحلول التقنية",
+        headline: "هندسة عصر جديد",
         subheading:
-          "التمثيل التجاري والوساطة التقنية في سوريا والمنطقة المحيطة لربط المؤسسات والمنشآت الصناعية بالشركات المصنّعة للمعدات المتخصصة في الرعاية الصحية ومعالجة المياه والطاقة البديلة والتحليل والاختبار.",
+          "نربط الابتكار العالمي بالاحتياجات المحلية عبر حلول تقنية متقدمة تعزّز رفاه الإنسان وتدفع التقدم الصناعي وتصون الموارد الطبيعية.",
         primaryCta: "استكشف الحلول",
         secondaryCta: "تواصل معنا",
         aboutEyebrow: "عن NERA",
         aboutTitle: "تمثيل تجاري وتنسيق تقني متخصص عبر القطاعات الحيوية",
         aboutLead:
-          "تعمل NERA للحلول التقنية كممثل تجاري ووكيل تقني للمعدات المتخصصة والحلول الهندسية في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة ومعدات التحليل والاختبار. نربط المؤسسات بالشركات المصنّعة الموثوقة ونرحب بشراكات التمثيل والأعمال.",
+          "تجمع NERA للحلول التقنية بين التقنيات المتقدمة والخبرة الهندسية لتلبية الاحتياجات المتطورة للمنشآت الصحية والصناعات والمؤسسات.",
         aboutBody:
-          "من خلال التركيز الحصري على التمثيل التجاري والتنسيق الفني، نوفّر مواءمة دقيقة للمواصفات وتواصلاً مباشراً ومنظماً بين الجهات المؤسسية والشركات المصنّعة العالمية.",
+          "ومن خلال اختيار التكنولوجيا المناسبة والتعاون الدولي وتقديم حلول تقنية متمحورة حول العميل، نهدف إلى تحسين الكفاءة التشغيلية وصون الموارد الطبيعية ودفع عجلة التطور التكنولوجي والاقتصادي في سوريا.",
         aboutCta: "من نحن",
         aboutPillars: [
           {
-            title: "تمثيل تجاري معتمد",
-            text: "العمل كممثل تجاري وحلقة وصل تقنية مخصصة للشركات المصنّعة للمعدات المتخصصة."
+            title: "التميّز التقني والهندسي",
+            text: "ربط الابتكار العالمي بالاحتياجات المحلية من خلال الخبرة الهندسية والتقنيات المتقدمة والحلول الموجهة للتطبيق العملي."
           },
           {
-            title: "مواءمة فنية محايدة",
-            text: "ربط متطلبات المؤسسات بالمواصفات المناسبة لدى المصنّعين دون تضارب مع البيع المباشر."
+            title: "حلول متمحورة حول العميل",
+            text: "فهم المتطلبات الخاصة للمنشآت الصحية والصناعات والمؤسسات لتقديم حلول موثوقة وفعالة ومجدية تجارياً."
           },
           {
-            title: "شراكات وكالة طويلة الأمد",
-            text: "بناء علاقات تمثيل شفافة ومنظمة مع مزوّدي التكنولوجيا العالميين والجهات المؤسسية."
+            title: "تقدّم مستدام وشراكات طويلة الأمد",
+            text: "تعزيز شراكات تكنولوجية طويلة الأمد ترتقي برفاه الإنسان وتقوّي القدرات الصناعية وتدعم الاستخدام المسؤول للموارد الطبيعية."
           }
         ],
         solutionsEyebrow: "المجالات الممثَّلة",
@@ -511,62 +511,60 @@ window.NERA_CONTENT = {
         ctaSecondary: "تواصل مع فريقنا"
       },
       about: {
-        eyebrow: "عن NERA للحلول التقنية",
-        title: "عصر جديد في التمثيل التجاري والتنسيق التقني",
+        eyebrow: "NERA للحلول التقنية",
+        title: "هندسة عصر جديد",
         subtitle:
-          "NERA — وتعني «عصر جديد» — تعمل كممثل تجاري ووسيط تقني في سوريا والمنطقة المحيطة لربط الشركات المصنّعة العالمية المتخصصة بالمؤسسات والمنشآت الصناعية.",
+          "متخصصون في المعدات المتقدمة والحلول المتكاملة لقطاعات الرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات التحليلية الصناعية.",
         whoEyebrow: "من نحن",
-        whoTitle: "تمثيل تجاري مستقل يرتكز على الدقة التقنية",
+        whoTitle: "NERA للحلول التقنية — هندسة عصر جديد",
         whoParagraphs: [
-          "تعمل NERA للحلول التقنية في سوريا والمنطقة المحيطة كممثل تجاري ووكيل تقني للمعدات المتخصصة والحلول الهندسية في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة ومعدات التحليل والاختبار. نرحب باستفسارات الأعمال وشراكات التمثيل.",
-          "نمثّل الشركات المصنّعة المتخصصة ونسهّل التنسيق الفني والتجاري الدقيق بين المصنّعين العالميين والجهات المؤسسية المستفيدة.",
-          "يبسّط دورنا التواصل الفني والتجاري العابر للحدود، مما يساعد المصنّعين على حضور منظّم في سوريا والأسواق المجاورة ويساعد المؤسسات على الوصول إلى الحلول التقنية المناسبة."
+          "NERA للحلول التقنية هي شركة هندسية وتكنولوجية متخصصة في المعدات المتقدمة والحلول المتكاملة للرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات التحليلية الصناعية.",
+          "انطلاقاً من سوريا وبنظرة إقليمية شاملة، تربط NERA احتياجات السوق المحلية بالشركات المصنّعة ومزوّدي التكنولوجيا العالميين، مما يعزّز التمثيل التجاري والتعاون التقني والشراكات المؤسسية."
         ],
         profileTitle: "نبذة مؤسسية",
         profileRows: [
           { label: "اسم الشركة", value: "NERA للحلول التقنية" },
-          { label: "معنى الاسم", value: "NERA — عصر جديد (New Era)" },
-          { label: "الدور ونموذج العمل", value: "التمثيل التجاري والوكالة التقنية للأعمال (B2B)" },
-          { label: "نطاق العمل الجغرافي", value: "سوريا والمنطقة المحيطة" },
-          { label: "المجالات الممثَّلة", value: "4 فئات تقنية رئيسية" },
-          { label: "التركيز الأساسي", value: "تمثيل المصنّعين والتنسيق التقني" }
+          { label: "الشعار", value: "هندسة عصر جديد (Engineering a New Era)" },
+          { label: "المقر والامتداد", value: "مقرها في سوريا — رؤية إقليمية" },
+          { label: "التركيز الأساسي", value: "الهندسة والتمثيل التجاري والحلول المتكاملة" },
+          { label: "القطاعات الرئيسية", value: "الرعاية الصحية، المياه، الطاقة البديلة، والتحليل الصناعي" }
         ],
         mvEyebrow: "التوجه والهدف",
-        mvTitle: "الرسالة والرؤية",
+        mvTitle: "الرؤية والرسالة",
         mission: {
           badge: "الرسالة",
-          title: "ربط المصنّعين بالمؤسسات بوضوح وموثوقية",
-          text: "تقديم تمثيل تجاري موثوق وتنسيق تقني منضبط يربط الشركات المصنّعة المتخصصة بالمؤسسات والمنشآت الصناعية بشفافية ودقة في المواصفات."
+          title: "رسالتنا",
+          text: "تقديم حلول تقنية مبتكرة وموثوقة ترتقي بالرعاية الصحية، وتحسّن جودة المياه، وتعزّز كفاءة الطاقة، وتدعم الأداء الصناعي — بما يخلق قيمة مستدامة للإنسان والأعمال والبيئة."
         },
         vision: {
           badge: "الرؤية",
-          title: "شريك تمثيل موثوق متعدد القطاعات",
-          text: "أن نكون وكالة تجارية وممثلاً تقنياً معتمداً في قطاعات الرعاية الصحية ومعالجة المياه والطاقة البديلة ومعدات التحليل والاختبار."
+          title: "رؤيتنا",
+          text: "المساهمة في بناء عصر جديد من الازدهار والرفاه في سوريا من خلال التقدم التكنولوجي والاستدامة البيئية."
         },
-        expertiseEyebrow: "منهجية العمل",
-        expertiseTitle: "مسار عمل منظّم للتمثيل والتنسيق",
+        expertiseEyebrow: "نهجنا",
+        expertiseTitle: "ما يتجاوز تجارة المعدات التقليدية",
         expertiseSubtitle:
-          "يتبع كل تواصل مساراً واضحاً وشفافاً لربط المتطلبات بالشركات المصنّعة المناسبة.",
+          "نتجاوز تجارة المعدات التقليدية عبر الجمع بين الخبرة الهندسية واختيار التكنولوجيا المناسبة والحلول الموجهة للتطبيق العملي. بدءاً من تكامل الأنظمة والتشغيل التجريبي وصولاً إلى التدريب ودعم ما بعد البيع، يركّز نهجنا على الموثوقية التشغيلية وكفاءة الموارد والقيمة طويلة الأمد للعملاء.",
         steps: [
           {
             num: "01",
-            title: "دراسة المتطلبات",
-            text: "فهم سياق التشغيل والمعايير الفنية والأهداف المؤسسية لكل استفسار."
+            title: "اختيار التكنولوجيا",
+            text: "مواءمة المتطلبات التشغيلية مع التقنيات الهندسية المناسبة والشركات المصنّعة العالمية الموثوقة."
           },
           {
             num: "02",
-            title: "المواءمة مع المصنّعين",
-            text: "ربط المتطلبات بالشركات المصنّعة المتخصصة المناسبة ضمن مجالاتنا الأربعة الممثَّلة."
+            title: "تكامل الأنظمة",
+            text: "تصميم وتهيئة حلول موجهة للتطبيق الفعلي في البيئات السريرية والمرافق والطاقة والصناعة."
           },
           {
             num: "03",
-            title: "التنسيق الفني والتجاري",
-            text: "تسهيل تبادل المواصفات وعروض المصنّعين وتنظيم الوثائق التجارية بوضوح."
+            title: "التشغيل التجريبي والتدريب",
+            text: "مواكبة التشغيل الميداني والتحقق من الأداء وتأهيل الفرق الفنية المحلية وتدريبها عملياً."
           },
           {
             num: "04",
-            title: "المتابعة المستمرة للتمثيل",
-            text: "توفير قناة تواصل محلية موثوقة ومستمرة بين المصنّعين والجهات المستفيدة."
+            title: "دعم ما بعد البيع",
+            text: "تقديم دعم فني مستمر للتطبيقات ومتابعة موثوقة تضمن استدامة الأداء وكفاءة التشغيل."
           }
         ]
       },
