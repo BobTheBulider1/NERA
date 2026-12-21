@@ -411,6 +411,13 @@ html[dir="rtl"] .mega-menu-heading {
   gap: 0.65rem;
 }
 
+.mega-menu-list--two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 2.25rem;
+  max-width: 660px;
+}
+
 .mega-menu .mega-menu-heading,
 .mega-menu .mega-menu-list > li {
   opacity: 0;
@@ -434,19 +441,27 @@ html[dir="rtl"] .mega-menu-heading {
 }
 
 .mega-menu.is-open .mega-menu-list > li:nth-child(1) {
-  transition-delay: 170ms;
+  transition-delay: 150ms;
 }
 
 .mega-menu.is-open .mega-menu-list > li:nth-child(2) {
-  transition-delay: 250ms;
+  transition-delay: 205ms;
 }
 
 .mega-menu.is-open .mega-menu-list > li:nth-child(3) {
-  transition-delay: 330ms;
+  transition-delay: 260ms;
 }
 
 .mega-menu.is-open .mega-menu-list > li:nth-child(4) {
-  transition-delay: 410ms;
+  transition-delay: 315ms;
+}
+
+.mega-menu.is-open .mega-menu-list > li:nth-child(5) {
+  transition-delay: 370ms;
+}
+
+.mega-menu.is-open .mega-menu-list > li:nth-child(6) {
+  transition-delay: 425ms;
 }
 
 .mega-menu-item {
@@ -971,6 +986,7 @@ html[dir="rtl"] .page-banner-title {
    ========================================================================== */
 .section {
   padding-block: 5.25rem;
+  scroll-margin-top: 7.25rem;
 }
 
 .section--surface {
@@ -1393,11 +1409,13 @@ html[dir="rtl"] .section-title {
   width: min(56%, 560px);
   z-index: 1;
   pointer-events: none;
-  background-image: url("../assets/cta-waves.svg?v=1");
+  background-image: url("../assets/cta-waves.svg?v=2");
   background-repeat: no-repeat;
   background-position: right center;
   background-size: cover;
-  opacity: 0.95;
+  opacity: 0.92;
+  -webkit-mask-image: linear-gradient(to left, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 58%, transparent 100%);
 }
 
 html[dir="rtl"] .cta-banner::after {
@@ -1558,6 +1576,97 @@ html[dir="rtl"] .mv-badge {
 
 .process-step:last-child {
   border-inline-end: 0;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.value-card {
+  padding: 2rem 1.75rem;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--nera-green);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-xs);
+}
+
+.value-num {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--nera-green);
+  margin-bottom: 0.85rem;
+}
+
+.value-card h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.06rem;
+  line-height: 1.35;
+  color: var(--text-heading);
+}
+
+.value-card p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.quality-panel {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.quality-panel h3 {
+  margin: 0 0 1.15rem;
+  font-size: 1.12rem;
+  color: var(--text-heading);
+}
+
+.partner-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.partner-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.5rem 1.65rem;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-inline-start: 3px solid var(--nera-blue);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-xs);
+  align-items: start;
+}
+
+.partner-num {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--nera-green);
+  padding-top: 0.15rem;
+}
+
+.partner-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.02rem;
+  color: var(--text-heading);
+}
+
+.partner-card p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
 .process-num {
@@ -2317,7 +2426,8 @@ html[dir="rtl"] .footer-heading {
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .process-grid {
+  .process-grid,
+  .values-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2405,6 +2515,7 @@ html[dir="rtl"] .footer-heading {
 
   .why-grid,
   .process-grid,
+  .values-grid,
   .form-grid,
   .footer-grid {
     grid-template-columns: 1fr;
@@ -2412,6 +2523,13 @@ html[dir="rtl"] .footer-heading {
 
   .cta-banner {
     padding: 2.25rem 1.5rem;
+  }
+
+  .cta-banner::after {
+    width: 100%;
+    opacity: 0.45;
+    -webkit-mask-image: linear-gradient(to left, #000 18%, transparent 74%);
+    mask-image: linear-gradient(to left, #000 18%, transparent 74%);
   }
 
   .solution-row-body,

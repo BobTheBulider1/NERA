@@ -9,11 +9,11 @@
   <link rel="alternate" hreflang="en" href="https://example.com/?lang=en">
   <link rel="alternate" hreflang="ar" href="https://example.com/?lang=ar">
   <link rel="alternate" hreflang="x-default" href="https://example.com/">
-  <link rel="icon" type="image/svg+xml" href="assets/nera-mark.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/nera-favicon.svg?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=28">
+  <link rel="stylesheet" href="css/styles.css?v=31">
 </head>
 <body data-base="">
   <div id="site-chrome-header"></div>
@@ -141,6 +141,44 @@
         </div>
       </section>
 
+      <section class="section section--surface" aria-labelledby="mv-title">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <p class="eyebrow" data-i18n="about.mvEyebrow">Purpose &amp; Direction</p>
+              <h2 class="section-title" id="mv-title" data-i18n="about.mvTitle">Mission &amp; Vision</h2>
+            </div>
+          </div>
+
+          <div class="mv-grid">
+            <article class="mv-card">
+              <span class="mv-badge" data-i18n="about.mission.badge">Mission</span>
+              <h3 data-i18n="about.mission.title">Our Mission</h3>
+              <p data-i18n="about.mission.text"></p>
+            </article>
+
+            <article class="mv-card mv-card--green">
+              <span class="mv-badge" data-i18n="about.vision.badge">Vision</span>
+              <h3 data-i18n="about.vision.title">Our Vision</h3>
+              <p data-i18n="about.vision.text"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="values-title">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <p class="eyebrow" data-i18n="about.valuesEyebrow">Principles &amp; Culture</p>
+              <h2 class="section-title" id="values-title" data-i18n="about.valuesTitle">Our Core Values</h2>
+              <p class="section-subtitle" data-i18n="about.valuesSubtitle"></p>
+            </div>
+          </div>
+          <div class="values-grid" id="about-values-grid"></div>
+        </div>
+      </section>
+
       <section class="section section--surface" aria-labelledby="expertise-title">
         <div class="container">
           <div class="section-head">
@@ -154,32 +192,37 @@
         </div>
       </section>
 
-      <section class="section" aria-labelledby="mv-title">
-        <div class="container">
-          <div class="section-head">
-            <div class="section-head-copy">
-              <p class="eyebrow" data-i18n="about.mvEyebrow">Purpose &amp; Direction</p>
-              <h2 class="section-title" id="mv-title" data-i18n="about.mvTitle">Vision &amp; Mission</h2>
-            </div>
+      <section class="section" aria-labelledby="quality-title">
+        <div class="container split-grid">
+          <div>
+            <p class="eyebrow" data-i18n="about.quality.eyebrow">Standards &amp; Compliance</p>
+            <h2 class="section-title" id="quality-title" data-i18n="about.quality.title">Quality &amp; Regulatory Alignment</h2>
+            <p class="lead-quote" data-i18n="about.quality.lead"></p>
+            <p class="body-copy" data-i18n="about.quality.body" style="margin-bottom:0"></p>
           </div>
 
-          <div class="mv-grid">
-            <article class="mv-card">
-              <span class="mv-badge" data-i18n="about.vision.badge">Vision</span>
-              <h3 data-i18n="about.vision.title">Our Vision</h3>
-              <p data-i18n="about.vision.text"></p>
-            </article>
-
-            <article class="mv-card mv-card--green">
-              <span class="mv-badge" data-i18n="about.mission.badge">Mission</span>
-              <h3 data-i18n="about.mission.title">Our Mission</h3>
-              <p data-i18n="about.mission.text"></p>
-            </article>
+          <div class="panel-card quality-panel">
+            <h3 data-i18n="about.quality.listTitle">Commitment Across Represented Systems</h3>
+            <ul class="editorial-list" id="about-quality-points"></ul>
           </div>
         </div>
       </section>
 
-      <section class="section section--surface">
+      <section class="section section--surface" aria-labelledby="partnerships-title">
+        <div class="container split-grid">
+          <div>
+            <p class="eyebrow" data-i18n="about.partnerships.eyebrow">Regional Network</p>
+            <h2 class="section-title" id="partnerships-title" data-i18n="about.partnerships.title">Syria &amp; Regional Partnerships</h2>
+            <p class="lead-quote" data-i18n="about.partnerships.lead"></p>
+            <p class="body-copy" data-i18n="about.partnerships.body"></p>
+            <a class="btn btn-blue" href="#contact" data-i18n="about.partnerships.cta">Explore Partnership Opportunities</a>
+          </div>
+
+          <div class="partner-stack" id="about-partnerships-list"></div>
+        </div>
+      </section>
+
+      <section class="section">
         <div class="container">
           <div class="cta-banner">
             <div class="cta-banner-copy">
@@ -453,8 +496,8 @@
 
   <div id="site-chrome-footer"></div>
 
-  <script src="js/wordmark.js?v=30"></script>
-  <script src="js/content.js?v=30"></script>
-  <script src="js/app.js?v=30"></script>
+  <script src="js/wordmark.js?v=33"></script>
+  <script src="js/content.js?v=33"></script>
+  <script src="js/app.js?v=33"></script>
 </body>
 </html>

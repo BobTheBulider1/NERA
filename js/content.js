@@ -77,6 +77,19 @@ window.NERA_CONTENT = {
           megaDesc:
             "Commercial representation and technical coordination across four specialized engineering and clinical fields.",
           megaListHeading: "Solutions",
+          aboutMegaTitle: "About NERA",
+          aboutMegaDesc:
+            "Engineering a new era from Syria with a regional outlook — connecting local needs with trusted international manufacturers.",
+          aboutMegaHeading: "About NERA",
+          viewAboutAll: "Explore About NERA",
+          aboutLinks: [
+            { anchor: "who-title", label: "Who We Are" },
+            { anchor: "mv-title", label: "Mission & Vision" },
+            { anchor: "values-title", label: "Our Core Values" },
+            { anchor: "expertise-title", label: "Our Approach" },
+            { anchor: "quality-title", label: "Quality & Regulatory Alignment" },
+            { anchor: "partnerships-title", label: "Regional Reach & Partnerships" }
+          ],
           menuLabel: "Toggle navigation menu",
           langSwitchLabel: "Language selector"
         },
@@ -173,7 +186,7 @@ window.NERA_CONTENT = {
           { label: "Key Sectors", value: "Healthcare, Water, Alternative Power & Analytical" }
         ],
         mvEyebrow: "Purpose & Direction",
-        mvTitle: "Vision & Mission",
+        mvTitle: "Mission & Vision",
         mission: {
           badge: "Mission",
           title: "Our Mission",
@@ -184,6 +197,32 @@ window.NERA_CONTENT = {
           title: "Our Vision",
           text: "To contribute to a new era of prosperity and well-being in Syria through technological advancement and environmental sustainability."
         },
+        valuesEyebrow: "Principles & Culture",
+        valuesTitle: "Our Core Values",
+        valuesSubtitle:
+          "Shared principles guiding our engineering judgment, manufacturer representation, and institutional partnerships across every sector.",
+        valuesItems: [
+          {
+            num: "01",
+            title: "Operational Safety First",
+            text: "Uncompromising commitment to clinical safety, system reliability, and dependable engineering performance across healthcare, water, energy, and laboratory environments."
+          },
+          {
+            num: "02",
+            title: "Engineering & Scientific Integrity",
+            text: "Evidence-based technology selection driven by application data, transparent technical specifications, and honest professional guidance."
+          },
+          {
+            num: "03",
+            title: "Quality Excellence",
+            text: "Representing specialized manufacturers dedicated to strict international standards, verified traceability, and consistent operational quality."
+          },
+          {
+            num: "04",
+            title: "Sustainable Innovation",
+            text: "Advancing healthcare, water stewardship, clean power, and analytical capabilities through future-ready engineering and lasting collaboration."
+          }
+        ],
         expertiseEyebrow: "Our Approach",
         expertiseTitle: "Beyond Conventional Equipment Trading",
         expertiseSubtitle:
@@ -209,7 +248,45 @@ window.NERA_CONTENT = {
             title: "After-Sales Support",
             text: "Delivering responsive application support and ongoing service coordination focused on long-term reliability."
           }
-        ]
+        ],
+        quality: {
+          eyebrow: "Standards & Compliance",
+          title: "Quality & Regulatory Alignment",
+          lead:
+            "Across medical facilities, water treatment utilities, power installations, and analytical laboratories, equipment reliability depends on verified quality standards.",
+          body:
+            "NERA partners exclusively with established international manufacturers whose systems are engineered and tested under strict quality management systems and applicable international regulatory frameworks—supporting full documentation traceability, safety, and dependable lifecycle performance.",
+          listTitle: "Standards & Technical Governance",
+          points: [
+            "Manufacturer vetting aligned with internationally recognized quality management benchmarks",
+            "Sector-specific conformity verification across healthcare, environmental, energy, and testing domains",
+            "Structured technical dossiers, calibration documentation, and specification traceability",
+            "Coordinated commissioning, user training, and responsive after-sales support"
+          ]
+        },
+        partnerships: {
+          eyebrow: "Regional Network",
+          title: "Syria & Regional Partnerships",
+          lead:
+            "Operating exclusively across Syria and the surrounding region, NERA serves as a dedicated commercial and technical bridge connecting international equipment manufacturers with local institutions.",
+          body:
+            "We represent specialized engineering and equipment providers seeking structured representation in Syria and neighboring markets—linking hospitals, industrial facilities, water utilities, and laboratories with direct technical coordination.",
+          cta: "Explore Partnership Opportunities",
+          cards: [
+            {
+              title: "Syria & Regional Representation",
+              text: "Authorized representation and commercial coordination across Syria and the surrounding region for international engineering and equipment leaders."
+            },
+            {
+              title: "Cross-Sector Institutional Network",
+              text: "Direct engagement with public and private healthcare centers, industrial facilities, utilities, and testing laboratories."
+            },
+            {
+              title: "Long-Term Collaboration Model",
+              text: "Transparent agency relationships built on technical clarity, local market understanding, and shared growth."
+            }
+          ]
+        }
       },
       solutions: {
         eyebrow: "Represented Sectors",
@@ -434,6 +511,19 @@ window.NERA_CONTENT = {
           megaDesc:
             "تمثيل تجاري وتنسيق تقني متخصص عبر أربعة مجالات هندسية وسريرية رئيسية.",
           megaListHeading: "الحلول",
+          aboutMegaTitle: "عن NERA",
+          aboutMegaDesc:
+            "هندسة عصر جديد انطلاقاً من سوريا وبنظرة إقليمية — نربط الاحتياجات المحلية بالشركات المصنّعة العالمية الموثوقة.",
+          aboutMegaHeading: "عن NERA",
+          viewAboutAll: "استكشف صفحة عن NERA",
+          aboutLinks: [
+            { anchor: "who-title", label: "من نحن" },
+            { anchor: "mv-title", label: "الرسالة والرؤية" },
+            { anchor: "values-title", label: "قيمنا الأساسية" },
+            { anchor: "expertise-title", label: "نهجنا" },
+            { anchor: "quality-title", label: "الجودة والامتثال" },
+            { anchor: "partnerships-title", label: "الامتداد الإقليمي والشراكات" }
+          ],
           menuLabel: "فتح أو إغلاق قائمة التنقل",
           langSwitchLabel: "اختيار اللغة"
         },
@@ -530,7 +620,7 @@ window.NERA_CONTENT = {
           { label: "القطاعات الرئيسية", value: "الرعاية الصحية، المياه، الطاقة البديلة، والتحليل الصناعي" }
         ],
         mvEyebrow: "التوجه والهدف",
-        mvTitle: "الرؤية والرسالة",
+        mvTitle: "الرسالة والرؤية",
         mission: {
           badge: "الرسالة",
           title: "رسالتنا",
@@ -541,6 +631,32 @@ window.NERA_CONTENT = {
           title: "رؤيتنا",
           text: "المساهمة في بناء عصر جديد من الازدهار والرفاه في سوريا من خلال التقدم التكنولوجي والاستدامة البيئية."
         },
+        valuesEyebrow: "المبادئ والثقافة المؤسسية",
+        valuesTitle: "قيمنا الأساسية",
+        valuesSubtitle:
+          "المبادئ التي تحكم عملنا الهندسي، وتمثيلنا التجاري للشركات المصنّعة، وشراكاتنا المؤسسية عبر جميع القطاعات.",
+        valuesItems: [
+          {
+            num: "01",
+            title: "السلامة والموثوقية التشغيلية أولاً",
+            text: "التزام راسخ بالسلامة السريرية وموثوقية الأنظمة والأداء الهندسي الدقيق في بيئات الرعاية الصحية والمياه والطاقة والمختبرات."
+          },
+          {
+            num: "02",
+            title: "النزاهة الهندسية والعلمية",
+            text: "اختيار التكنولوجيا استناداً إلى المعطيات الفنية الفعلية، ووضوح المواصفات، والاستشارة التقنية الموضوعية والنزيهة."
+          },
+          {
+            num: "03",
+            title: "التميّز في الجودة",
+            text: "تمثيل شركات مصنّعة متخصصة تلتزم بالمعايير الدولية الصارمة وإمكانية التتبع وجودة الأداء المستمر."
+          },
+          {
+            num: "04",
+            title: "الابتكار والاستدامة",
+            text: "الارتقاء بقطاعات الصحة والمياه والطاقة النظيفة والتحليل المختبري عبر حلول هندسية متقدمة تحافظ على الموارد الطبيعية."
+          }
+        ],
         expertiseEyebrow: "نهجنا",
         expertiseTitle: "ما يتجاوز تجارة المعدات التقليدية",
         expertiseSubtitle:
@@ -566,7 +682,45 @@ window.NERA_CONTENT = {
             title: "دعم ما بعد البيع",
             text: "تقديم دعم فني مستمر للتطبيقات ومتابعة موثوقة تضمن استدامة الأداء وكفاءة التشغيل."
           }
-        ]
+        ],
+        quality: {
+          eyebrow: "المعايير والامتثال",
+          title: "الالتزام بالجودة واللوائح الفنية",
+          lead:
+            "في المنشآت الطبية ومحطات معالجة المياه وأنظمة الطاقة ومختبرات التحليل، ترتبط الموثوقية التشغيلية ارتباطاً مباشراً بالالتزام بالمعايير الدولية المعتمدة.",
+          body:
+            "تتعاون NERA حصرياً مع شركات مصنّعة عالمية راسخة تُطوّر وتختبر أنظمتها ضمن أنظمة إدارة جودة صارمة وأُطر تنظيمية دولية معتمدة، مما يضمن توثيقاً فنياً كاملاً وسلامةً وموثوقيةً في الأداء.",
+          listTitle: "ركائز الجودة والحوكمة التقنية",
+          points: [
+            "انتقاء شركات مصنّعة ملتزمة بمعايير إدارة الجودة المعترف بها دولياً",
+            "التحقق من مطابقة المواصفات الفنية لمتطلبات الصحة والمياه والطاقة والمختبرات",
+            "تنظيم الملفات الفنية ووثائق المعايرة وإمكانية تتبّع التجهيزات",
+            "تنسيق التشغيل التجريبي وتدريب المستخدمين ودعم ما بعد البيع"
+          ]
+        },
+        partnerships: {
+          eyebrow: "شبكة التعاون الإقليمية",
+          title: "سوريا والشراكات الإقليمية",
+          lead:
+            "انطلاقاً من عملنا في سوريا والمنطقة المحيطة، تشكّل NERA جسراً تجارياً وتقنياً متخصصاً يربط الشركات المصنّعة الدولية بالمؤسسات والمنشآت المحلية.",
+          body:
+            "نمثّل شركات الهندسة والمعدات المتخصصة الساعية إلى حضور منظّم في سوريا والأسواق المجاورة، ونصل المستشفيات والمصانع وهيئات المياه والمختبرات بالتنسيق الهندسي المباشر والشراكات طويلة الأمد.",
+          cta: "استكشف فرص الشراكة",
+          cards: [
+            {
+              title: "التمثيل التجاري في سوريا والمنطقة",
+              text: "تمثيل تجاري معتمد وتنسيق فعّال في سوريا والمنطقة المحيطة للشركات الدولية الرائدة في الهندسة والمعدات."
+            },
+            {
+              title: "شبكة مؤسسية متعددة القطاعات",
+              text: "تواصل مباشر مع المراكز الصحية والمنشآت الصناعية ومحطات المياه ومختبرات التحليل."
+            },
+            {
+              title: "نموذج شراكة طويل الأمد",
+              text: "علاقات وكالة شفافة مبنية على الدقة التقنية وفهم السوق المحلية والنمو المشترك."
+            }
+          ]
+        }
       },
       solutions: {
         eyebrow: "المجالات الممثَّلة",

@@ -37,9 +37,6 @@
     </style>
   </defs>
 
-  <!-- Soft translucent emerald ribbon backdrop between main curves -->
-  <path class="sway-a" d="M 172,-14 C 194,58 268,94 252,168 C 236,238 194,264 248,334 L 408,334 C 364,268 418,214 402,144 C 386,74 398,32 426,-14 Z" fill="url(#gFill)"/>
-
   <!-- Group A: Left flowing S-curve wave family -->
   <g class="sway-a">
     <path d="M 142,-14 C 166,62 246,96 228,172 C 210,244 166,268 222,334" stroke="url(#gSoft)" stroke-width="1.15" stroke-linecap="round"/>

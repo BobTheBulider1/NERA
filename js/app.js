@@ -139,6 +139,57 @@
   /* ========================================================================
      Shared Corporate Header & Footer
      ======================================================================== */
+  function buildMegaMenuHtml(cfg) {
+    var listCls = cfg.twoCol ? "mega-menu-list mega-menu-list--two-col" : "mega-menu-list";
+    return (
+      '<div class="mega-menu" id="' +
+      esc(cfg.id) +
+      '" role="region" aria-label="' +
+      esc(cfg.title) +
+      '">' +
+      '<div class="container mega-menu-grid">' +
+      '<div class="mega-menu-intro">' +
+      '<h2 class="mega-menu-title">' +
+      esc(cfg.title) +
+      "</h2>" +
+      '<p class="mega-menu-desc">' +
+      esc(cfg.desc) +
+      "</p>" +
+      '<a class="inline-link" href="' +
+      esc(cfg.allHref) +
+      '"><span>' +
+      esc(cfg.allLabel) +
+      "</span>" +
+      ARROW_ICON +
+      "</a>" +
+      "</div>" +
+      '<div class="mega-menu-list-col">' +
+      '<a class="mega-menu-heading" href="' +
+      esc(cfg.allHref) +
+      '">' +
+      esc(cfg.listHeading) +
+      "</a>" +
+      '<ul class="' +
+      listCls +
+      '">' +
+      cfg.items
+        .map(function (entry) {
+          return (
+            '<li><a class="mega-menu-item" href="' +
+            esc(entry.href) +
+            '">' +
+            esc(entry.label) +
+            "</a></li>"
+          );
+        })
+        .join("") +
+      "</ul>" +
+      "</div>" +
+      "</div>" +
+      "</div>"
+    );
+  }
+
   function renderChrome(loc) {
     var headerHost = document.getElementById("site-chrome-header");
     var footerHost = document.getElementById("site-chrome-footer");
@@ -201,7 +252,14 @@
               (item.id === "solutions" && activeView === "solution-detail");
             var activeCls = isCurrent ? " is-active" : "";
             var ariaCur = isCurrent ? ' aria-current="page"' : "";
-            var megaAttr = item.id === "solutions" ? ' id="nav-solutions-trigger" aria-haspopup="true" aria-expanded="false"' : "";
+            var megaAttr =
+              item.id === "solutions" || item.id === "about"
+                ? ' id="nav-' +
+                  item.id +
+                  '-trigger" data-mega-target="' +
+                  item.id +
+                  '-mega-menu" aria-haspopup="true" aria-expanded="false"'
+                : "";
             return (
               '<a class="nav-link' +
               activeCls +
@@ -224,52 +282,41 @@
         "</a>" +
         "</div>" +
         "</div>" +
-        '<div class="mega-menu" id="solutions-mega-menu" role="region" aria-label="' +
-        esc(nav.megaTitle || nav.solutions) +
-        '">' +
-        '<div class="container mega-menu-grid">' +
-        '<div class="mega-menu-intro">' +
-        '<h2 class="mega-menu-title">' +
-        esc(nav.megaTitle || "NERA Solutions") +
-        "</h2>" +
-        '<p class="mega-menu-desc">' +
-        esc(nav.megaDesc || "") +
-        "</p>" +
-        '<a class="inline-link" href="' +
-        esc(routeHref("solutions")) +
-        '"><span>' +
-        esc(loc.common.viewAllSolutions) +
-        "</span>" +
-        ARROW_ICON +
-        "</a>" +
-        "</div>" +
-        '<div class="mega-menu-list-col">' +
-        '<a class="mega-menu-heading" href="' +
-        esc(routeHref("solutions")) +
-        '">' +
-        esc(nav.megaListHeading || nav.solutions) +
-        "</a>" +
-        '<ul class="mega-menu-list">' +
-        loc.solutions.items
-          .map(function (s) {
-            return (
-              '<li><a class="mega-menu-item" href="' +
-              esc(routeHref("solutions", s.id)) +
-              '">' +
-              esc(s.title) +
-              "</a></li>"
-            );
+        buildMegaMenuHtml({
+          id: "about-mega-menu",
+          title: nav.aboutMegaTitle || nav.about,
+          desc: nav.aboutMegaDesc || "",
+          allHref: routeHref("about"),
+          allLabel: nav.viewAboutAll || nav.about,
+          listHeading: nav.aboutMegaHeading || nav.about,
+          twoCol: true,
+          items: (nav.aboutLinks || []).map(function (link) {
+            return {
+              href: routeHref("about", link.anchor),
+              label: link.label
+            };
           })
-          .join("") +
-        "</ul>" +
-        "</div>" +
-        "</div>" +
-        "</div>" +
+        }) +
+        buildMegaMenuHtml({
+          id: "solutions-mega-menu",
+          title: nav.megaTitle || "NERA Solutions",
+          desc: nav.megaDesc || "",
+          allHref: routeHref("solutions"),
+          allLabel: loc.common.viewAllSolutions,
+          listHeading: nav.megaListHeading || nav.solutions,
+          twoCol: false,
+          items: loc.solutions.items.map(function (s) {
+            return {
+              href: routeHref("solutions", s.id),
+              label: s.title
+            };
+          })
+        }) +
         "</header>";
 
       bindLangButtons(headerHost);
       setupMobileNav();
-      setupSolutionsMegaMenu();
+      setupMegaMenus();
     }
 
     if (footerHost) {
@@ -510,6 +557,27 @@
         .join("");
     }
 
+    var valuesGrid = document.getElementById("about-values-grid");
+    if (valuesGrid && a.valuesItems) {
+      valuesGrid.innerHTML = a.valuesItems
+        .map(function (v) {
+          return (
+            '<article class="value-card">' +
+            '<span class="value-num">' +
+            esc(v.num) +
+            "</span>" +
+            "<h3>" +
+            esc(v.title) +
+            "</h3>" +
+            "<p>" +
+            esc(v.text) +
+            "</p>" +
+            "</article>"
+          );
+        })
+        .join("");
+    }
+
     var stepsGrid = document.getElementById("about-process-grid");
     if (stepsGrid) {
       stepsGrid.innerHTML = a.steps
@@ -525,6 +593,35 @@
             "<p>" +
             esc(st.text) +
             "</p>" +
+            "</article>"
+          );
+        })
+        .join("");
+    }
+
+    var qualityPoints = document.getElementById("about-quality-points");
+    if (qualityPoints && a.quality && a.quality.points) {
+      qualityPoints.innerHTML = a.quality.points
+        .map(function (pt) {
+          return "<li>" + esc(pt) + "</li>";
+        })
+        .join("");
+    }
+
+    var partnerList = document.getElementById("about-partnerships-list");
+    if (partnerList && a.partnerships && a.partnerships.cards) {
+      partnerList.innerHTML = a.partnerships.cards
+        .map(function (card, idx) {
+          return (
+            '<article class="partner-card">' +
+            '<span class="partner-num">' +
+            String(idx + 1).padStart(2, "0") +
+            "</span>" +
+            "<div><h3>" +
+            esc(card.title) +
+            "</h3><p>" +
+            esc(card.text) +
+            "</p></div>" +
             "</article>"
           );
         })
@@ -1019,55 +1116,64 @@
   /* ========================================================================
      Mobile Nav, Privacy Modal & Subtle Scroll Reveal
      ======================================================================== */
-  function setupSolutionsMegaMenu() {
-    var trigger = document.getElementById("nav-solutions-trigger");
-    var menu = document.getElementById("solutions-mega-menu");
-    if (!trigger || !menu) return;
+  function setMegaMenuOpen(activeMenuId) {
+    var navEl = document.querySelector(".main-nav");
+    var anyOpen = false;
 
-    function setMegaState(isOpen) {
-      var curMenu = document.getElementById("solutions-mega-menu");
-      var curTrigger = document.getElementById("nav-solutions-trigger");
-      var curNav = curTrigger ? curTrigger.closest(".main-nav") : null;
-      if (curMenu) curMenu.classList.toggle("is-open", isOpen);
-      if (curTrigger) {
-        curTrigger.classList.toggle("is-mega-open", isOpen);
-        curTrigger.setAttribute("aria-expanded", String(isOpen));
-      }
-      if (curNav) curNav.classList.toggle("is-mega-active", isOpen);
+    document.querySelectorAll("[data-mega-target]").forEach(function (trig) {
+      var targetId = trig.getAttribute("data-mega-target");
+      var menu = targetId ? document.getElementById(targetId) : null;
+      var shouldOpen = Boolean(activeMenuId && targetId === activeMenuId && menu);
+      if (shouldOpen) anyOpen = true;
+      if (menu) menu.classList.toggle("is-open", shouldOpen);
+      trig.classList.toggle("is-mega-open", shouldOpen);
+      trig.setAttribute("aria-expanded", String(shouldOpen));
+    });
+
+    if (navEl) navEl.classList.toggle("is-mega-active", anyOpen);
+  }
+
+  function setupMegaMenus() {
+    var triggers = document.querySelectorAll("[data-mega-target]");
+    if (!triggers.length) return;
+
+    function closeAll() {
+      setMegaMenuOpen("");
     }
 
-    function closeMenu() {
-      setMegaState(false);
-    }
+    triggers.forEach(function (trig) {
+      var targetId = trig.getAttribute("data-mega-target");
+      var menu = targetId ? document.getElementById(targetId) : null;
+      if (!menu) return;
 
-    function toggleMenu(e) {
-      if (window.innerWidth <= 760) return;
-      e.preventDefault();
-      var willOpen = !menu.classList.contains("is-open");
-      setMegaState(willOpen);
-    }
+      trig.addEventListener("click", function (e) {
+        if (window.innerWidth <= 760) return;
+        e.preventDefault();
+        var isAlreadyOpen = menu.classList.contains("is-open");
+        setMegaMenuOpen(isAlreadyOpen ? "" : targetId);
+      });
 
-    trigger.addEventListener("click", toggleMenu);
-
-    menu.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", closeMenu);
+      menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeAll);
+      });
     });
 
     if (!document.body.dataset.megaOutsideBound) {
       document.body.dataset.megaOutsideBound = "1";
       document.addEventListener("click", function (e) {
-        var curMenu = document.getElementById("solutions-mega-menu");
-        var curTrigger = document.getElementById("nav-solutions-trigger");
-        if (!curMenu || !curMenu.classList.contains("is-open")) return;
-        if (curMenu.contains(e.target) || (curTrigger && curTrigger.contains(e.target))) return;
-        setMegaState(false);
+        var openMenu = document.querySelector(".mega-menu.is-open");
+        if (!openMenu) return;
+        if (openMenu.contains(e.target)) return;
+        var clickedTrigger = e.target.closest && e.target.closest("[data-mega-target]");
+        if (clickedTrigger) return;
+        setMegaMenuOpen("");
       });
       window.addEventListener(
         "scroll",
         function () {
-          var curMenu = document.getElementById("solutions-mega-menu");
-          if (!curMenu || !curMenu.classList.contains("is-open")) return;
-          setMegaState(false);
+          if (document.querySelector(".mega-menu.is-open")) {
+            setMegaMenuOpen("");
+          }
         },
         { passive: true }
       );
@@ -1118,15 +1224,7 @@
     if (e.key === "Escape") {
       var modal = document.getElementById("privacy-modal");
       if (modal && !modal.hidden) modal.hidden = true;
-      var mega = document.getElementById("solutions-mega-menu");
-      var trig = document.getElementById("nav-solutions-trigger");
-      if (mega) mega.classList.remove("is-open");
-      if (trig) {
-        trig.classList.remove("is-mega-open");
-        trig.setAttribute("aria-expanded", "false");
-        var nav = trig.closest(".main-nav");
-        if (nav) nav.classList.remove("is-mega-active");
-      }
+      setMegaMenuOpen("");
     }
   });
 
@@ -1138,6 +1236,8 @@
       ".solution-card",
       ".why-card",
       ".mv-card",
+      ".value-card",
+      ".partner-card",
       ".process-step",
       ".solution-detail-card",
       ".cta-banner",
@@ -1212,7 +1312,13 @@
     renderAll();
 
     if (shouldScroll) {
-      window.scrollTo({ top: 0, behavior: "instant" });
+      var targetEl = activeAnchor ? document.getElementById(activeAnchor) : null;
+      if (targetEl) {
+        var targetSection = targetEl.closest("section") || targetEl;
+        targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
     }
   }
 
