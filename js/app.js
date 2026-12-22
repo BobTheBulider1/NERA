@@ -1185,17 +1185,31 @@
     var navGroup = document.getElementById("header-nav-group");
     if (!toggle || !navGroup) return;
 
+    function closeMobileMenu() {
+      navGroup.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+
     toggle.addEventListener("click", function () {
       var open = navGroup.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", String(open));
     });
 
     navGroup.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navGroup.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeMobileMenu);
     });
+
+    if (!document.body.dataset.mobileOutsideBound) {
+      document.body.dataset.mobileOutsideBound = "1";
+      document.addEventListener("click", function (e) {
+        var curGroup = document.getElementById("header-nav-group");
+        var curToggle = document.getElementById("menu-toggle");
+        if (!curGroup || !curGroup.classList.contains("is-open")) return;
+        if (curGroup.contains(e.target) || (curToggle && curToggle.contains(e.target))) return;
+        curGroup.classList.remove("is-open");
+        if (curToggle) curToggle.setAttribute("aria-expanded", "false");
+      });
+    }
   }
 
   function setupPrivacyModal() {

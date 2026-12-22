@@ -752,7 +752,9 @@ html[dir="rtl"] .hero-blueprint img {
     justify-content: center;
   }
 
-  .hero-blueprint img {
+  .hero-blueprint img,
+  html[dir="rtl"] .hero-blueprint img {
+    width: 100%;
     max-width: 440px;
     transform: none;
   }
@@ -2457,11 +2459,28 @@ html[dir="rtl"] .footer-heading {
   .solution-row-media {
     min-height: 220px;
   }
+
+  .sol-scope-grid li {
+    border-inline-end: 0;
+  }
+
+  .sol-scope-grid li:last-child {
+    border-bottom: 0;
+  }
 }
 
 @media (max-width: 760px) {
   .top-bar {
     display: none;
+  }
+
+  .header-inner {
+    min-height: 4rem;
+    gap: 0.75rem;
+  }
+
+  .brand-logo {
+    height: 2rem;
   }
 
   .mobile-controls,
@@ -2476,11 +2495,13 @@ html[dir="rtl"] .footer-heading {
     inset-inline: 0;
     background: var(--bg-white);
     border-bottom: 1px solid var(--border-light);
-    padding: 1.15rem 1.25rem 1.5rem;
+    padding: 0.75rem 1.25rem 1.35rem;
     box-shadow: var(--shadow-sm);
     flex-direction: column;
     align-items: stretch;
     gap: 0.9rem;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
   }
 
   .header-nav-group.is-open {
@@ -2490,19 +2511,74 @@ html[dir="rtl"] .footer-heading {
   .main-nav {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.35rem;
+    gap: 0;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.78rem 0.75rem;
+    font-size: 0.98rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .nav-link:last-child {
+    border-bottom: 0;
+  }
+
+  .nav-link.is-active::after {
+    inset-inline: 0 auto;
+    inset-block: 0.55rem;
+    width: 3px;
+    height: auto;
   }
 
   .header-cta {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.95rem;
     text-align: center;
   }
 
   .hero-corporate {
-    padding-block: 3.75rem 0;
+    padding-block: 2.75rem 2.25rem;
+  }
+
+  .hero-layout {
+    gap: 1.75rem;
   }
 
   .hero-main {
-    padding-bottom: 3rem;
+    padding-bottom: 0;
+  }
+
+  .hero-title {
+    font-size: clamp(1.9rem, 7.6vw, 2.5rem);
+    margin-bottom: 0.95rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.02rem;
+    line-height: 1.65;
+  }
+
+  .hero-blueprint img,
+  html[dir="rtl"] .hero-blueprint img {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .page-banner {
+    padding-block: 2.5rem 2.25rem;
+  }
+
+  .sol-banner-layout {
+    gap: 1.75rem;
+  }
+
+  .sol-banner-blueprint img {
+    width: 100%;
+    max-width: 340px;
   }
 
   .hero-domain-list {
@@ -2510,7 +2586,26 @@ html[dir="rtl"] .footer-heading {
   }
 
   .section {
-    padding-block: 3.5rem;
+    padding-block: 2.75rem;
+    scroll-margin-top: 4.75rem;
+  }
+
+  .section-head {
+    margin-bottom: 1.75rem;
+    gap: 1rem;
+  }
+
+  .split-grid {
+    gap: 2rem;
+  }
+
+  .pillar-grid {
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .pillar-card {
+    padding: 1.5rem 1.35rem;
   }
 
   .why-grid,
@@ -2521,8 +2616,73 @@ html[dir="rtl"] .footer-heading {
     grid-template-columns: 1fr;
   }
 
+  .why-card {
+    min-height: auto;
+    height: auto;
+    padding: 1.5rem 1.35rem;
+    cursor: default;
+  }
+
+  .why-card h3 {
+    min-height: auto;
+    font-size: 1.04rem;
+  }
+
+  .why-num {
+    margin-bottom: 0.65rem;
+  }
+
+  .values-grid,
+  .mv-grid,
+  .partner-stack {
+    gap: 1rem;
+  }
+
+  .value-card,
+  .mv-card,
+  .profile-card,
+  .panel-card {
+    padding: 1.5rem 1.35rem;
+  }
+
+  .process-step {
+    padding: 1.5rem 1.35rem;
+    border-inline-end: 0;
+  }
+
+  .process-step:last-child {
+    border-bottom: 0;
+  }
+
+  .partner-card {
+    padding: 1.25rem;
+  }
+
+  .solution-body,
+  .solution-row-body {
+    padding: 1.35rem;
+  }
+
+  .solution-row-media {
+    min-height: 200px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .sol-detail-main {
+    gap: 2rem;
+  }
+
+  .sol-scope-grid li {
+    padding: 1rem 1.1rem 1rem 1.85rem;
+  }
+
+  html[dir="rtl"] .sol-scope-grid li {
+    padding: 1rem 1.85rem 1rem 1.1rem;
+  }
+
   .cta-banner {
-    padding: 2.25rem 1.5rem;
+    padding: 2rem 1.35rem;
+    gap: 1.5rem;
   }
 
   .cta-banner::after {
@@ -2532,8 +2692,62 @@ html[dir="rtl"] .footer-heading {
     mask-image: linear-gradient(to left, #000 18%, transparent 74%);
   }
 
-  .solution-row-body,
-  .panel-card {
-    padding: 1.5rem;
+  .cta-banner-actions {
+    width: 100%;
+  }
+
+  .cta-banner-actions .btn {
+    flex: 1 1 220px;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .contact-layout {
+    gap: 1.5rem;
+  }
+
+  .field-input,
+  .field-select,
+  .field-textarea {
+    font-size: 16px;
+  }
+
+  .site-footer {
+    padding: 3rem 0 1.75rem;
+  }
+
+  .footer-grid {
+    gap: 1.75rem;
+    padding-bottom: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .brand-logo {
+    height: 1.85rem;
+  }
+
+  .form-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions .btn,
+  .solution-card-actions .btn,
+  .confirmation-actions .btn,
+  .form-actions .btn {
+    width: 100%;
   }
 }
