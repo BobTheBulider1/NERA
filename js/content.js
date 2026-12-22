@@ -469,7 +469,7 @@ window.NERA_CONTENT = {
 
     ar: {
       code: "ar",
-      label: "العربية",
+      label: "AR",
       nativeName: "العربية",
       dir: "rtl",
       seo: {
