@@ -179,11 +179,11 @@ window.NERA_CONTENT = {
         ],
         profileTitle: "Corporate Overview",
         profileRows: [
-          { icon: "building", label: "Company Name", value: "NERA Technical Solutions" },
-          { icon: "spark", label: "Slogan", value: "Engineering a New Era" },
-          { icon: "pin", label: "Base & Outlook", value: "Based in Syria — Regional Outlook" },
-          { icon: "layers", label: "Core Focus", value: "Engineering, Commercial Representation & Integrated Solutions" },
-          { icon: "grid", label: "Key Sectors", badges: ["Healthcare", "Water", "Alternative Power", "Analytical"] }
+          { label: "Company Name", value: "NERA Technical Solutions" },
+          { label: "Slogan", value: "Engineering a New Era" },
+          { label: "Base & Outlook", value: "Based in Syria — Regional Outlook" },
+          { label: "Core Focus", value: "Engineering, Commercial Representation & Integrated Solutions" },
+          { label: "Key Sectors", value: "Healthcare, Water, Alternative Power & Analytical" }
         ],
         mvEyebrow: "Purpose & Direction",
         mvTitle: "Mission & Vision",
@@ -621,11 +621,11 @@ window.NERA_CONTENT = {
         ],
         profileTitle: "نبذة مؤسسية",
         profileRows: [
-          { icon: "building", label: "اسم الشركة", value: "NERA للحلول التقنية" },
-          { icon: "spark", label: "الشعار", value: "هندسة عصر جديد (Engineering a New Era)" },
-          { icon: "pin", label: "المقر والامتداد", value: "مقرها في سوريا — رؤية إقليمية" },
-          { icon: "layers", label: "التركيز الأساسي", value: "الهندسة والتمثيل التجاري والحلول المتكاملة" },
-          { icon: "grid", label: "القطاعات الرئيسية", badges: ["الرعاية الصحية", "المياه", "الطاقة البديلة", "التحليل الصناعي"] }
+          { label: "اسم الشركة", value: "NERA للحلول التقنية" },
+          { label: "الشعار", value: "هندسة عصر جديد (Engineering a New Era)" },
+          { label: "المقر والامتداد", value: "مقرها في سوريا — رؤية إقليمية" },
+          { label: "التركيز الأساسي", value: "الهندسة والتمثيل التجاري والحلول المتكاملة" },
+          { label: "القطاعات الرئيسية", value: "الرعاية الصحية، المياه، الطاقة البديلة، والتحليل الصناعي" }
         ],
         mvEyebrow: "التوجه والهدف",
         mvTitle: "الرسالة والرؤية",

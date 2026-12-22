@@ -542,38 +542,16 @@
         .join("");
     }
 
-    var PROFILE_ICONS = {
-      building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/><path d="M8 7h.01M12 7h.01M16 7h.01M8 11h.01M12 11h.01M16 11h.01"/></svg>',
-      spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3Z"/></svg>',
-      pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>',
-      layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>',
-      grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>'
-    };
-
     var profileList = document.getElementById("about-profile-list");
     if (profileList) {
       profileList.innerHTML = a.profileRows
         .map(function (r) {
-          var iconHtml = r.icon && PROFILE_ICONS[r.icon]
-            ? '<span class="profile-row-icon" aria-hidden="true">' + PROFILE_ICONS[r.icon] + "</span>"
-            : "";
-          var bodyHtml = Array.isArray(r.badges)
-            ? '<div class="profile-badges">' +
-              r.badges
-                .map(function (b) {
-                  return '<span class="profile-badge">' + esc(b) + "</span>";
-                })
-                .join("") +
-              "</div>"
-            : '<span class="profile-val">' + esc(r.value) + "</span>";
           return (
-            '<li>' +
-            iconHtml +
-            '<div class="profile-row-content"><span class="profile-label">' +
+            '<li><span class="profile-label">' +
             esc(r.label) +
-            "</span>" +
-            bodyHtml +
-            "</div></li>"
+            '</span><span class="profile-val">' +
+            esc(r.value) +
+            "</span></li>"
           );
         })
         .join("");
