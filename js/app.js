@@ -542,16 +542,38 @@
         .join("");
     }
 
+    var PROFILE_ICONS = {
+      building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/><path d="M8 7h.01M12 7h.01M16 7h.01M8 11h.01M12 11h.01M16 11h.01"/></svg>',
+      spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3Z"/></svg>',
+      pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>',
+      layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>',
+      grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>'
+    };
+
     var profileList = document.getElementById("about-profile-list");
     if (profileList) {
       profileList.innerHTML = a.profileRows
         .map(function (r) {
+          var iconHtml = r.icon && PROFILE_ICONS[r.icon]
+            ? '<span class="profile-row-icon" aria-hidden="true">' + PROFILE_ICONS[r.icon] + "</span>"
+            : "";
+          var bodyHtml = Array.isArray(r.badges)
+            ? '<div class="profile-badges">' +
+              r.badges
+                .map(function (b) {
+                  return '<span class="profile-badge">' + esc(b) + "</span>";
+                })
+                .join("") +
+              "</div>"
+            : '<span class="profile-val">' + esc(r.value) + "</span>";
           return (
-            '<li><span class="profile-label">' +
+            '<li>' +
+            iconHtml +
+            '<div class="profile-row-content"><span class="profile-label">' +
             esc(r.label) +
-            '</span><span class="profile-val">' +
-            esc(r.value) +
-            "</span></li>"
+            "</span>" +
+            bodyHtml +
+            "</div></li>"
           );
         })
         .join("");
@@ -692,22 +714,26 @@
             "</div>" +
             '<div class="solution-row-body">' +
             "<div>" +
-            '<p class="solution-row-kicker">' +
-            esc(s.eyebrow) +
-            " / " +
-            num +
-            "</p>" +
             '<h2><a href="' +
             esc(detailHref) +
             '" style="color:inherit">' +
             esc(item.title) +
             "</a></h2>" +
+            (item.tagline
+              ? '<p class="solution-row-tagline">' + esc(item.tagline) + "</p>"
+              : "") +
             '<p class="solution-detail-desc">' +
             esc(item.description) +
             "</p>" +
+            (item.portfolioHeading
+              ? '<p class="solution-scope-label">' + esc(item.portfolioHeading) + "</p>"
+              : "") +
             '<ul class="editorial-list">' +
             scopeItems +
             "</ul>" +
+            (item.closing
+              ? '<p class="solution-closing-note">' + esc(item.closing) + "</p>"
+              : "") +
             "</div>" +
             '<div class="solution-card-actions">' +
             '<a class="btn btn-blue btn-sm" href="' +
@@ -748,8 +774,10 @@
     var titleEl = document.getElementById("sol-detail-title");
     var summaryEl = document.getElementById("sol-detail-summary");
     var descEl = document.getElementById("sol-detail-description");
+    var closingEl = document.getElementById("sol-detail-closing");
     var imgEl = document.getElementById("sol-detail-image");
     var blueprintEl = document.getElementById("sol-detail-blueprint");
+    var scopeHeadEl = document.getElementById("sol-detail-scope-heading");
     var scopeEl = document.getElementById("sol-detail-scope");
     var supportEl = document.getElementById("sol-detail-support");
     var sectorsEl = document.getElementById("sol-detail-sectors");
@@ -762,6 +790,16 @@
     if (titleEl) titleEl.textContent = item.title;
     if (summaryEl) summaryEl.textContent = item.summary;
     if (descEl) descEl.textContent = item.description;
+    if (closingEl) {
+      if (item.closing) {
+        closingEl.textContent = item.closing;
+        closingEl.hidden = false;
+      } else {
+        closingEl.textContent = "";
+        closingEl.hidden = true;
+      }
+    }
+    if (scopeHeadEl) scopeHeadEl.textContent = item.portfolioHeading || s.scopeHeading;
     if (imgEl && item.image) {
       imgEl.src = base + item.image;
       imgEl.alt = item.title;

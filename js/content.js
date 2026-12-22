@@ -98,7 +98,7 @@ window.NERA_CONTENT = {
         viewAllSolutions: "View All Solutions",
         viewAllIndustries: "Explore All Industries",
         requestQuote: "Coordinate an Inquiry",
-        inquireNow: "Inquire About This Area",
+        inquireNow: "Discuss Your Requirements",
         contactUs: "Contact Us"
       },
       home: {
@@ -179,11 +179,11 @@ window.NERA_CONTENT = {
         ],
         profileTitle: "Corporate Overview",
         profileRows: [
-          { label: "Company Name", value: "NERA Technical Solutions" },
-          { label: "Slogan", value: "Engineering a New Era" },
-          { label: "Base & Outlook", value: "Based in Syria — Regional Outlook" },
-          { label: "Core Focus", value: "Engineering, Commercial Representation & Integrated Solutions" },
-          { label: "Key Sectors", value: "Healthcare, Water, Alternative Power & Analytical" }
+          { icon: "building", label: "Company Name", value: "NERA Technical Solutions" },
+          { icon: "spark", label: "Slogan", value: "Engineering a New Era" },
+          { icon: "pin", label: "Base & Outlook", value: "Based in Syria — Regional Outlook" },
+          { icon: "layers", label: "Core Focus", value: "Engineering, Commercial Representation & Integrated Solutions" },
+          { icon: "grid", label: "Key Sectors", badges: ["Healthcare", "Water", "Alternative Power", "Analytical"] }
         ],
         mvEyebrow: "Purpose & Direction",
         mvTitle: "Mission & Vision",
@@ -314,18 +314,22 @@ window.NERA_CONTENT = {
             id: "medical-equipment",
             image: "assets/images/sol-medical.jpg",
             blueprint: "assets/blueprint-medical.svg?v=3",
-            shortTitle: "Medical Equipment & Instruments",
-            title: "Medical Equipment, Instruments & Tools",
+            shortTitle: "Healthcare & Surgical",
+            title: "Healthcare & Surgical Solutions",
+            tagline: "Advancing healthcare through reliable technology, surgical precision, and patient safety.",
             summary:
-              "Commercial representation and technical liaison for clinical, diagnostic, and hospital systems alongside precision medical instruments and tools.",
+              "Advancing healthcare through reliable technology, surgical precision, and patient safety.",
             description:
-              "We represent specialized manufacturers of medical systems, clinical hand instruments, and procedural tools — supporting hospitals, clinics, and diagnostic centers with accurate specification liaison and direct manufacturer coordination.",
+              "NERA provides specialized medical equipment, surgical instruments, and healthcare supplies tailored to the evolving needs of hospitals and healthcare establishments.",
+            portfolioHeading: "Our Product Portfolio",
             scope: [
-              "Diagnostic, patient monitoring, and hospital department systems",
-              "Precision surgical and procedural instruments",
-              "Examination tools, clinical accessories, and laboratory support systems",
-              "Manufacturer liaison for institutional healthcare requirements"
+              "Medical & Surgical Equipment",
+              "Surgical Instruments",
+              "Endoscopic & Laparoscopic Systems",
+              "Medical Consumables & Disposables"
             ],
+            closing:
+              "With engineering expertise and international technology partnerships, we deliver solutions that combine quality, reliability, and cost-effectiveness.",
             sectors: ["Healthcare", "Development & Infrastructure"]
           },
           {
@@ -333,18 +337,22 @@ window.NERA_CONTENT = {
             image: "assets/images/sol-water.jpg",
             blueprint: "assets/blueprint-water.svg?v=3",
             shortTitle: "Water Treatment",
-            title: "Water Treatment - Industrial & Other Applications",
+            title: "Water Treatment Solutions",
+            tagline: "Reliable water. Efficient processes. Sustainable resources.",
             summary:
-              "Commercial representation for industrial process water, filtration, and purification system manufacturers serving facilities and utilities.",
+              "Reliable water. Efficient processes. Sustainable resources.",
             description:
-              "We act as a technical intermediary for engineered water treatment technologies — connecting industrial plants, utilities, and commercial facilities with specialized manufacturers of filtration, reverse osmosis, and water conditioning systems.",
+              "NERA provides specialized water treatment technologies addressing the evolving requirements of water quality, operational efficiency, and sustainable water management across industrial, healthcare, commercial, and institutional sectors.",
+            portfolioHeading: "Our Solution Portfolio",
             scope: [
-              "Industrial filtration and reverse osmosis technologies",
-              "Process water conditioning and dosing systems",
-              "Commercial and utility water purification solutions",
-              "System components, membranes, and monitoring instrumentation"
+              "Industrial & Process Water Treatment",
+              "High-Purity Water Systems",
+              "Water Purification & Drinking Water Systems",
+              "Wastewater Treatment, Reuse & Recovery"
             ],
-            sectors: ["Water & Utilities", "Manufacturing & Industry", "Development & Infrastructure"]
+            closing:
+              "Through engineering expertise and international technology partnerships, we focus on delivering reliable, resource-efficient, and technically appropriate solutions, supported by lifecycle technical services.",
+            sectors: ["Water & Utilities", "Manufacturing & Industry", "Healthcare", "Development & Infrastructure"]
           },
           {
             id: "alternative-power",
@@ -362,25 +370,25 @@ window.NERA_CONTENT = {
               "Backup and continuity power solutions for critical facilities",
               "Off-grid and remote-site power configurations"
             ],
-            sectors: ["Energy & Petroleum", "Development & Infrastructure", "Healthcare", "Manufacturing & Industry"]
+            sectors: ["Energy & Power", "Development & Infrastructure", "Healthcare", "Manufacturing & Industry"]
           },
           {
             id: "analytical-testing",
             image: "assets/images/sol-analytical.jpg",
             blueprint: "assets/blueprint-analytical.svg?v=2",
             shortTitle: "Analytical & Testing",
-            title: "Analytical & Testing Equipment - Petroleum & Inorganic Materials",
+            title: "Analytical & Testing Equipment",
             summary:
-              "Technical representation for laboratory and field instrumentation manufacturers specializing in petroleum analysis and inorganic testing.",
+              "Technical representation for laboratory and field instrumentation manufacturers specializing in inorganic materials and chemical analysis.",
             description:
-              "We connect quality control laboratories and petroleum testing operations with specialized manufacturers of analytical instrumentation and inorganic materials testing equipment.",
+              "We connect quality control laboratories and industrial testing operations with specialized manufacturers of analytical instrumentation and inorganic materials testing equipment.",
             scope: [
-              "Petroleum, fuel, and lubricant testing instrumentation",
+              "Chemical composition and elemental analysis instrumentation",
               "Inorganic materials and chemical analysis systems",
               "Sample preparation and laboratory measurement devices",
               "Quality control and verification instruments for industrial labs"
             ],
-            sectors: ["Energy & Petroleum", "Manufacturing & Industry", "Water & Utilities"]
+            sectors: ["Energy & Power", "Manufacturing & Industry", "Water & Utilities"]
           }
         ]
       },
@@ -389,7 +397,7 @@ window.NERA_CONTENT = {
           { id: "healthcare", title: "Healthcare" },
           { id: "manufacturing", title: "Manufacturing & Industry" },
           { id: "water-utilities", title: "Water & Utilities" },
-          { id: "energy-petroleum", title: "Energy & Petroleum" },
+          { id: "energy", title: "Energy & Power" },
           { id: "development-infrastructure", title: "Development & Infrastructure" }
         ]
       },
@@ -451,7 +459,7 @@ window.NERA_CONTENT = {
       },
       footer: {
         tagline:
-          "Commercial representation and technical liaison across healthcare, water treatment, alternative power, industrial applications, and analytical testing.",
+          "Commercial representation and technical liaison across healthcare, water treatment, alternative power, and analytical testing.",
         companyHeading: "Company",
         solutionsHeading: "Solutions",
         contactHeading: "Contact & Language",
@@ -532,7 +540,7 @@ window.NERA_CONTENT = {
         viewAllSolutions: "عرض جميع الحلول",
         viewAllIndustries: "استكشف جميع القطاعات",
         requestQuote: "تنسيق استفسار تقني",
-        inquireNow: "استفسر عن هذا المجال",
+        inquireNow: "ناقش متطلباتك",
         contactUs: "تواصل معنا"
       },
       home: {
@@ -613,11 +621,11 @@ window.NERA_CONTENT = {
         ],
         profileTitle: "نبذة مؤسسية",
         profileRows: [
-          { label: "اسم الشركة", value: "NERA للحلول التقنية" },
-          { label: "الشعار", value: "هندسة عصر جديد (Engineering a New Era)" },
-          { label: "المقر والامتداد", value: "مقرها في سوريا — رؤية إقليمية" },
-          { label: "التركيز الأساسي", value: "الهندسة والتمثيل التجاري والحلول المتكاملة" },
-          { label: "القطاعات الرئيسية", value: "الرعاية الصحية، المياه، الطاقة البديلة، والتحليل الصناعي" }
+          { icon: "building", label: "اسم الشركة", value: "NERA للحلول التقنية" },
+          { icon: "spark", label: "الشعار", value: "هندسة عصر جديد (Engineering a New Era)" },
+          { icon: "pin", label: "المقر والامتداد", value: "مقرها في سوريا — رؤية إقليمية" },
+          { icon: "layers", label: "التركيز الأساسي", value: "الهندسة والتمثيل التجاري والحلول المتكاملة" },
+          { icon: "grid", label: "القطاعات الرئيسية", badges: ["الرعاية الصحية", "المياه", "الطاقة البديلة", "التحليل الصناعي"] }
         ],
         mvEyebrow: "التوجه والهدف",
         mvTitle: "الرسالة والرؤية",
@@ -748,18 +756,22 @@ window.NERA_CONTENT = {
             id: "medical-equipment",
             image: "assets/images/sol-medical.jpg",
             blueprint: "assets/blueprint-medical.svg?v=3",
-            shortTitle: "المعدات والأدوات الطبية",
-            title: "المعدات والأدوات والمستلزمات الطبية",
+            shortTitle: "الرعاية الصحية والجراحة",
+            title: "حلول الرعاية الصحية والجراحة",
+            tagline: "الارتقاء بالرعاية الصحية عبر التكنولوجيا الموثوقة والدقة الجراحية وسلامة المرضى.",
             summary:
-              "التمثيل التجاري والتنسيق الفني لمصنّعي الأنظمة السريرية والتشخيصية والأدوات والمستلزمات الطبية الدقيقة.",
+              "الارتقاء بالرعاية الصحية عبر التكنولوجيا الموثوقة والدقة الجراحية وسلامة المرضى.",
             description:
-              "نمثّل الشركات المصنّعة للأنظمة الطبية المتخصصة والأدوات السريرية والجراحية الدقيقة، ونسهّل التنسيق الفني المباشر بين المستشفيات ومراكز التشخيص والجهات المصنّعة.",
+              "توفّر NERA معدات طبية متخصصة وأدوات جراحية ومستلزمات رعاية صحية مصممة لتلبية الاحتياجات المتطورة للمستشفيات والمنشآت الصحية.",
+            portfolioHeading: "مجموعة منتجاتنا",
             scope: [
-              "أنظمة التشخيص ومراقبة المرضى وأقسام المستشفيات",
-              "الأدوات الجراحية والإجرائية الدقيقة",
-              "أدوات الفحص والمستلزمات السريرية والأنظمة المخبرية المساندة",
-              "التنسيق المباشر مع المصنّعين لمتطلبات القطاع الصحي"
+              "المعدات الطبية والجراحية",
+              "الأدوات الجراحية",
+              "أنظمة التنظير وجراحة المناظير",
+              "المستهلكات والمستلزمات الطبية ذات الاستخدام الواحد"
             ],
+            closing:
+              "بفضل الخبرة الهندسية والشراكات التكنولوجية الدولية، نقدّم حلولاً تجمع بين الجودة والموثوقية والجدوى الاقتصادية.",
             sectors: ["الرعاية الصحية", "التطوير والبنية التحتية"]
           },
           {
@@ -767,18 +779,22 @@ window.NERA_CONTENT = {
             image: "assets/images/sol-water.jpg",
             blueprint: "assets/blueprint-water.svg?v=3",
             shortTitle: "معالجة المياه",
-            title: "معالجة المياه — التطبيقات الصناعية والأخرى",
+            title: "حلول معالجة المياه",
+            tagline: "مياه موثوقة. عمليات فعالة. موارد مستدامة.",
             summary:
-              "التمثيل التجاري لمصنّعي أنظمة معالجة وترشيح وتنقية المياه الصناعية والتطبيقات التشغيلية للمرافق.",
+              "مياه موثوقة. عمليات فعالة. موارد مستدامة.",
             description:
-              "نعمل كوسيط وممثل تقني لتقنيات معالجة المياه الهندسية، ونربط المصانع والمرافق والمنشآت التجارية بالشركات المصنّعة لأنظمة الترشيح والتناضح العكسي وتهيئة المياه.",
+              "توفّر NERA تقنيات متخصصة لمعالجة المياه تلبي المتطلبات المتنامية لجودة المياه والكفاءة التشغيلية والإدارة المستدامة للمياه عبر القطاعات الصناعية والصحية والتجارية والمؤسسية.",
+            portfolioHeading: "محفظة حلولنا",
             scope: [
-              "تقنيات الترشيح الصناعي والتناضح العكسي",
-              "أنظمة معالجة وتهيئة مياه العمليات والجرعات",
-              "حلول تنقية المياه للمنشآت التجارية والمرافق",
-              "مكونات الأنظمة والأغشية وأجهزة مراقبة الجودة"
+              "معالجة المياه الصناعية ومياه العمليات",
+              "أنظمة المياه عالية النقاء",
+              "أنظمة تنقية المياه ومياه الشرب",
+              "معالجة مياه الصرف الصحي وإعادة استخدامها واسترجاعها"
             ],
-            sectors: ["المياه والمرافق", "التصنيع والصناعة", "التطوير والبنية التحتية"]
+            closing:
+              "من خلال الخبرة الهندسية والشراكات التكنولوجية الدولية، نركز على تقديم حلول موثوقة وموفرة للموارد ومناسبة فنياً، مدعومةً بخدمات تقنية طوال دورة التشغيل.",
+            sectors: ["المياه والمرافق", "التصنيع والصناعة", "الرعاية الصحية", "التطوير والبنية التحتية"]
           },
           {
             id: "alternative-power",
@@ -796,25 +812,25 @@ window.NERA_CONTENT = {
               "حلول الطاقة الاحتياطية واستمرارية التشغيل للمرافق الحيوية",
               "تكوينات الطاقة للمواقع البعيدة وخارج الشبكة"
             ],
-            sectors: ["الطاقة والبترول", "التطوير والبنية التحتية", "الرعاية الصحية", "التصنيع والصناعة"]
+            sectors: ["الطاقة", "التطوير والبنية التحتية", "الرعاية الصحية", "التصنيع والصناعة"]
           },
           {
             id: "analytical-testing",
             image: "assets/images/sol-analytical.jpg",
             blueprint: "assets/blueprint-analytical.svg?v=2",
             shortTitle: "التحليل والاختبار",
-            title: "معدات التحليل والاختبار — البترول والمواد غير العضوية",
+            title: "معدات التحليل والاختبار",
             summary:
-              "التمثيل التقني لمصنّعي أجهزة التحليل والاختبار المخبرية والميدانية لمنتجات البترول والمواد غير العضوية.",
+              "التمثيل التقني لمصنّعي أجهزة التحليل والاختبار المخبرية والميدانية للمواد غير العضوية والتحليل الكيميائي.",
             description:
-              "نربط مختبرات ضبط الجودة وعمليات فحص المنتجات البترولية بالشركات المصنّعة المتخصصة في أجهزة التحليل الدقيق ومعدات اختبار المواد غير العضوية.",
+              "نربط مختبرات ضبط الجودة وعمليات الاختبار الصناعي بالشركات المصنّعة المتخصصة في أجهزة التحليل الدقيق ومعدات اختبار المواد غير العضوية.",
             scope: [
-              "أجهزة اختبار البترول والوقود وزيوت التشحيم",
+              "أجهزة التحليل الكيميائي وتحليل العناصر",
               "أنظمة تحليل المواد غير العضوية والاختبارات الكيميائية",
               "أجهزة تحضير العينات والقياس المخبري الدقيق",
               "أدوات ضبط الجودة والتحقق للمختبرات الصناعية"
             ],
-            sectors: ["الطاقة والبترول", "التصنيع والصناعة", "المياه والمرافق"]
+            sectors: ["الطاقة", "التصنيع والصناعة", "المياه والمرافق"]
           }
         ]
       },
@@ -823,7 +839,7 @@ window.NERA_CONTENT = {
           { id: "healthcare", title: "الرعاية الصحية" },
           { id: "manufacturing", title: "التصنيع والصناعة" },
           { id: "water-utilities", title: "المياه والمرافق" },
-          { id: "energy-petroleum", title: "الطاقة والبترول" },
+          { id: "energy", title: "الطاقة" },
           { id: "development-infrastructure", title: "التطوير والبنية التحتية" }
         ]
       },
@@ -885,7 +901,7 @@ window.NERA_CONTENT = {
       },
       footer: {
         tagline:
-          "التمثيل التجاري والوساطة التقنية في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات الصناعية ومعدات التحليل والاختبار.",
+          "التمثيل التجاري والوساطة التقنية في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة ومعدات التحليل والاختبار.",
         companyHeading: "الشركة",
         solutionsHeading: "الحلول",
         contactHeading: "التواصل واللغة",
