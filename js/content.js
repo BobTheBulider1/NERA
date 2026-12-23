@@ -308,6 +308,7 @@ window.NERA_CONTENT = {
         ],
         sidebarTitle: "Discuss This Solution Area",
         sidebarNote: "Share a brief note regarding institutional inquiry coordination or manufacturer representation in this field.",
+        statusNote: "This business division is currently under development.",
         otherSolutionsTitle: "Explore Other Solutions",
         items: [
           {
@@ -377,17 +378,23 @@ window.NERA_CONTENT = {
             image: "assets/images/sol-analytical.jpg",
             blueprint: "assets/blueprint-analytical.svg?v=2",
             shortTitle: "Analytical & Testing",
-            title: "Analytical & Testing Equipment",
+            title: "Analytical & Industrial Testing Solutions",
+            tagline: "Precision in measurement. Confidence in quality.",
             summary:
-              "Technical representation for laboratory and field instrumentation manufacturers specializing in inorganic materials and chemical analysis.",
+              "Precision in measurement. Confidence in quality.",
             description:
-              "We connect quality control laboratories and industrial testing operations with specialized manufacturers of analytical instrumentation and inorganic materials testing equipment.",
+              "NERA is exploring advanced analytical and testing technologies that support quality assurance, industrial performance, and reliable technical decision-making across industrial, scientific, and institutional sectors.",
+            portfolioHeading: "Areas of Focus",
             scope: [
-              "Chemical composition and elemental analysis instrumentation",
-              "Inorganic materials and chemical analysis systems",
-              "Sample preparation and laboratory measurement devices",
-              "Quality control and verification instruments for industrial labs"
+              "Analytical Instrumentation",
+              "Materials & Industrial Testing",
+              "Petroleum & Fuel Analysis",
+              "Quality Control & Laboratory Systems",
+              "Metrology & Calibration Technologies"
             ],
+            closing:
+              "Through specialized technical collaboration and international technology partnerships, we aim to introduce reliable and commercially viable solutions aligned with evolving market requirements.",
+            ctaLabel: "Explore Partnership Opportunities",
             sectors: ["Energy & Power", "Manufacturing & Industry", "Water & Utilities"]
           }
         ]
@@ -750,6 +757,7 @@ window.NERA_CONTENT = {
         ],
         sidebarTitle: "ناقش هذا المجال التقني",
         sidebarNote: "شاركنا ملاحظة موجزة حول تنسيق استفسار مؤسسي أو فرص التمثيل التجاري في هذا المجال.",
+        statusNote: "هذا القسم قيد التطوير حالياً.",
         otherSolutionsTitle: "استكشف مجالات أخرى",
         items: [
           {
@@ -819,17 +827,23 @@ window.NERA_CONTENT = {
             image: "assets/images/sol-analytical.jpg",
             blueprint: "assets/blueprint-analytical.svg?v=2",
             shortTitle: "التحليل والاختبار",
-            title: "معدات التحليل والاختبار",
+            title: "حلول التحليل والاختبار الصناعي",
+            tagline: "دقة في القياس. ثقة في الجودة.",
             summary:
-              "التمثيل التقني لمصنّعي أجهزة التحليل والاختبار المخبرية والميدانية للمواد غير العضوية والتحليل الكيميائي.",
+              "دقة في القياس. ثقة في الجودة.",
             description:
-              "نربط مختبرات ضبط الجودة وعمليات الاختبار الصناعي بالشركات المصنّعة المتخصصة في أجهزة التحليل الدقيق ومعدات اختبار المواد غير العضوية.",
+              "تستكشف NERA تقنيات متقدمة للتحليل والاختبار تدعم ضمان الجودة والأداء الصناعي واتخاذ القرارات الفنية الموثوقة عبر القطاعات الصناعية والعلمية والمؤسسية.",
+            portfolioHeading: "مجالات التركيز",
             scope: [
-              "أجهزة التحليل الكيميائي وتحليل العناصر",
-              "أنظمة تحليل المواد غير العضوية والاختبارات الكيميائية",
-              "أجهزة تحضير العينات والقياس المخبري الدقيق",
-              "أدوات ضبط الجودة والتحقق للمختبرات الصناعية"
+              "أجهزة التحليل الدقيق",
+              "اختبار المواد والاختبارات الصناعية",
+              "تحليل البترول والوقود",
+              "أنظمة ضبط الجودة والمختبرات",
+              "تقنيات المترولوجيا والمعايرة"
             ],
+            closing:
+              "من خلال التعاون التقني المتخصص والشراكات التكنولوجية الدولية، نسعى إلى تقديم حلول موثوقة ومجدية تجارياً تتماشى مع متطلبات السوق المتجددة.",
+            ctaLabel: "استكشف فرص الشراكة",
             sectors: ["الطاقة", "التصنيع والصناعة", "المياه والمرافق"]
           }
         ]

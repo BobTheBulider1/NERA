@@ -712,6 +712,9 @@
             (item.closing
               ? '<p class="solution-closing-note">' + esc(item.closing) + "</p>"
               : "") +
+            (item.statusNote || s.statusNote
+              ? '<p class="solution-status-note">' + esc(item.statusNote || s.statusNote) + "</p>"
+              : "") +
             "</div>" +
             '<div class="solution-card-actions">' +
             '<a class="btn btn-blue btn-sm" href="' +
@@ -724,7 +727,7 @@
             '<a class="btn btn-green btn-sm" href="' +
             esc(rfqHref) +
             '"><span>' +
-            esc(loc.common.inquireNow) +
+            esc(item.ctaLabel || loc.common.inquireNow) +
             "</span>" +
             ARROW_ICON +
             "</a>" +
@@ -753,6 +756,7 @@
     var summaryEl = document.getElementById("sol-detail-summary");
     var descEl = document.getElementById("sol-detail-description");
     var closingEl = document.getElementById("sol-detail-closing");
+    var statusEl = document.getElementById("sol-detail-status");
     var imgEl = document.getElementById("sol-detail-image");
     var blueprintEl = document.getElementById("sol-detail-blueprint");
     var scopeHeadEl = document.getElementById("sol-detail-scope-heading");
@@ -777,6 +781,16 @@
         closingEl.hidden = true;
       }
     }
+    if (statusEl) {
+      var devNote = item.statusNote || s.statusNote;
+      if (devNote) {
+        statusEl.textContent = devNote;
+        statusEl.hidden = false;
+      } else {
+        statusEl.textContent = "";
+        statusEl.hidden = true;
+      }
+    }
     if (scopeHeadEl) scopeHeadEl.textContent = item.portfolioHeading || s.scopeHeading;
     if (imgEl && item.image) {
       imgEl.src = base + item.image;
@@ -786,8 +800,14 @@
       blueprintEl.src = base + (item.blueprint || "assets/hero-blueprint.svg");
       blueprintEl.alt = item.title;
     }
-    if (heroRfq) heroRfq.setAttribute("href", rfqHref);
-    if (sideRfq) sideRfq.setAttribute("href", rfqHref);
+    if (heroRfq) {
+      heroRfq.setAttribute("href", rfqHref);
+      heroRfq.textContent = item.ctaLabel || loc.common.requestQuote;
+    }
+    if (sideRfq) {
+      sideRfq.setAttribute("href", rfqHref);
+      sideRfq.textContent = item.ctaLabel || loc.common.inquireNow;
+    }
 
     if (scopeEl) {
       scopeEl.innerHTML = item.scope
