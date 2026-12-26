@@ -15,6 +15,11 @@
   var VALID_VIEWS = ["home", "about", "solutions", "solution-detail", "contact"];
   var base = document.body.getAttribute("data-base") || "";
   var activeLocale = resolveInitialLocale();
+  var FONT_SCALE_MIN = 0.85;
+  var FONT_SCALE_MAX = 1.25;
+  var FONT_SCALE_STEP = 0.05;
+  var activeFontScale = resolveInitialFontScale();
+  var activeTheme = resolveInitialTheme();
   var activeView = "home";
   var activeAnchor = "";
   var activeSolutionId = "";
@@ -26,6 +31,216 @@
 
   var ARROW_ICON =
     '<svg class="icon-arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11 5.5 4.5 4.5L11 14.5"/></svg>';
+
+  function resolveInitialFontScale() {
+    try {
+      var raw = parseFloat(window.localStorage.getItem("nera_font_scale"));
+      if (!isNaN(raw) && raw >= FONT_SCALE_MIN && raw <= FONT_SCALE_MAX) {
+        return Math.round(raw * 100) / 100;
+      }
+    } catch (_) {}
+    return 1;
+  }
+
+  function resolveInitialTheme() {
+    try {
+      var stored = window.localStorage.getItem("nera_theme");
+      if (stored === "dark" || stored === "light") return stored;
+    } catch (_) {}
+    return "light";
+  }
+
+  function applyTheme(theme) {
+    activeTheme = theme === "dark" ? "dark" : "light";
+    if (activeTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    try {
+      window.localStorage.setItem("nera_theme", activeTheme);
+    } catch (_) {}
+
+    var headerLogo = document.querySelector(".brand-logo");
+    if (headerLogo) {
+      headerLogo.src = base + (activeTheme === "dark" ? "assets/nera-logo-light.svg" : "assets/nera-logo-horizontal.svg");
+    }
+
+    var widget = document.getElementById("a11y-widget");
+    if (widget) {
+      var toggle = widget.querySelector('[data-a11y-action="theme"]');
+      if (toggle) toggle.setAttribute("aria-pressed", String(activeTheme === "dark"));
+    }
+    syncA11yResetState();
+  }
+
+  function syncA11yResetState() {
+    var resetAllBtn = document.querySelector('#a11y-widget [data-a11y-action="reset-all"]');
+    if (resetAllBtn) {
+      resetAllBtn.hidden = activeFontScale === 1 && activeTheme === "light";
+    }
+  }
+
+  function applyFontScale(scale) {
+    var clamped = Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, Math.round(scale * 100) / 100));
+    activeFontScale = clamped;
+    document.documentElement.style.setProperty("--font-scale", String(clamped));
+    try {
+      window.localStorage.setItem("nera_font_scale", String(clamped));
+    } catch (_) {}
+
+    var widget = document.getElementById("a11y-widget");
+    if (widget) {
+      var pct = Math.round(clamped * 100) + "%";
+      var resetBtn = widget.querySelector('[data-font-action="reset"]');
+      var downBtn = widget.querySelector('[data-font-action="down"]');
+      var upBtn = widget.querySelector('[data-font-action="up"]');
+      if (resetBtn) {
+        resetBtn.textContent = pct;
+        resetBtn.classList.toggle("is-modified", clamped !== 1);
+      }
+      if (downBtn) downBtn.disabled = clamped <= FONT_SCALE_MIN + 0.001;
+      if (upBtn) upBtn.disabled = clamped >= FONT_SCALE_MAX - 0.001;
+    }
+    syncA11yResetState();
+  }
+
+  function renderFontSizeDock(loc) {
+    var widget = document.getElementById("a11y-widget");
+    var wasOpen = false;
+    if (!widget) {
+      widget = document.createElement("div");
+      widget.id = "a11y-widget";
+      widget.className = "a11y-widget";
+      widget.setAttribute("dir", "ltr");
+      document.body.appendChild(widget);
+    } else {
+      var oldPanel = widget.querySelector(".a11y-panel");
+      wasOpen = Boolean(oldPanel && !oldPanel.hidden);
+    }
+
+    var labels = (loc.common && loc.common.fontDock) || {};
+    var personIcon =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+      '<circle cx="12" cy="4.6" r="2.1"/>' +
+      '<path d="M4.2 8.9c0-.65.53-1.15 1.18-1.12 2.42.16 4.42.24 6.62.24s4.2-.08 6.62-.24c.65-.03 1.18.47 1.18 1.12 0 .56-.4 1.03-.96 1.12l-4.24.64v3.4l2.06 5.45c.22.58-.08 1.24-.66 1.45-.58.21-1.22-.09-1.44-.67L12.7 15.6h-1.4l-1.86 4.75c-.22.58-.86.88-1.44.67-.58-.21-.88-.87-.66-1.45l2.06-5.45v-3.4L5.16 10.02c-.56-.09-.96-.56-.96-1.12Z"/>' +
+      "</svg>";
+
+    widget.innerHTML =
+      '<div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="' +
+      esc(labels.title || "Display Settings") +
+      '"' +
+      (wasOpen ? "" : " hidden") +
+      ">" +
+      '<div class="a11y-panel-head">' +
+      '<span class="a11y-panel-title">' +
+      esc(labels.title || "Display Settings") +
+      "</span>" +
+      '<button type="button" class="a11y-panel-close" data-a11y-action="close" aria-label="' +
+      esc(labels.close || "Close") +
+      '">' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+      "</button>" +
+      "</div>" +
+      '<div class="a11y-row">' +
+      '<span class="a11y-row-label">' +
+      esc(labels.textSize || "Text Size") +
+      "</span>" +
+      '<div class="a11y-font-controls">' +
+      '<button type="button" class="font-dock-btn" data-font-action="down" aria-label="' +
+      esc(labels.decrease || "Decrease text size") +
+      '" title="' +
+      esc(labels.decrease || "Decrease text size") +
+      '">A-</button>' +
+      '<button type="button" class="font-dock-val" data-font-action="reset" aria-label="' +
+      esc(labels.reset || "Reset text size") +
+      '" title="' +
+      esc(labels.reset || "Reset text size") +
+      '"></button>' +
+      '<button type="button" class="font-dock-btn" data-font-action="up" aria-label="' +
+      esc(labels.increase || "Increase text size") +
+      '" title="' +
+      esc(labels.increase || "Increase text size") +
+      '">A+</button>' +
+      "</div>" +
+      "</div>" +
+      '<div class="a11y-row">' +
+      '<span class="a11y-row-label">' +
+      esc(labels.darkTheme || "Dark Theme") +
+      "</span>" +
+      '<button type="button" class="a11y-theme-switch" data-a11y-action="theme" aria-pressed="' +
+      String(activeTheme === "dark") +
+      '" aria-label="' +
+      esc(labels.darkTheme || "Dark Theme") +
+      '">' +
+      '<span class="a11y-switch-track"><span class="a11y-switch-thumb"></span></span>' +
+      "</button>" +
+      "</div>" +
+      '<button type="button" class="a11y-reset-all" data-a11y-action="reset-all" hidden>' +
+      esc(labels.resetAll || "Reset All") +
+      "</button>" +
+      "</div>" +
+      '<button type="button" class="a11y-fab" id="a11y-fab" aria-haspopup="dialog" aria-expanded="' +
+      String(wasOpen) +
+      '" aria-controls="a11y-panel" aria-label="' +
+      esc(labels.label || "Display settings") +
+      '" title="' +
+      esc(labels.label || "Display settings") +
+      '">' +
+      personIcon +
+      "</button>";
+
+    if (!widget.dataset.bound) {
+      widget.dataset.bound = "1";
+      widget.addEventListener("click", function (e) {
+        var fab = document.getElementById("a11y-fab");
+        var panel = document.getElementById("a11y-panel");
+        var fontBtn = e.target.closest && e.target.closest("[data-font-action]");
+        if (fontBtn) {
+          var fAct = fontBtn.getAttribute("data-font-action");
+          if (fAct === "down") applyFontScale(activeFontScale - FONT_SCALE_STEP);
+          else if (fAct === "up") applyFontScale(activeFontScale + FONT_SCALE_STEP);
+          else if (fAct === "reset") applyFontScale(1);
+          return;
+        }
+
+        var actBtn = e.target.closest && e.target.closest("[data-a11y-action]");
+        if (actBtn) {
+          var act = actBtn.getAttribute("data-a11y-action");
+          if (act === "close" && panel && fab) {
+            panel.hidden = true;
+            fab.setAttribute("aria-expanded", "false");
+          } else if (act === "theme") {
+            applyTheme(activeTheme === "dark" ? "light" : "dark");
+          } else if (act === "reset-all") {
+            applyFontScale(1);
+            applyTheme("light");
+          }
+          return;
+        }
+
+        if (e.target.closest && e.target.closest("#a11y-fab") && panel && fab) {
+          var nextOpen = panel.hidden;
+          panel.hidden = !nextOpen;
+          fab.setAttribute("aria-expanded", String(nextOpen));
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        var panel = document.getElementById("a11y-panel");
+        var fab = document.getElementById("a11y-fab");
+        var curWidget = document.getElementById("a11y-widget");
+        if (!panel || panel.hidden || !curWidget) return;
+        if (!curWidget.contains(e.target)) {
+          panel.hidden = true;
+          if (fab) fab.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    applyFontScale(activeFontScale);
+    applyTheme(activeTheme);
+  }
 
   function isEnabledLocale(code) {
     return enabledLocales.indexOf(code) !== -1 && Boolean(data.locales[code]);
@@ -230,7 +445,7 @@
         esc(site.brandName) +
         '">' +
         '<img class="brand-logo" src="' +
-        esc(base + "assets/nera-logo-horizontal.svg") +
+        esc(base + (activeTheme === "dark" ? "assets/nera-logo-light.svg" : "assets/nera-logo-horizontal.svg")) +
         '" alt="' +
         esc(loc.seo.logoAlt) +
         '" width="175" height="38">' +
@@ -430,6 +645,8 @@
       bindLangButtons(footerHost);
       setupPrivacyModal();
     }
+
+    renderFontSizeDock(loc);
   }
 
   /* ========================================================================
@@ -578,32 +795,24 @@
         .join("");
     }
 
-    var stepsGrid = document.getElementById("about-process-grid");
-    if (stepsGrid) {
-      stepsGrid.innerHTML = a.steps
-        .map(function (st) {
+    var approachList = document.getElementById("about-approach-paragraphs");
+    if (approachList && a.approachParagraphs) {
+      approachList.innerHTML = a.approachParagraphs
+        .map(function (entry) {
+          var item = typeof entry === "string" ? { text: entry } : entry;
+          var idAttr = item.id ? ' id="' + esc(item.id) + '"' : "";
+          var headingHtml = item.heading
+            ? '<h3 class="approach-sublabel">' + esc(item.heading) + "</h3>"
+            : "";
           return (
-            '<article class="process-step">' +
-            '<div class="process-num">' +
-            esc(st.num) +
-            "</div>" +
-            "<h3>" +
-            esc(st.title) +
-            "</h3>" +
+            '<div class="approach-item"' +
+            idAttr +
+            ">" +
+            headingHtml +
             "<p>" +
-            esc(st.text) +
-            "</p>" +
-            "</article>"
+            esc(item.text) +
+            "</p></div>"
           );
-        })
-        .join("");
-    }
-
-    var qualityPoints = document.getElementById("about-quality-points");
-    if (qualityPoints && a.quality && a.quality.points) {
-      qualityPoints.innerHTML = a.quality.points
-        .map(function (pt) {
-          return "<li>" + esc(pt) + "</li>";
         })
         .join("");
     }
@@ -1274,6 +1483,12 @@
     if (e.key === "Escape") {
       var modal = document.getElementById("privacy-modal");
       if (modal && !modal.hidden) modal.hidden = true;
+      var a11yPanel = document.getElementById("a11y-panel");
+      var a11yFab = document.getElementById("a11y-fab");
+      if (a11yPanel && !a11yPanel.hidden) {
+        a11yPanel.hidden = true;
+        if (a11yFab) a11yFab.setAttribute("aria-expanded", "false");
+      }
       setMegaMenuOpen("");
     }
   });

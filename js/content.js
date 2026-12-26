@@ -86,8 +86,7 @@ window.NERA_CONTENT = {
             { anchor: "who-title", label: "Who We Are" },
             { anchor: "mv-title", label: "Mission & Vision" },
             { anchor: "values-title", label: "Our Core Values" },
-            { anchor: "expertise-title", label: "Our Approach" },
-            { anchor: "quality-title", label: "Quality & Regulatory Alignment" },
+            { anchor: "expertise-title", label: "Our Approach & Quality Alignment" },
             { anchor: "partnerships-title", label: "Regional Reach & Partnerships" }
           ],
           menuLabel: "Toggle navigation menu",
@@ -99,7 +98,18 @@ window.NERA_CONTENT = {
         viewAllIndustries: "Explore All Industries",
         requestQuote: "Coordinate an Inquiry",
         inquireNow: "Discuss Your Requirements",
-        contactUs: "Contact Us"
+        contactUs: "Contact Us",
+        fontDock: {
+          label: "Accessibility Adjustments",
+          title: "Accessibility Adjustments",
+          textSize: "Text Size",
+          decrease: "Decrease text size",
+          reset: "Reset text size to 100%",
+          increase: "Increase text size",
+          darkTheme: "Dark Theme",
+          resetAll: "Reset All",
+          close: "Close settings"
+        }
       },
       home: {
         eyebrow: "NERA TECHNICAL SOLUTIONS",
@@ -135,28 +145,22 @@ window.NERA_CONTENT = {
           "Four specialized technical areas in which NERA provides commercial representation and technical coordination.",
         whyEyebrow: "Why NERA",
         whyTitle: "Why Work with NERA",
-        whySubtitle:
-          "A focused representation model built on technical clarity, transparency, and accountable liaison.",
+        whySubtitle: "",
         whyItems: [
           {
             num: "01",
-            title: "Pure Representation Focus",
-            text: "We focus exclusively on commercial agency and technical liaison — never competing with the manufacturers we represent."
+            title: "Technical & Commercial Expertise",
+            text: "Combining engineering knowledge with extensive technical marketing experience to understand customer requirements and identify suitable technologies."
           },
           {
             num: "02",
-            title: "Four Defined Sectors",
-            text: "Concentrated sector understanding across healthcare, water treatment, alternative power, and analytical testing."
+            title: "Customer-Centered Solutions",
+            text: "Focusing on quality, affordability, and operational requirements to deliver solutions that are both commercially and technically appropriate."
           },
           {
             num: "03",
-            title: "Structured Technical Liaison",
-            text: "Clear specification exchange, organized documentation, and direct coordination between clients and principals."
-          },
-          {
-            num: "04",
-            title: "Partnership Readiness",
-            text: "Equipped to represent international technology providers and support institutional procurement teams."
+            title: "Long-Term Partnerships",
+            text: "Building sustainable relationships with customers, manufacturers, and technology providers grounded in reliability, transparency, and mutual value."
           }
         ],
         ctaEyebrow: "Start a Conversation",
@@ -170,19 +174,20 @@ window.NERA_CONTENT = {
         eyebrow: "NERA Technical Solutions",
         title: "Engineering a New Era",
         subtitle:
-          "Specializing in advanced equipment and integrated solutions for healthcare, water treatment, alternative power, and industrial analytical applications.",
-        whoEyebrow: "Who We Are",
-        whoTitle: "NERA Technical Solutions — Engineering a New Era",
+          "Connecting global innovation with local needs through advanced technical solutions that enhance human well-being, drive industrial progress, and preserve natural resources.",
+        whoEyebrow: "About NERA",
+        whoTitle: "Who We Are",
         whoParagraphs: [
-          "NERA Technical Solutions is an engineering and technology company specializing in advanced equipment and integrated solutions for healthcare, water treatment, alternative power, and industrial analytical applications.",
-          "Based in Syria with a regional outlook, NERA connects local market needs with international manufacturers and technology providers, fostering commercial representation, technical collaboration, and institutional partnerships."
+          "NERA Technical Solutions is a technology-oriented company based in Syria with a regional outlook, specializing in equipment supply and technical marketing across healthcare, water treatment, alternative power, and industrial analytical applications.",
+          "With engineering knowledge and extensive experience in technical marketing and commercial development, NERA bridges local market requirements with international manufacturers and technology providers.",
+          "Our approach focuses on identifying suitable technologies, building reliable commercial partnerships, and delivering solutions that deliver quality, efficiency, and customer value."
         ],
         profileTitle: "Corporate Overview",
         profileRows: [
           { label: "Company Name", value: "NERA Technical Solutions" },
           { label: "Slogan", value: "Engineering a New Era" },
           { label: "Base & Outlook", value: "Based in Syria — Regional Outlook" },
-          { label: "Core Focus", value: "Engineering, Commercial Representation & Integrated Solutions" },
+          { label: "Core Focus", value: "Equipment Supply, Technical Marketing & Representation" },
           { label: "Key Sectors", value: "Healthcare, Water, Alternative Power & Analytical" }
         ],
         mvEyebrow: "Purpose & Direction",
@@ -204,66 +209,41 @@ window.NERA_CONTENT = {
         valuesItems: [
           {
             num: "01",
-            title: "Operational Safety First",
-            text: "Uncompromising commitment to clinical safety, system reliability, and dependable engineering performance across healthcare, water, energy, and laboratory environments."
+            title: "Integrity",
+            text: "Conducting business with honesty, transparency, and accountability."
           },
           {
             num: "02",
-            title: "Engineering & Scientific Integrity",
-            text: "Evidence-based technology selection driven by application data, transparent technical specifications, and honest professional guidance."
+            title: "Professionalism",
+            text: "Maintaining responsible, dependable business practices."
           },
           {
             num: "03",
-            title: "Quality Excellence",
-            text: "Representing specialized manufacturers dedicated to strict international standards, verified traceability, and consistent operational quality."
+            title: "Customer Commitment",
+            text: "Understanding customer needs and prioritizing long-term value."
           },
           {
             num: "04",
-            title: "Sustainable Innovation",
-            text: "Advancing healthcare, water stewardship, clean power, and analytical capabilities through future-ready engineering and lasting collaboration."
+            title: "Continuous Improvement",
+            text: "Embracing learning, innovation, and evolving technologies."
           }
         ],
-        expertiseEyebrow: "Our Approach",
-        expertiseTitle: "Beyond Conventional Equipment Trading",
-        expertiseSubtitle:
-          "We go beyond conventional equipment trading by combining engineering expertise with appropriate technology selection and application-oriented solutions. From system integration and commissioning to training and after-sales support, our approach emphasizes operational reliability, resource efficiency, and long-term customer value.",
-        steps: [
+        expertiseEyebrow: "Methodology",
+        expertiseTitle: "Our Approach",
+        expertiseLead:
+          "We go beyond conventional equipment trading by combining technical knowledge, market insight, and careful technology selection.",
+        expertiseBody:
+          "Our approach begins with understanding customer requirements, identifying appropriate technologies, and coordinating with qualified manufacturers and specialized partners.",
+        approachParagraphs: [
           {
-            num: "01",
-            title: "Technology Selection",
-            text: "Matching operational requirements with appropriate engineering technologies and trusted international manufacturers."
+            text: "We focus on delivering commercially viable solutions while providing appropriate technical and after-sales support tailored to customer needs."
           },
           {
-            num: "02",
-            title: "System Integration",
-            text: "Designing application-oriented configurations tailored to clinical, utility, power, and industrial environments."
-          },
-          {
-            num: "03",
-            title: "Commissioning & Training",
-            text: "Supporting structured deployment, startup verification, and practical technical training for local teams."
-          },
-          {
-            num: "04",
-            title: "After-Sales Support",
-            text: "Delivering responsive application support and ongoing service coordination focused on long-term reliability."
+            id: "quality-title",
+            heading: "Quality & Regulatory Alignment",
+            text: "We prioritize equipment and technologies that meet applicable quality, safety, and regulatory requirements, focusing especially on reliability, operational efficiency, and manufacturer support."
           }
         ],
-        quality: {
-          eyebrow: "Standards & Compliance",
-          title: "Quality & Regulatory Alignment",
-          lead:
-            "Across medical facilities, water treatment utilities, power installations, and analytical laboratories, equipment reliability depends on verified quality standards.",
-          body:
-            "NERA partners exclusively with established international manufacturers whose systems are engineered and tested under strict quality management systems and applicable international regulatory frameworks—supporting full documentation traceability, safety, and dependable lifecycle performance.",
-          listTitle: "Standards & Technical Governance",
-          points: [
-            "Manufacturer vetting aligned with internationally recognized quality management benchmarks",
-            "Sector-specific conformity verification across healthcare, environmental, energy, and testing domains",
-            "Structured technical dossiers, calibration documentation, and specification traceability",
-            "Coordinated commissioning, user training, and responsive after-sales support"
-          ]
-        },
         partnerships: {
           eyebrow: "Regional Network",
           title: "Syria & Regional Partnerships",
@@ -535,8 +515,7 @@ window.NERA_CONTENT = {
             { anchor: "who-title", label: "من نحن" },
             { anchor: "mv-title", label: "الرسالة والرؤية" },
             { anchor: "values-title", label: "قيمنا الأساسية" },
-            { anchor: "expertise-title", label: "نهجنا" },
-            { anchor: "quality-title", label: "الجودة والامتثال" },
+            { anchor: "expertise-title", label: "نهجنا والالتزام بالجودة" },
             { anchor: "partnerships-title", label: "الامتداد الإقليمي والشراكات" }
           ],
           menuLabel: "فتح أو إغلاق قائمة التنقل",
@@ -548,7 +527,18 @@ window.NERA_CONTENT = {
         viewAllIndustries: "استكشف جميع القطاعات",
         requestQuote: "تنسيق استفسار تقني",
         inquireNow: "ناقش متطلباتك",
-        contactUs: "تواصل معنا"
+        contactUs: "تواصل معنا",
+        fontDock: {
+          label: "تعديلات إمكانية الوصول",
+          title: "تعديلات إمكانية الوصول",
+          textSize: "حجم الخط",
+          decrease: "تصغير حجم الخط",
+          reset: "إعادة حجم الخط إلى 100%",
+          increase: "تكبير حجم الخط",
+          darkTheme: "الوضع الداكن",
+          resetAll: "إعادة تعيين الكل",
+          close: "إغلاق الإعدادات"
+        }
       },
       home: {
         eyebrow: "NERA للحلول التقنية",
@@ -584,28 +574,22 @@ window.NERA_CONTENT = {
           "أربعة مجالات تقنية متخصصة تقدّم فيها NERA خدمات التمثيل التجاري والتنسيق الفني.",
         whyEyebrow: "لماذا NERA",
         whyTitle: "لماذا العمل مع NERA",
-        whySubtitle:
-          "نموذج تمثيل تجاري مركّز يرتكز على الوضوح الفني والشفافية والتنسيق المسؤول.",
+        whySubtitle: "",
         whyItems: [
           {
             num: "01",
-            title: "تركيز خالص على التمثيل",
-            text: "نتفرغ بالكامل للوكالة التجارية والتنسيق الفني ولا ننافس الشركات المصنّعة التي نمثّلها."
+            title: "الخبرة التقنية والتجارية",
+            text: "الجمع بين المعرفة الهندسية والخبرة الواسعة في التسويق التقني لفهم متطلبات العملاء وتحديد التقنيات المناسبة."
           },
           {
             num: "02",
-            title: "أربعة مجالات واضحة",
-            text: "فهم قطاعي مركّز يشمل الرعاية الصحية ومعالجة المياه والطاقة البديلة والتحليل والاختبار."
+            title: "حلول متمحورة حول العميل",
+            text: "التركيز على الجودة والتكلفة المناسبة والمتطلبات التشغيلية لتقديم حلول ملائمة فنياً وتجارياً."
           },
           {
             num: "03",
-            title: "تنسيق فني منظم",
-            text: "تبادل واضح للمواصفات وتوثيق مرتب وتواصل مباشر بين العملاء والجهات المصنّعة."
-          },
-          {
-            num: "04",
-            title: "جاهزية لشراكات الوكالة",
-            text: "مهيّأون لتمثيل الشركات التكنولوجية العالمية ودعم فرق المشتريات والمشاريع المؤسسية."
+            title: "شراكات طويلة الأمد",
+            text: "بناء علاقات مستدامة مع العملاء والشركات المصنّعة ومزوّدي التكنولوجيا قائمة على الموثوقية والشفافية والقيمة المتبادلة."
           }
         ],
         ctaEyebrow: "ابدأ التواصل",
@@ -619,19 +603,20 @@ window.NERA_CONTENT = {
         eyebrow: "NERA للحلول التقنية",
         title: "هندسة عصر جديد",
         subtitle:
-          "متخصصون في المعدات المتقدمة والحلول المتكاملة لقطاعات الرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات التحليلية الصناعية.",
-        whoEyebrow: "من نحن",
-        whoTitle: "NERA للحلول التقنية — هندسة عصر جديد",
+          "نربط الابتكار العالمي بالاحتياجات المحلية عبر حلول تقنية متقدمة تعزّز رفاه الإنسان وتدفع التقدم الصناعي وتصون الموارد الطبيعية.",
+        whoEyebrow: "عن NERA",
+        whoTitle: "من نحن",
         whoParagraphs: [
-          "NERA للحلول التقنية هي شركة هندسية وتكنولوجية متخصصة في المعدات المتقدمة والحلول المتكاملة للرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات التحليلية الصناعية.",
-          "انطلاقاً من سوريا وبنظرة إقليمية شاملة، تربط NERA احتياجات السوق المحلية بالشركات المصنّعة ومزوّدي التكنولوجيا العالميين، مما يعزّز التمثيل التجاري والتعاون التقني والشراكات المؤسسية."
+          "NERA للحلول التقنية هي شركة ذات توجه تكنولوجي مقرها في سوريا مع رؤية إقليمية، متخصصة في توريد المعدات والتسويق التقني في مجالات الرعاية الصحية ومعالجة المياه والطاقة البديلة والتطبيقات التحليلية الصناعية.",
+          "من خلال المعرفة الهندسية والخبرة الواسعة في التسويق التقني وتطوير الأعمال، تربط NERA متطلبات السوق المحلية بالشركات المصنّعة ومزوّدي التكنولوجيا العالميين.",
+          "يركز نهجنا على اختيار التقنيات المناسبة، وبناء شراكات تجارية موثوقة، وتقديم حلول تحقق الجودة والكفاءة والقيمة المستدامة للعملاء."
         ],
         profileTitle: "نبذة مؤسسية",
         profileRows: [
           { label: "اسم الشركة", value: "NERA للحلول التقنية" },
           { label: "الشعار", value: "هندسة عصر جديد (Engineering a New Era)" },
           { label: "المقر والامتداد", value: "مقرها في سوريا — رؤية إقليمية" },
-          { label: "التركيز الأساسي", value: "الهندسة والتمثيل التجاري والحلول المتكاملة" },
+          { label: "التركيز الأساسي", value: "توريد المعدات والتسويق التقني والتمثيل التجاري" },
           { label: "القطاعات الرئيسية", value: "الرعاية الصحية، المياه، الطاقة البديلة، والتحليل الصناعي" }
         ],
         mvEyebrow: "التوجه والهدف",
@@ -653,66 +638,41 @@ window.NERA_CONTENT = {
         valuesItems: [
           {
             num: "01",
-            title: "السلامة والموثوقية التشغيلية أولاً",
-            text: "التزام راسخ بالسلامة السريرية وموثوقية الأنظمة والأداء الهندسي الدقيق في بيئات الرعاية الصحية والمياه والطاقة والمختبرات."
+            title: "النزاهة",
+            text: "إدارة الأعمال بصدق وشفافية ومسؤولية كاملة."
           },
           {
             num: "02",
-            title: "النزاهة الهندسية والعلمية",
-            text: "اختيار التكنولوجيا استناداً إلى المعطيات الفنية الفعلية، ووضوح المواصفات، والاستشارة التقنية الموضوعية والنزيهة."
+            title: "الاحترافية",
+            text: "الالتزام بممارسات عمل مسؤولة وموثوقة في جميع التعاملات."
           },
           {
             num: "03",
-            title: "التميّز في الجودة",
-            text: "تمثيل شركات مصنّعة متخصصة تلتزم بالمعايير الدولية الصارمة وإمكانية التتبع وجودة الأداء المستمر."
+            title: "الالتزام تجاه العملاء",
+            text: "فهم احتياجات العملاء وإعطاء الأولوية للقيمة المستدامة طويلة الأمد."
           },
           {
             num: "04",
-            title: "الابتكار والاستدامة",
-            text: "الارتقاء بقطاعات الصحة والمياه والطاقة النظيفة والتحليل المختبري عبر حلول هندسية متقدمة تحافظ على الموارد الطبيعية."
+            title: "التحسين المستمر",
+            text: "تبنّي التعلّم المستمر والابتكار ومواكبة التقنيات المتطورة."
           }
         ],
-        expertiseEyebrow: "نهجنا",
-        expertiseTitle: "ما يتجاوز تجارة المعدات التقليدية",
-        expertiseSubtitle:
-          "نتجاوز تجارة المعدات التقليدية عبر الجمع بين الخبرة الهندسية واختيار التكنولوجيا المناسبة والحلول الموجهة للتطبيق العملي. بدءاً من تكامل الأنظمة والتشغيل التجريبي وصولاً إلى التدريب ودعم ما بعد البيع، يركّز نهجنا على الموثوقية التشغيلية وكفاءة الموارد والقيمة طويلة الأمد للعملاء.",
-        steps: [
+        expertiseEyebrow: "منهجية العمل",
+        expertiseTitle: "نهجنا",
+        expertiseLead:
+          "نتجاوز تجارة المعدات التقليدية عبر الجمع بين المعرفة التقنية وفهم السوق والاختيار الدقيق للتكنولوجيا.",
+        expertiseBody:
+          "يبدأ نهجنا بفهم متطلبات العملاء، وتحديد التقنيات المناسبة، والتنسيق مع الشركات المصنّعة المؤهلة والشركاء المتخصصين.",
+        approachParagraphs: [
           {
-            num: "01",
-            title: "اختيار التكنولوجيا",
-            text: "مواءمة المتطلبات التشغيلية مع التقنيات الهندسية المناسبة والشركات المصنّعة العالمية الموثوقة."
+            text: "نركّز على تقديم حلول مجدية تجارياً مع توفير الدعم التقني وخدمات ما بعد البيع بما يتناسب مع احتياجات كل عميل."
           },
           {
-            num: "02",
-            title: "تكامل الأنظمة",
-            text: "تصميم وتهيئة حلول موجهة للتطبيق الفعلي في البيئات السريرية والمرافق والطاقة والصناعة."
-          },
-          {
-            num: "03",
-            title: "التشغيل التجريبي والتدريب",
-            text: "مواكبة التشغيل الميداني والتحقق من الأداء وتأهيل الفرق الفنية المحلية وتدريبها عملياً."
-          },
-          {
-            num: "04",
-            title: "دعم ما بعد البيع",
-            text: "تقديم دعم فني مستمر للتطبيقات ومتابعة موثوقة تضمن استدامة الأداء وكفاءة التشغيل."
+            id: "quality-title",
+            heading: "الالتزام بالجودة واللوائح الفنية",
+            text: "نولي الأولوية للمعدات والتقنيات التي تستوفي متطلبات الجودة والسلامة واللوائح المعمول بها، مع تركيز خاص على الموثوقية والكفاءة التشغيلية ودعم المصنّعين."
           }
         ],
-        quality: {
-          eyebrow: "المعايير والامتثال",
-          title: "الالتزام بالجودة واللوائح الفنية",
-          lead:
-            "في المنشآت الطبية ومحطات معالجة المياه وأنظمة الطاقة ومختبرات التحليل، ترتبط الموثوقية التشغيلية ارتباطاً مباشراً بالالتزام بالمعايير الدولية المعتمدة.",
-          body:
-            "تتعاون NERA حصرياً مع شركات مصنّعة عالمية راسخة تُطوّر وتختبر أنظمتها ضمن أنظمة إدارة جودة صارمة وأُطر تنظيمية دولية معتمدة، مما يضمن توثيقاً فنياً كاملاً وسلامةً وموثوقيةً في الأداء.",
-          listTitle: "ركائز الجودة والحوكمة التقنية",
-          points: [
-            "انتقاء شركات مصنّعة ملتزمة بمعايير إدارة الجودة المعترف بها دولياً",
-            "التحقق من مطابقة المواصفات الفنية لمتطلبات الصحة والمياه والطاقة والمختبرات",
-            "تنظيم الملفات الفنية ووثائق المعايرة وإمكانية تتبّع التجهيزات",
-            "تنسيق التشغيل التجريبي وتدريب المستخدمين ودعم ما بعد البيع"
-          ]
-        },
         partnerships: {
           eyebrow: "شبكة التعاون الإقليمية",
           title: "سوريا والشراكات الإقليمية",
